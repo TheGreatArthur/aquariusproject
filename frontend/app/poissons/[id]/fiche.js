@@ -9,7 +9,6 @@ import FishProfile from '@/components/fish/FishProfile';
 import { useI18n } from '@/components/I18nProvider';
 import PhotoGallery from '@/components/PhotoGallery';
 import RangeBar from '@/components/RangeBar';
-import Reveal from '@/components/Reveal';
 import { familyHref } from '@/lib/families';
 import { fishImages } from '@/lib/fish';
 import { hasPreviousPage } from '@/lib/navigation';
@@ -53,24 +52,26 @@ export default function Poisson ({ data }) {
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
         {/* La galerie reste visible pendant la lecture de la colonne de droite, plus haute */}
-        <Reveal className="lg:sticky lg:top-24 lg:self-start">
+        <div className="lg:sticky lg:top-24 lg:self-start">
           {/* Crédits des photos Wikimedia Commons des poissons ajoutés par fichier (data/fish/) */}
           <PhotoGallery images={fishImages(data)} alt={data.nom_commun} credits={data.credits}/>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.08}>
-          <Link href={href(familyHref(data.nom_famille))} className="eyebrow hover:text-accent-glow">
-            {term(data.nom_famille)}
-          </Link>
+        <div>
           {/* Sans nom commun, la base reprend le nom scientifique : on ne l'affiche qu'une fois, en italique */}
           {sansNomCommun ? (
-            <h1 className="mt-3 text-4xl font-semibold italic sm:text-5xl">{data.nom_scientifique}</h1>
+            <h1 className="text-4xl font-semibold italic sm:text-5xl">{data.nom_scientifique}</h1>
           ) : (
             <>
-              <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">{data.nom_commun}</h1>
+              <h1 className="text-4xl font-semibold sm:text-5xl">{data.nom_commun}</h1>
               <p className="mt-2 text-lg italic text-muted">{data.nom_scientifique}</p>
             </>
           )}
+          <p className="mt-2 text-sm">
+            <Link href={href(familyHref(data.nom_famille))} className="text-muted underline-offset-4 hover:text-accent-glow hover:underline">
+              {term(data.nom_famille)}
+            </Link>
+          </p>
 
           <div className="mt-5 flex flex-wrap gap-2">
             <BehaviourBadge comportement={data.nom_comportement}/>
@@ -102,7 +103,7 @@ export default function Poisson ({ data }) {
             <Row label={t('Mode de vie', 'Social life', '生活様式')}>{term(data.nom_mode_vie)}</Row>
             {data.kh != null && <Row label="KH">{data.kh}</Row>}
           </dl>
-        </Reveal>
+        </div>
       </div>
 
       <FishProfile profil={data.profil} nomScientifique={data.nom_scientifique}/>

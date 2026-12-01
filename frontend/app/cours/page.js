@@ -3,7 +3,6 @@ import { Clock } from 'lucide-react';
 
 import Texte from '@/components/cours/Texte';
 import PageHeader from '@/components/PageHeader';
-import Reveal from '@/components/Reveal';
 import { listeDesCours } from '@/content/cours';
 import { getI18n } from '@/lib/i18n-server';
 import { tempsDeLecture } from '@/lib/cours/texte';
@@ -23,17 +22,13 @@ export default async function GuidePratique () {
   const { t, href, locale } = await getI18n();
   return (
     <>
-      <PageHeader eyebrow={t('Guide pratique', 'Practical guide', '実践ガイド')} title={t('Les bases de l\'aquariophilie', 'Fishkeeping basics', 'アクアリウムの基本')}>
-        {t('Six cours à lire dans l\'ordre pour démarrer un bac d\'eau douce, avec des schémas, des calculateurs et '
-          + 'les sources de chaque chiffre.', 'Six lessons to read in order to start a freshwater tank, with diagrams, '
-          + 'calculators and the source of every figure.', '淡水水槽を始めるために順番に読む6つのレッスン。図解、計算ツール、すべての数値の出典つき。')}
-      </PageHeader>
+      <PageHeader title={t('Les bases de l\'aquariophilie', 'Fishkeeping basics', 'アクアリウムの基本')}/>
 
       <section className="container" aria-label={t('Cours', 'Lessons', 'レッスン')}>
         {/* Les cours se lisent dans l'ordre : une liste numérotée plutôt qu'une grille de cartes identiques */}
         <ol className="max-w-3xl space-y-2">
           {listeDesCours(locale).map((cours, i) => (
-            <Reveal as="li" key={cours.slug} delay={i * 0.04}>
+            <li key={cours.slug}>
               <Link href={href(`/cours/${cours.slug}`)}
                     className="group grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-4 py-5 sm:grid-cols-[4rem_minmax(0,1fr)]">
                 <span className="font-display text-4xl font-semibold leading-none tabular-nums text-accent sm:text-5xl">{i + 1}</span>
@@ -45,7 +40,7 @@ export default async function GuidePratique () {
                   </p>
                 </div>
               </Link>
-            </Reveal>
+            </li>
           ))}
         </ol>
 

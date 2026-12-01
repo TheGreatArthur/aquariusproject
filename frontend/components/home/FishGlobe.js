@@ -10,7 +10,6 @@ import { feature } from 'topojson-client';
 import { ArrowLeft, ExternalLink, Minus, Plus, RotateCcw } from 'lucide-react';
 
 import { useI18n } from '@/components/I18nProvider';
-import Reveal from '@/components/Reveal';
 import { fishImage } from '@/lib/fish';
 import {
   clampZoom, dragRotation, hitMarker, interpolateRotation, isVisible, markerRadius, rotationTo, wrapLongitude,
@@ -513,7 +512,7 @@ export default function FishGlobe () {
 
   return (
     <section ref={sectionRef} className="container py-24" aria-labelledby="globe-title">
-      <Reveal className="max-w-2xl">
+      <div className="max-w-2xl">
         <h2 id="globe-title" className="text-3xl font-semibold sm:text-4xl">{t('D\'où viennent vos poissons\u00a0?', 'Where do your fish come from?', 'あなたの魚はどこから来たのでしょう？')}</h2>
         <p className="mt-4 text-base text-muted sm:text-lg">
           {t('Faites tourner le globe et touchez une zone\u00a0: les espèces du catalogue qui y vivent à l\'état '
@@ -522,10 +521,10 @@ export default function FishGlobe () {
             + 'observations.',
           '地球儀を回してゾーンをタップすると、そこに自然分布する図鑑の種が観察記録とともに表示されます。')}
         </p>
-      </Reveal>
+      </div>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-start">
-        <Reveal>
+        <div>
           <div ref={wrapRef} className="relative mx-auto aspect-square w-[88%] max-w-[36rem] lg:w-full">
             {loading && <div className="absolute inset-[2%] animate-pulse rounded-full bg-surface-elevated/60"/>}
             <canvas
@@ -574,9 +573,9 @@ export default function FishGlobe () {
                              className="underline-offset-4 hover:text-accent-glow hover:underline">Freshwater Ecoregions of the World</a>,
             {' '}© 2008 The Nature Conservancy {t('et', 'and', 'および')} World Wildlife Fund, Inc. Observations&nbsp;: GBIF.
           </p>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.08}>
+        <div>
           <div className="card flex h-[32rem] flex-col overflow-hidden lg:h-[36rem]">
             {loading ? (
               <div className="space-y-3 p-6">
@@ -589,7 +588,7 @@ export default function FishGlobe () {
               <ZoneList zones={zones} onSelect={select}/>
             )}
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

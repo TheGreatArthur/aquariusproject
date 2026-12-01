@@ -5,7 +5,6 @@ import { Sprout } from 'lucide-react';
 import FishProfile, { Block, Countries, Fact, ProfileSources } from '@/components/fish/FishProfile';
 import { useI18n } from '@/components/I18nProvider';
 import Prose from '@/components/Prose';
-import Reveal from '@/components/Reveal';
 import { typo } from '@/lib/cours/texte';
 import { plantProfil, rangeFromKew } from '@/lib/plants';
 
@@ -75,18 +74,18 @@ export default function PlantProfile ({ plante }) {
                    habitatAside={<RangeFacts plante={plante}/>}/>
 
       <section className="mt-24" aria-labelledby="aquarium-title">
-        <Reveal>
+        <div>
           <h2 id="aquarium-title" className="text-3xl font-semibold sm:text-4xl">{t('En aquarium', 'In the aquarium', '水槽での育て方')}</h2>
-        </Reveal>
+        </div>
 
         <div className="mt-10 grid gap-6">
-          <Reveal>
+          <div>
             <Block icon={Sprout} title={t('Culture en aquarium', 'Growing in the aquarium', '水槽での栽培')} id="culture-title">
               <div className="mt-5 max-w-3xl space-y-4 text-[0.95rem] leading-relaxed text-foreground/85">
                 <Prose text={typo(plante.culture, locale)}/>
               </div>
             </Block>
-          </Reveal>
+          </div>
 
           <ProfileSources sources={plante.sources}/>
         </div>

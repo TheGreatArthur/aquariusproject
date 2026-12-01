@@ -2,7 +2,6 @@ import { Droplets, ListChecks, ShieldCheck } from 'lucide-react';
 
 import HomeStats from '@/components/home/HomeStats';
 import SimulatorPreview from '@/components/home/SimulatorPreview';
-import Reveal from '@/components/Reveal';
 import { getI18n } from '@/lib/i18n-server';
 
 const STEPS = [
@@ -41,15 +40,15 @@ export default async function HowItWorks () {
     <section className="relative border-y border-border/60 bg-surface/40 py-24" aria-labelledby="how-title">
       <div className="container grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-20">
         <div>
-          <Reveal className="max-w-xl">
+          <div className="max-w-xl">
             <h2 id="how-title" className="text-3xl font-semibold sm:text-4xl">
               {t('Comment fonctionne le simulateur', 'How the simulator works', 'シミュレーターのしくみ')}
             </h2>
-          </Reveal>
+          </div>
 
           <ol className="mt-10 max-w-xl space-y-8">
             {STEPS.map(({ icon: Icon, title, text, titleEn, textEn, titleJa, textJa }, i) => (
-              <Reveal as="li" key={title} delay={i * 0.08} className="flex gap-5">
+              <li key={title} className="flex gap-5">
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
                   <Icon className="h-5 w-5"/>
                 </span>
@@ -57,19 +56,19 @@ export default async function HowItWorks () {
                   <h3 className="text-lg font-semibold">{t(title, titleEn, titleJa)}</h3>
                   <p className="mt-1 text-sm text-muted">{t(text, textEn, textJa)}</p>
                 </div>
-              </Reveal>
+              </li>
             ))}
           </ol>
 
-          <Reveal delay={0.2}>
+          <div>
             <HomeStats/>
-          </Reveal>
+          </div>
         </div>
 
         {/* Bac d'exemple évalué par le moteur du simulateur */}
-        <Reveal delay={0.1} className="mx-auto w-full max-w-sm lg:max-w-none">
+        <div className="mx-auto w-full max-w-sm lg:max-w-none">
           <SimulatorPreview/>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

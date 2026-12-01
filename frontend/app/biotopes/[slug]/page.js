@@ -9,7 +9,6 @@ import Texte from '@/components/cours/Texte';
 import FishCard from '@/components/fish/FishCard';
 import InvertebrateCard from '@/components/invertebrates/InvertebrateCard';
 import PlantCard from '@/components/plants/PlantCard';
-import Reveal from '@/components/Reveal';
 import TankPreview from '@/components/TankPreview';
 import { getBiotope, photosDu, textesDu } from '@/content/biotopes';
 import { espece } from '@/lib/compat';
@@ -51,9 +50,9 @@ export async function generateMetadata ({ params }) {
 function Section ({ id, titre, children }) {
   return (
     <section aria-labelledby={id} className="mt-20 scroll-mt-24">
-      <Reveal>
+      <div>
         <h2 id={id} className="text-2xl font-semibold sm:text-3xl">{titre}</h2>
-      </Reveal>
+      </div>
       {children}
     </section>
   );
@@ -88,18 +87,17 @@ export default async function BiotopePage ({ params }) {
       </Link>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-14">
-        <Reveal>
+        <div>
           {principale && <BiotopePhoto credit={principale} legende={textes.legendes[principale.fichier]} priority
                                        sizes="(min-width: 1024px) 55vw, 100vw"/>}
-        </Reveal>
-        <Reveal delay={0.08}>
-          <p className="eyebrow">{textes.type}</p>
-          <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">{textes.nom}</h1>
+        </div>
+        <div>
+          <h1 className="text-4xl font-semibold sm:text-5xl">{textes.nom}</h1>
           <p className="mt-3 flex items-center gap-1.5 text-sm text-muted">
-            <MapPin className="h-4 w-4" aria-hidden="true"/> {textes.region}
+            <MapPin className="h-4 w-4" aria-hidden="true"/> {textes.type} · {textes.region}
           </p>
           <p className="mt-5 text-lg leading-relaxed text-foreground/85"><Texte>{textes.resume}</Texte></p>
-        </Reveal>
+        </div>
       </div>
 
       <Section id="milieu" titre={t('Le milieu', 'The habitat', '環境')}>

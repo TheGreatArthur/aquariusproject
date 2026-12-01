@@ -9,7 +9,6 @@ import PhotoGallery from '@/components/PhotoGallery';
 import DifficultyBadge from '@/components/plants/DifficultyBadge';
 import PlantProfile from '@/components/plants/PlantProfile';
 import RangeBar from '@/components/RangeBar';
-import Reveal from '@/components/Reveal';
 import { hasPreviousPage } from '@/lib/navigation';
 import { formatRange, lightLabel, plantPhoto, TYPES } from '@/lib/plants';
 
@@ -63,18 +62,15 @@ export default function Plante ({ data }) {
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
         {/* La galerie reste visible pendant la lecture de la colonne de droite, plus haute */}
-        <Reveal className="lg:sticky lg:top-24 lg:self-start">
+        <div className="lg:sticky lg:top-24 lg:self-start">
           <PhotoGallery images={data.images.map((i) => plantPhoto(i.fichier))} credits={data.images} alt={data.nom_commun}/>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.08}>
-          <Link href={href(`/plantes?type=${encodeURIComponent(data.type)}`)} className="eyebrow hover:text-accent-glow">
-            {t(TYPES[data.type]?.label, TYPES[data.type]?.en, TYPES[data.type]?.ja)} · {data.famille}
-          </Link>
+        <div>
           {sansNomCommun ? (
-            <h1 className="mt-3 text-4xl font-semibold italic sm:text-5xl">{data.nom_scientifique}</h1>
+            <h1 className="text-4xl font-semibold italic sm:text-5xl">{data.nom_scientifique}</h1>
           ) : (
-            <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">{data.nom_commun}</h1>
+            <h1 className="text-4xl font-semibold sm:text-5xl">{data.nom_commun}</h1>
           )}
           {(!sansNomCommun || data.auteur) && (
             <p className="mt-2 text-lg text-muted">
@@ -82,6 +78,11 @@ export default function Plante ({ data }) {
               <span className="text-base">{data.auteur}</span>
             </p>
           )}
+          <p className="mt-2 text-sm">
+            <Link href={href(`/plantes?type=${encodeURIComponent(data.type)}`)} className="text-muted underline-offset-4 hover:text-accent-glow hover:underline">
+              {t(TYPES[data.type]?.label, TYPES[data.type]?.en, TYPES[data.type]?.ja)} · {data.famille}
+            </Link>
+          </p>
 
           <div className="mt-5 flex flex-wrap gap-2">
             <DifficultyBadge difficulte={data.difficulte}/>
@@ -124,7 +125,7 @@ export default function Plante ({ data }) {
               {data.emergee == null ? null : data.emergee ? t('possible', 'yes', '可') : t('non', 'no', '不可')}
             </Row>
           </dl>
-        </Reveal>
+        </div>
       </div>
 
       <PlantProfile plante={data}/>

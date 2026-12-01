@@ -54,10 +54,6 @@
     z-index: 60;
   }
 
-  .eyebrow {
-    @apply inline-flex items-center gap-2 font-display text-xs font-medium uppercase tracking-[0.2em] text-accent;
-  }
-
   .card {
     @apply rounded-2xl border border-border bg-surface/80 backdrop-blur-sm transition duration-300;
   }

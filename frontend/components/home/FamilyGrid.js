@@ -7,7 +7,6 @@ import clsx from 'clsx';
 import { ArrowUpRight } from 'lucide-react';
 
 import { useI18n } from '@/components/I18nProvider';
-import Reveal from '@/components/Reveal';
 import { FEATURED_FAMILIES, familyHref } from '@/lib/families';
 
 export default function FamilyGrid () {
@@ -21,7 +20,7 @@ export default function FamilyGrid () {
 
   return (
     <section className="container py-24" aria-labelledby="familles-title">
-      <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div className="max-w-xl">
           <h2 id="familles-title" className="text-3xl font-semibold sm:text-4xl">
             {t('Des tétras aux cichlidés, trouvez vos futurs pensionnaires.', 'From tetras to cichlids, find your future residents.', 'テトラからシクリッドまで、水槽の新しい仲間を見つけましょう。')}
@@ -30,14 +29,13 @@ export default function FamilyGrid () {
         <Link href={href('/poissons')} className="btn-ghost self-start md:self-auto">
           {t('Toutes les espèces', 'All species', 'すべての種')} <ArrowUpRight className="h-4 w-4"/>
         </Link>
-      </Reveal>
+      </div>
 
       {/* Mosaïque sans case vide : la première famille en grand, la dernière sur toute la largeur sous 1024 px */}
       <div className="mt-12 grid auto-rows-[11rem] grid-cols-2 gap-3 sm:auto-rows-[15rem] sm:gap-4 lg:grid-cols-4">
         {FEATURED_FAMILIES.map((f, i) => (
-          <Reveal
+          <div
             key={f.nom}
-            delay={(i % 4) * 0.06}
             className={clsx(
               i === 0 && 'col-span-2 sm:row-span-2',
               i === 1 && 'lg:col-span-2',
@@ -73,7 +71,7 @@ export default function FamilyGrid () {
                 )}
               </div>
             </Link>
-          </Reveal>
+          </div>
         ))}
       </div>
     </section>

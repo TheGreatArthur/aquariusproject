@@ -1,25 +1,15 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Fish } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
-import { useI18n } from '@/components/I18nProvider';
+import { getI18n } from '@/lib/i18n-server';
 
-const EASE = [0.22, 1, 0.36, 1];
-
-export default function Hero () {
-  const reduce = useReducedMotion();
-  const { t, href } = useI18n();
-
-  // Mêmes états avec ou sans animations réduites, pour ne pas rester bloqué sur l'opacité 0 du rendu serveur
-  const item = (delay) => ({
-    initial: { opacity: 0, y: 24 },
-    animate: { opacity: 1, y: 0 },
-    transition: reduce ? { duration: 0 } : { duration: 0.8, ease: EASE, delay },
-  });
-
+/**
+ * Haut de l'accueil : photo d'aquascape fondue dans le fond sombre, titre et actions par-dessus.
+ * Affiché d'emblée, sans apparition animée : le titre ne dépend plus du chargement du JavaScript.
+ */
+export default async function Hero () {
+  const { t, href } = await getI18n();
   return (
     <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden pb-16 pt-24">
       {/* Photo d'aquascape, fondue dans le fond sombre */}
@@ -38,31 +28,27 @@ export default function Hero () {
 
       <div className="container">
         <div className="max-w-4xl">
-          <motion.p className="eyebrow" {...item(0)}>
-            <Fish className="h-4 w-4"/> {t('Aquariophilie d\'eau douce', 'Freshwater fishkeeping', '淡水アクアリウム')}
-          </motion.p>
-
-          <motion.h1 className="mt-5 text-hero font-semibold" {...item(0.08)}>
+          <h1 className="text-hero font-semibold">
             {t('Les bons poissons pour ', 'The right fish for ', '')}
             <span className="text-accent">{t('votre bac', 'your tank', 'あなたの水槽')}</span>
             {t('.', '.', 'にぴったりの魚を。')}
-          </motion.h1>
+          </h1>
 
-          <motion.p className="mt-6 max-w-xl text-lg text-muted" {...item(0.16)}>
+          <p className="mt-6 max-w-xl text-lg text-muted">
             {t('Choisissez vos poissons selon le volume et l\'eau de votre bac. Aquarius signale les cohabitations '
               + 'à risque avant l\'achat.',
             'Choose your fish for the volume and water of your tank. Aquarius flags risky tankmates before you buy.',
             '水槽の容量と水質に合わせて魚を選びましょう。Aquarius は購入前に相性の悪い組み合わせを知らせます。')}
-          </motion.p>
+          </p>
 
-          <motion.div className="mt-9 flex flex-wrap gap-3" {...item(0.24)}>
+          <div className="mt-9 flex flex-wrap gap-3">
             <Link href={href('/simulation')} className="btn-primary !px-6 !py-3 text-base">
               {t('Simuler un bac', 'Plan a tank', '水槽をシミュレート')} <ArrowRight className="h-4 w-4"/>
             </Link>
             <Link href={href('/poissons')} className="btn-ghost !px-6 !py-3 text-base">
               {t('Explorer les espèces', 'Explore the species', '種を探す')}
             </Link>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

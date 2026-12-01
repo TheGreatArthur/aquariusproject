@@ -10,7 +10,6 @@ import { useI18n } from '@/components/I18nProvider';
 import InvertebrateCare from '@/components/invertebrates/InvertebrateCare';
 import PhotoGallery from '@/components/PhotoGallery';
 import RangeBar from '@/components/RangeBar';
-import Reveal from '@/components/Reveal';
 import { formatValue, GROUPS, GROUPS_EN, GROUPS_JA, invertebratePhoto, nonLivingViews } from '@/lib/invertebrates';
 import { hasPreviousPage } from '@/lib/navigation';
 
@@ -61,7 +60,7 @@ export default function Invertebre ({ data }) {
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
         {/* La galerie reste visible pendant la lecture de la colonne de droite, plus haute */}
-        <Reveal className="lg:sticky lg:top-24 lg:self-start">
+        <div className="lg:sticky lg:top-24 lg:self-start">
           <PhotoGallery images={data.images.map(invertebratePhoto)} alt={data.nom_commun} credits={data.credits}/>
           {/* Certaines galeries d'escargots montrent des coquilles vides, une écrevisse des spécimens de musée */}
           {nonLivingViews(data.credits) && (
@@ -69,22 +68,24 @@ export default function Invertebre ({ data }) {
               {t('Vues :', 'Views:', '写真：')} {data.credits.map((c, i) => `${i + 1} — ${c.vue}`).join(' ; ')}.
             </p>
           )}
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.08}>
-          <Link href={href(`/invertebres?groupe=${encodeURIComponent(data.groupe)}`)} className="eyebrow hover:text-accent-glow">
-            {t(GROUPS[data.groupe], GROUPS_EN[data.groupe], GROUPS_JA[data.groupe])} · {data.famille}
-          </Link>
+        <div>
           {/* Sans nom commun, le fichier reprend le nom scientifique : on ne l'affiche qu'une fois, en italique */}
           {sansNomCommun ? (
-            <h1 className="mt-3 text-4xl font-semibold italic sm:text-5xl">{data.nom_scientifique}</h1>
+            <h1 className="text-4xl font-semibold italic sm:text-5xl">{data.nom_scientifique}</h1>
           ) : (
             <>
-              <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">{data.nom_commun}</h1>
+              <h1 className="text-4xl font-semibold sm:text-5xl">{data.nom_commun}</h1>
               <p className="mt-2 text-lg italic text-muted">{data.nom_scientifique}</p>
             </>
           )}
           {data.variete && <p className="mt-1 text-sm text-muted">{t('Forme documentée :', 'Documented form:', '記録された型：')} {data.variete}</p>}
+          <p className="mt-2 text-sm">
+            <Link href={href(`/invertebres?groupe=${encodeURIComponent(data.groupe)}`)} className="text-muted underline-offset-4 hover:text-accent-glow hover:underline">
+              {t(GROUPS[data.groupe], GROUPS_EN[data.groupe], GROUPS_JA[data.groupe])} · {data.famille}
+            </Link>
+          </p>
 
           <div className="mt-5 flex flex-wrap gap-2">
             <BehaviourBadge comportement={data.comportement}/>
@@ -121,7 +122,7 @@ export default function Invertebre ({ data }) {
             <Row label={t('Milieu des adultes', 'Adult habitat', '成体の生息環境')}>{term(data.milieu)}</Row>
             <Row label={t('Reproduction', 'Breeding', '繁殖')}>{term(data.reproduction)}</Row>
           </dl>
-        </Reveal>
+        </div>
       </div>
 
       <FishProfile profil={data.profil} nomScientifique={data.nom_scientifique} withSources={false}/>

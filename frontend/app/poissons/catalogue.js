@@ -7,8 +7,6 @@ import { matchesSearch } from '@/lib/fish';
 const TEXTS = {
   title: ['Les poissons', 'Fish', '魚'],
   unit: ['espèces', 'species', '種'],
-  intro: ['Recherchez par nom commun, nom scientifique, famille, genre ou comportement.',
-    'Search by common name, scientific name, family, genus or behaviour.', '和名、学名、科、属、性格で検索できます。'],
   search: ['Rechercher un poisson', 'Search for a fish', '魚を検索'],
   placeholder: ['Néon, Corydoras, Cichlidae, pacifique…', 'Neon, Corydoras, Cichlidae, Betta…',
     'ネオンテトラ、コリドラス、カラシン科、ベタ…'],

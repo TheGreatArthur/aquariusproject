@@ -7,7 +7,6 @@ import { CheckCircle2, Loader2, Send } from 'lucide-react';
 
 import { useI18n } from '@/components/I18nProvider';
 import PageHeader from '@/components/PageHeader';
-import Reveal from '@/components/Reveal';
 import { evenement } from '@/lib/analytics';
 
 const FIELDS = [
@@ -60,14 +59,10 @@ export default function Formulaire () {
   );
 
   return <>
-    <PageHeader eyebrow="Contact" title={t('Une question, une espèce à ajouter ?', 'A question, a species to add?', 'ご質問や追加してほしい種はありますか？')}>
-      {t('Écrivez-nous : suggestions, erreurs dans une fiche ou simple conseil.',
-        'Write to us: suggestions, mistakes in a profile or simple advice.',
-        'ご提案、図鑑の誤り、ちょっとした相談など、お気軽にどうぞ。')}
-    </PageHeader>
+    <PageHeader title={t('Une question, une espèce à ajouter ?', 'A question, a species to add?', 'ご質問や追加してほしい種はありますか？')}/>
 
     <div className="container grid gap-8 lg:grid-cols-[1fr_1.4fr]">
-      <Reveal className="space-y-4">
+      <div className="space-y-4">
         <div className="card p-6">
           <h2 className="text-lg font-semibold">{t('Une donnée semble fausse ?', 'Does something look wrong?', '情報に誤りがありますか？')}</h2>
           <p className="mt-2 text-sm text-muted">
@@ -89,9 +84,9 @@ export default function Formulaire () {
             </Link>
           </p>
         </div>
-      </Reveal>
+      </div>
 
-      <Reveal delay={0.08}>
+      <div>
         {/* handleSubmit appelé au moment de l'envoi, pas au rendu : envoyer lit l'heure et la référence */}
         <form onSubmit={(e) => handleSubmit(envoyer)(e)} className="card relative grid gap-5 p-6 sm:grid-cols-2 sm:p-8">
           {FIELDS.map(({ name, label, en, ja, type, autoComplete, spellCheck, max, half }) => (
@@ -146,7 +141,7 @@ export default function Formulaire () {
             </button>
           </div>
         </form>
-      </Reveal>
+      </div>
     </div>
   </>;
 }

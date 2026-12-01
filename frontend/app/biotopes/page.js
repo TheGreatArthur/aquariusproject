@@ -3,7 +3,6 @@ import Link from 'next/link';
 import clsx from 'clsx';
 
 import PageHeader from '@/components/PageHeader';
-import Reveal from '@/components/Reveal';
 import { BIOTOPES, photosDu, textesDu } from '@/content/biotopes';
 import { getI18n } from '@/lib/i18n-server';
 
@@ -26,14 +25,7 @@ export default async function BiotopesPage () {
   const { t, href, locale } = await getI18n();
   return (
     <>
-      <PageHeader eyebrow={t('Biotopes', 'Biotopes', 'ビオトープ')}
-                  title={t('Des milieux naturels aux bacs', 'From the wild to the tank', '自然から水槽へ')}>
-        {t(`${n} milieux d'eau douce décrits à partir de mesures publiées, avec les espèces qui y vivent ensemble et `
-          + 'un bac d\'exemple pour les reproduire.',
-        `${n} freshwater habitats described from published measurements, with the species that live there `
-          + 'together and an example tank to recreate them.',
-        `公表された測定値から描いた${n}の淡水の環境。そこで一緒に暮らす種と、再現するための水槽の例を紹介します。`)}
-      </PageHeader>
+      <PageHeader title={t('Des milieux naturels aux bacs', 'From the wild to the tank', '自然から水槽へ')}/>
 
       <section className="container" aria-label={t('Biotopes', 'Biotopes', 'ビオトープ')}>
         {/* Mosaïque de photos sans case vide : le premier biotope en grand ; le dernier s'élargit pour compléter
@@ -44,7 +36,7 @@ export default async function BiotopesPage () {
             const photo = photosDu(b.slug).nature[0];
             const dernier = i === n - 1;
             return (
-              <Reveal as="li" key={b.slug} delay={(i % 3) * 0.06} className={clsx(
+              <li key={b.slug} className={clsx(
                 i === 0 && 'sm:col-span-2 sm:row-span-2',
                 dernier && (n - 1) % 2 === 1 && 'sm:col-span-2',
                 dernier && (n + 3) % 3 === 0 && 'lg:col-span-1',
@@ -65,7 +57,7 @@ export default async function BiotopesPage () {
                     <h2 className={clsx('mt-1 font-semibold', i === 0 ? 'text-2xl sm:text-3xl' : 'text-lg')}>{textes.nom}</h2>
                   </div>
                 </Link>
-              </Reveal>
+              </li>
             );
           })}
         </ul>

@@ -32,16 +32,13 @@ function CatalogueHeader ({ texts, count }) {
   const { t } = useI18n();
   return (
     <PageHeader
-      eyebrow={t('Catalogue', 'Catalogue', '図鑑')}
       title={t(...texts.title)}
       aside={count != null && (
         <p className="text-sm text-muted">
           <span className="font-display text-2xl font-semibold text-foreground">{count}</span> {t(...texts.unit)}
         </p>
       )}
-    >
-      {t(...texts.intro)}
-    </PageHeader>
+    />
   );
 }
 

@@ -7,9 +7,6 @@ import { GROUPS, GROUPS_EN, GROUPS_JA, matchesInvertebrateSearch } from '@/lib/i
 const TEXTS = {
   title: ['Les invertébrés', 'Invertebrates', '無脊椎動物'],
   unit: ['espèces', 'species', '種'],
-  intro: ['Crevettes, crabes, escargots et écrevisses : recherchez par nom commun, nom scientifique, famille ou comportement.',
-    'Shrimp, crabs, snails and crayfish: search by common name, scientific name, family or behaviour.',
-    'エビ、カニ、貝、ザリガニ：和名、学名、科、性格で検索できます。'],
   search: ['Rechercher un invertébré', 'Search for an invertebrate', '無脊椎動物を検索'],
   placeholder: ['Amano, Red Cherry, Neritidae, pacifique…', 'Amano, Red Cherry, Neritidae, snail…',
     'ヤマトヌマエビ、レッドチェリー、アマオブネガイ科、貝…'],

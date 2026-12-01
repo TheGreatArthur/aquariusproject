@@ -8,9 +8,6 @@ import { matchesPlantSearch, TYPES, typesPresents } from '@/lib/plants';
 const TEXTS = {
   title: ['Les plantes', 'Plants', '水草'],
   unit: ['références', 'entries', '件'],
-  intro: ['Espèces, formes et cultivars d\'aquarium : recherchez par nom, famille ou port, puis découvrez leur aire '
-    + 'd\'origine sur chaque fiche.', 'Aquarium species, forms and cultivars: search by name, family or growth form, '
-    + 'then see where they come from on each profile.', '水草の種、品種、園芸品種：名前、科、草姿で検索し、各ページで原産地を確認できます。'],
   search: ['Rechercher une plante', 'Search for a plant', '水草を検索'],
   placeholder: ['Anubias, mousse, Araceae, tige…', 'Anubias, moss, Araceae, stem…', 'アヌビアス、コケ、サトイモ科、有茎草…'],
   filter: ['Filtrer par port', 'Filter by growth form', '草姿で絞り込む'],

@@ -51,16 +51,13 @@ export default async function CoursPage ({ params }) {
   return (
     <>
       <PageHeader
-        eyebrow={t('Guide pratique', 'Practical guide', '実践ガイド')}
         title={cours.titre}
         aside={(
           <p className="flex items-center gap-2 text-sm text-muted">
             <Clock className="h-4 w-4 text-accent"/> {tempsDeLecture(cours, locale)}&nbsp;{t('min de lecture', 'min read', '分で読めます')}
           </p>
         )}
-      >
-        <Texte>{cours.resume}</Texte>
-      </PageHeader>
+      />
 
       <div className="container grid gap-10 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-14">
         {/* Sommaire : replié sur mobile, fixe sur grand écran */}

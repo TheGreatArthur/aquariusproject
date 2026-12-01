@@ -3,7 +3,7 @@
  */
 
 import { Analytics } from '@vercel/analytics/next';
-import { Inter, Space_Grotesk } from 'next/font/google';
+import { Instrument_Sans, Schibsted_Grotesk } from 'next/font/google';
 
 import { I18nProvider } from '@/components/I18nProvider';
 import Providers from '@/components/Providers';
@@ -16,8 +16,9 @@ import { getI18n } from '@/lib/i18n-server';
 import './globals.css';
 import './theme.css';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const display = Space_Grotesk({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
+// Titres en Schibsted Grotesk, texte en Instrument Sans (au lieu d'Inter + Space Grotesk, la paire par défaut des sites générés)
+const body = Instrument_Sans({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
+const display = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 
 export async function generateMetadata () {
   const { t, path } = await getI18n();
@@ -51,7 +52,7 @@ export const viewport = {
 export default async function RootLayout ({ children }) {
   const { locale, t } = await getI18n();
   return (
-    <html lang={locale} className={`${inter.variable} ${display.variable}`} suppressHydrationWarning>
+    <html lang={locale} className={`${body.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         {/* Thème choisi ou celui du système, appliqué avant le premier affichage */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }}/>

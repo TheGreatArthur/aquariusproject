@@ -70,6 +70,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   name.
 
 ### Changed
+- **Less of the generated-site look**: no fade-in any more (the 34 `Reveal` blocks and the hero animation are gone, so
+  the home title no longer waits about 3 s for the JavaScript on a phone); Schibsted Grotesk for headings and
+  Instrument Sans for text instead of Space Grotesk and Inter; no small uppercase label above page titles and no
+  descriptive sentence under them (catalogues, guide, lessons, biotopes, simulator, contact, terms, 404, home). The
+  family, plant type or invertebrate group of a profile and the type of a biotope now sit under the title.
 - **Guide and Biotopes pages without grids of identical cards**: the six lessons, meant to be read in order, are a
   numbered list (number, title, summary, reading time); the biotopes are a photo mosaic, the first one large, with
   type, region and name over the photo, and the summary left to each biotope's page.

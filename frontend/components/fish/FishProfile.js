@@ -6,7 +6,6 @@ import { BookOpen, ExternalLink, MapPinned, Waves } from 'lucide-react';
 import RangeMap, { useWorld } from '@/components/fish/RangeMap';
 import { useI18n } from '@/components/I18nProvider';
 import Prose, { Italics } from '@/components/Prose';
-import Reveal from '@/components/Reveal';
 
 // Catégories de la Liste rouge UICN
 const UICN = {
@@ -98,7 +97,7 @@ function RangeLegend ({ points, introduits = [] }) {
 export function ProfileSources ({ sources }) {
   const { t } = useI18n();
   return (
-    <Reveal>
+    <div>
       <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted">
         <span>{t('Sources :', 'Sources:', '出典：')}</span>
         {sources.map((s) => (
@@ -109,7 +108,7 @@ export function ProfileSources ({ sources }) {
         ))}
         <span>· {t('Fond de carte : Natural Earth', 'Base map: Natural Earth', '地図：Natural Earth')}</span>
       </p>
-    </Reveal>
+    </div>
   );
 }
 
@@ -128,14 +127,14 @@ export default function FishProfile ({ profil, nomScientifique, withSources = tr
 
   return (
     <section className="mt-24" aria-labelledby="fiche-title">
-      <Reveal>
+      <div>
         <h2 id="fiche-title" className="text-3xl font-semibold sm:text-4xl">
           {t('Dans la nature', 'In the wild', '自然の中で')}
         </h2>
-      </Reveal>
+      </div>
 
       <div className="mt-10 grid gap-6">
-        <Reveal>
+        <div>
           <Block icon={BookOpen} title={t('Présentation', 'Overview', '概要')} id="presentation-title">
             <div className="mt-5 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
               <div className="space-y-4 text-[0.95rem] leading-relaxed text-foreground/85">
@@ -161,9 +160,9 @@ export default function FishProfile ({ profil, nomScientifique, withSources = tr
               </dl>
             </div>
           </Block>
-        </Reveal>
+        </div>
 
-        <Reveal>
+        <div>
           <Block icon={MapPinned} title={t('Habitat naturel', 'Natural habitat', '自然の生息地')} id="habitat-title">
             <p className="mt-2 text-sm text-accent-glow"><Italics text={profil.repartition}/></p>
             <div className="mt-6 grid gap-8 lg:grid-cols-[1.25fr_1fr]">
@@ -189,16 +188,16 @@ export default function FishProfile ({ profil, nomScientifique, withSources = tr
               )}
             </div>
           </Block>
-        </Reveal>
+        </div>
 
         {profil.comportement && (
-          <Reveal>
+          <div>
             <Block icon={Waves} title={t('Comportement', 'Behaviour', '行動')} id="comportement-title">
               <div className="mt-5 max-w-3xl space-y-4 text-[0.95rem] leading-relaxed text-foreground/85">
                 <Prose text={profil.comportement}/>
               </div>
             </Block>
-          </Reveal>
+          </div>
         )}
 
         {withSources && <ProfileSources sources={profil.sources}/>}

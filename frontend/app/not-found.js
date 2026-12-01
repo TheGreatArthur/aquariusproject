@@ -6,8 +6,7 @@ export default async function NotFound () {
   const { t, href } = await getI18n();
   return (
     <div className="container flex min-h-[70vh] flex-col items-center justify-center pt-24 text-center">
-      <p className="eyebrow">{t('Erreur 404', 'Error 404', 'エラー 404')}</p>
-      <h1 className="mt-4 text-5xl font-semibold sm:text-6xl">{t('Ce poisson s\'est échappé.', 'This fish got away.', 'この魚は逃げてしまいました。')}</h1>
+      <h1 className="text-5xl font-semibold sm:text-6xl">{t('Ce poisson s\'est échappé.', 'This fish got away.', 'この魚は逃げてしまいました。')}</h1>
       <p className="mt-4 max-w-md text-muted">
         {t('La page demandée n\'existe pas ou a été déplacée.', 'The page you asked for does not exist or has moved.', 'お探しのページは存在しないか、移動しました。')}
       </p>

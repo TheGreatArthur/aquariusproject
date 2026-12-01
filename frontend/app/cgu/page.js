@@ -149,7 +149,7 @@ export async function generateMetadata () {
 export default async function CguPage () {
   const { t } = await getI18n();
   return <>
-    <PageHeader eyebrow={t('CGU', 'Terms', '規約')} title={t(...TITRE)}>{t(...MISE_A_JOUR)}</PageHeader>
+    <PageHeader title={t(...TITRE)}>{t(...MISE_A_JOUR)}</PageHeader>
     <div className="container max-w-3xl space-y-12">
       {SECTIONS.map(({ id, titre, texte }) => (
         <section key={id} id={id} aria-labelledby={`${id}-titre`} className="scroll-mt-24">
