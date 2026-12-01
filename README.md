@@ -165,13 +165,13 @@ CI runs the same checks on every pull request and on pushes to `main`.
 The site runs on Vercel as two projects built from this repository ([ADR 0018](docs/adr/0018-demo-on-vercel.md)),
 aquarius-demo for the site, served at [aquarius-pro.com](https://aquarius-pro.com), and
 [aquarius-api](https://aquarius-api.vercel.app) for the API. The domain is registered at Infomaniak, which keeps its
-DNS zone and the `contact@` mailbox: two A records and a `www` CNAME point to Vercel, and `www` and
+DNS zone and the `admincontact@` mailbox: two A records and a `www` CNAME point to Vercel, and `www` and
 `aquarius-demo.vercel.app` redirect to the domain.
 
 | Project | Root directory | Environment variables |
 |---|---|---|
 | Site (Next.js) | `frontend` | `BACKEND_URL` = the API's address, `NEXT_PUBLIC_SITE_URL` = the site's address |
-| API (Flask) | `backend` | the `CONTACT_*` mail server settings above; without `config.py`, the API reads the snapshot `backend/demo/aquarius.db` |
+| API (Flask) | `backend` | the `CONTACT_*` mail server settings above, with an Infomaniak device password (not the mailbox password) as `CONTACT_SMTP_PASSWORD`; without `config.py`, the API reads the snapshot `backend/demo/aquarius.db` |
 
 Both redeploy on every push to `main`. When the data changes, refresh the snapshot before merging:
 
