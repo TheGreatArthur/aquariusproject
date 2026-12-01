@@ -41,6 +41,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   aurea*, *Rotala rotundifolia*, *Heteranthera dubia*…).
 
 ### Fixed
+- **Simulator species list**: long common names were squeezed into a column a few dozen pixels wide (next to
+  "My tank", with the behaviour badge), and broke word by word. The four key values now sit under the name, so the
+  name gets the full width on every screen size.
 - **Production wording**: catalogue and simulator load errors no longer tell visitors to start the API, the contact
   form says it is temporarily unavailable instead of "not connected to a mailbox yet", the footer drops "project",
   and the home page, guide, contact and Biotopes intros lose generic marketing lines and over-promises.

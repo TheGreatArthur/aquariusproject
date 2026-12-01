@@ -115,20 +115,20 @@ export default function Especes ({ catalogue, bac, environnement, onAdd }) {
             return (
               <li key={p.id} className={clsx('card p-3 [contain-intrinsic-size:auto_6rem] [content-visibility:auto]',
                 preview?.border)}>
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                  <div className="flex min-w-0 flex-1 items-center gap-4">
-                    <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-surface-elevated">
-                      <Image src={IMAGES[p.kind](p)} alt="" fill sizes="80px" className="object-cover"/>
-                    </div>
-                    <div className="min-w-0">
-                      <Link href={href(`${TYPES[p.kind].page}/${p.ref}`)} className="font-medium hover:text-accent-glow">
-                        {p.nom_commun}
-                      </Link>
-                      <p className="truncate text-xs text-muted">{categorie}</p>
-                    </div>
+                {/* Photo à gauche ; le nom et les actions en haut, les quatre repères dessous : sur une seule ligne,
+                    à côté du bac, le nom n'avait plus que quelques dizaines de pixels et se cassait mot par mot */}
+                <div className="grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-3 sm:grid-cols-[5rem_minmax(0,1fr)_auto]">
+                  <div className="relative h-16 w-20 overflow-hidden rounded-xl bg-surface-elevated sm:row-span-2">
+                    <Image src={IMAGES[p.kind](p)} alt="" fill sizes="80px" className="object-cover"/>
+                  </div>
+                  <div className="min-w-0">
+                    <Link href={href(`${TYPES[p.kind].page}/${p.ref}`)} className="font-medium hover:text-accent-glow">
+                      {p.nom_commun}
+                    </Link>
+                    <p className="truncate text-xs text-muted">{categorie}</p>
                   </div>
 
-                  <dl className="grid grid-cols-4 gap-3 text-xs sm:w-[21rem]">
+                  <dl className="col-span-2 grid max-w-[21rem] grid-cols-4 gap-3 text-xs sm:col-span-1 sm:col-start-2 sm:row-start-2">
                     {faits.map(([label, value]) => (
                       <div key={label} className="min-w-0">
                         <dt className="text-muted">{label}</dt>
@@ -137,7 +137,7 @@ export default function Especes ({ catalogue, bac, environnement, onAdd }) {
                     ))}
                   </dl>
 
-                  <div className="flex items-center justify-between gap-3 sm:justify-end">
+                  <div className="col-span-2 flex items-center justify-between gap-3 sm:col-span-1 sm:col-start-3 sm:row-start-1 sm:justify-end">
                     <BehaviourBadge comportement={p.nom_comportement} className="hidden xl:inline-block"/>
                     <button type="button" className="btn-ghost !px-3.5 !py-1.5" onClick={() => onAdd(p)}
                             aria-label={t(`Ajouter ${p.nom_commun} au bac`, `Add ${p.nom_commun} to the tank`, `${p.nom_commun}を水槽に追加`)}>
