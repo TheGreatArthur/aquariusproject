@@ -5,28 +5,28 @@ import useSWR from 'swr';
 import { useI18n } from '@/components/I18nProvider';
 import { RULES } from '@/lib/compat';
 
+const chiffre = (valeur) => <span className="font-medium tabular-nums text-foreground">{valeur}</span>;
+
+/**
+ * Taille du catalogue et du moteur en une phrase, plutôt qu'une bande de gros chiffres
+ */
 export default function HomeStats () {
   const { t, api } = useI18n();
   const { data: poissons } = useSWR(api('/api/poissons'));
   const { data: familles } = useSWR('/api/poissons/familles');
 
-  const stats = [
-    { value: poissons?.poissons.length, label: t('espèces référencées', 'species listed', '掲載種') },
-    { value: familles?.familles.length, label: t('familles', 'families', '科') },
-    { value: RULES.length, label: t('règles de compatibilité', 'compatibility rules', '相性ルール') },
-  ];
+  const n = poissons?.poissons.length;
+  const f = familles?.familles.length;
+  const r = RULES.length;
 
   return (
-    <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-border/70 pt-6">
-      {stats.map(({ value, label }) => (
-        <div key={label}>
-          <dt className="sr-only">{label}</dt>
-          <dd className="font-display text-3xl font-semibold tabular-nums text-foreground">
-            {value ?? <span className="inline-block h-8 w-10 animate-pulse rounded bg-surface-elevated"/>}
-          </dd>
-          <dd className="mt-1 text-xs text-muted">{label}</dd>
-        </div>
-      ))}
-    </dl>
+    // Hauteur réservée pendant le chargement des chiffres : la phrase n'apparaît qu'une fois complète
+    <p className="mt-10 min-h-[3rem] max-w-xl text-sm text-muted">
+      {n != null && f != null && t(
+        <>Le catalogue compte {chiffre(n)} poissons de {chiffre(f)} familles, et le simulateur vérifie {chiffre(r)} règles de compatibilité.</>,
+        <>The catalogue lists {chiffre(n)} fish from {chiffre(f)} families, and the simulator checks {chiffre(r)} compatibility rules.</>,
+        <>図鑑には{chiffre(f)}科{chiffre(n)}種の魚を掲載し、シミュレーターは{chiffre(r)}の相性ルールでチェックします。</>,
+      )}
+    </p>
   );
 }

@@ -59,12 +59,12 @@ export default function Formulaire () {
   );
 
   return <>
-    <PageHeader title={t('Une question, une espèce à ajouter ?', 'A question, a species to add?', 'ご質問や追加してほしい種はありますか？')}/>
+    <PageHeader title={t('Écrire à Aquarius', 'Write to Aquarius', 'Aquarius へのお問い合わせ')}/>
 
     <div className="container grid gap-8 lg:grid-cols-[1fr_1.4fr]">
       <div className="space-y-4">
         <div className="card p-6">
-          <h2 className="text-lg font-semibold">{t('Une donnée semble fausse ?', 'Does something look wrong?', '情報に誤りがありますか？')}</h2>
+          <h2 className="text-lg font-semibold">{t('Signaler une erreur', 'Report a mistake', '誤りの報告')}</h2>
           <p className="mt-2 text-sm text-muted">
             {t('Indiquez le nom de l\'espèce et la source de votre information : nous vérifions et corrigeons la fiche.',
               'Give the species name and the source of your information: we check and correct the profile.',
@@ -72,7 +72,7 @@ export default function Formulaire () {
           </p>
         </div>
         <div className="card p-6">
-          <h2 className="text-lg font-semibold">{t('Où va votre message ?', 'Where does your message go?', 'メッセージの送り先')}</h2>
+          <h2 className="text-lg font-semibold">{t('Votre message et vos données', 'Your message and your data', 'メッセージと個人情報')}</h2>
           <p className="mt-2 text-sm text-muted">
             {t('Directement dans la boîte mail de l\'éditeur, sans service tiers. Vos nom et adresse ne servent qu\'à vous '
               + 'répondre. ',
@@ -80,7 +80,7 @@ export default function Formulaire () {
               + 'answer you. ',
             '外部のサービスを通さず、運営者のメールボックスに直接届きます。お名前とアドレスは返信のためだけに使います。')}
             <Link href={`${href('/cgu')}#donnees`} className="text-accent-glow underline-offset-4 hover:underline">
-              {t('Vos données', 'Your data', '個人情報について')}
+              {t('Détails dans les CGU', 'Details in the terms', '詳しくは規約へ')}
             </Link>
           </p>
         </div>

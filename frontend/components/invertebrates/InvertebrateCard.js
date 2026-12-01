@@ -23,7 +23,7 @@ export default function InvertebrateCard ({ invertebre: p, priority = false }) {
           fill
           priority={priority}
           sizes="(min-width: 1280px) 300px, (min-width: 1024px) 30vw, 50vw"
-          className="object-cover transition duration-500 group-hover:scale-105"
+          className="object-cover"
         />
       </div>
 
@@ -43,11 +43,11 @@ export default function InvertebrateCard ({ invertebre: p, priority = false }) {
         <dl className="mt-auto grid grid-cols-3 gap-1 border-t border-border/70 pt-3 text-[0.7rem] tabular-nums text-muted sm:mt-4 sm:gap-2 sm:pt-4 sm:text-xs">
           <div className="flex items-center gap-1 sm:gap-1.5" title={t('Taille adulte', 'Adult size', '成体のサイズ')}>
             <Ruler className="hidden h-3.5 w-3.5 shrink-0 text-accent sm:block"/><dt className="sr-only">{t('Taille', 'Size', 'サイズ')}</dt>
-            <dd className="whitespace-nowrap">{p.taille != null ? formatValue(p.taille, 'cm', locale) : '—'}</dd>
+            <dd className="whitespace-nowrap">{p.taille != null ? formatValue(p.taille, 'cm', locale) : t('Non renseigné', 'Not known', '情報なし')}</dd>
           </div>
           <div className="flex items-center gap-1 sm:gap-1.5" title={t('Volume minimum', 'Minimum volume', '最小水量')}>
             <Droplet className="hidden h-3.5 w-3.5 shrink-0 text-accent sm:block"/><dt className="sr-only">Volume</dt>
-            <dd className="whitespace-nowrap">{p.litrage_mini != null ? `${p.litrage_mini} L` : '—'}</dd>
+            <dd className="whitespace-nowrap">{p.litrage_mini != null ? `${p.litrage_mini} L` : t('Non renseigné', 'Not known', '情報なし')}</dd>
           </div>
           <div className="flex items-center gap-1 sm:gap-1.5" title={t('Température', 'Temperature', '水温')}>
             <Thermometer className="hidden h-3.5 w-3.5 shrink-0 text-accent sm:block"/><dt className="sr-only">{t('Température', 'Temperature', '水温')}</dt>

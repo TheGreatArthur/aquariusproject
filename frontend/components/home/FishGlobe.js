@@ -513,7 +513,7 @@ export default function FishGlobe () {
   return (
     <section ref={sectionRef} className="container py-24" aria-labelledby="globe-title">
       <div className="max-w-2xl">
-        <h2 id="globe-title" className="text-3xl font-semibold sm:text-4xl">{t('D\'où viennent vos poissons\u00a0?', 'Where do your fish come from?', 'あなたの魚はどこから来たのでしょう？')}</h2>
+        <h2 id="globe-title" className="text-3xl font-semibold sm:text-4xl">{t('Où vivent ces espèces dans la nature', 'Where these species live in the wild', 'これらの種が野生で暮らす場所')}</h2>
         <p className="mt-4 text-base text-muted sm:text-lg">
           {t('Faites tourner le globe et touchez une zone\u00a0: les espèces du catalogue qui y vivent à l\'état '
             + 'sauvage s\'affichent, avec leurs observations.',

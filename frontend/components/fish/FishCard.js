@@ -22,7 +22,7 @@ export default function FishCard ({ poisson: p, priority = false }) {
           fill
           priority={priority}
           sizes="(min-width: 1280px) 300px, (min-width: 1024px) 30vw, 50vw"
-          className="object-cover transition duration-500 group-hover:scale-105"
+          className="object-cover"
         />
       </div>
 

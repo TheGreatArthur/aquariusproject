@@ -25,7 +25,7 @@ export default async function BiotopesPage () {
   const { t, href, locale } = await getI18n();
   return (
     <>
-      <PageHeader title={t('Des milieux naturels aux bacs', 'From the wild to the tank', '自然から水槽へ')}/>
+      <PageHeader title={t('Biotopes d\'eau douce', 'Freshwater biotopes', '淡水のビオトープ')}/>
 
       <section className="container" aria-label={t('Biotopes', 'Biotopes', 'ビオトープ')}>
         {/* Mosaïque de photos sans case vide : le premier biotope en grand ; le dernier s'élargit pour compléter
@@ -48,13 +48,13 @@ export default async function BiotopesPage () {
                   {photo && (
                     <Image src={`/biotopes/${photo.fichier}`} alt="" fill priority={i < 3}
                            sizes={i === 0 ? '(min-width: 640px) 66vw, 100vw' : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'}
-                           className="object-cover transition duration-700 group-hover:scale-105"/>
+                           className="object-cover"/>
                   )}
                   {/* Voile sombre dans les deux thèmes, comme la grille des familles de l'accueil */}
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent"/>
                   <div className="relative p-5 text-white">
                     <p className="text-xs text-white/80">{textes.type} · {textes.region}</p>
-                    <h2 className={clsx('mt-1 font-semibold', i === 0 ? 'text-2xl sm:text-3xl' : 'text-lg')}>{textes.nom}</h2>
+                    <h2 className={clsx('mt-1 font-semibold underline-offset-4 group-hover:underline', i === 0 ? 'text-2xl sm:text-3xl' : 'text-lg')}>{textes.nom}</h2>
                   </div>
                 </Link>
               </li>

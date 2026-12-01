@@ -48,7 +48,7 @@ export default function Verdict ({ verdict, issues, ranges }) {
                 {/* undefined : aucune espèce du bac ne donne ce paramètre (le GH des plantes) */}
                 <dd className={clsx('font-medium tabular-nums', ranges[key] === null && 'text-danger',
                   ranges[key] === undefined && 'text-muted')}>
-                  {ranges[key] ? formatRange(...ranges[key], unit, locale) : ranges[key] === null ? t('aucune', 'none', 'なし') : '–'}
+                  {ranges[key] ? formatRange(...ranges[key], unit, locale) : ranges[key] === null ? t('aucune', 'none', 'なし') : '?'}
                 </dd>
               </div>
             ))}

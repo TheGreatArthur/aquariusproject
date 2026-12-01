@@ -1,7 +1,5 @@
 'use client';
 
-import { Sprout } from 'lucide-react';
-
 import FishProfile, { Block, Countries, Fact, ProfileSources } from '@/components/fish/FishProfile';
 import { useI18n } from '@/components/I18nProvider';
 import Prose from '@/components/Prose';
@@ -80,7 +78,7 @@ export default function PlantProfile ({ plante }) {
 
         <div className="mt-10 grid gap-6">
           <div>
-            <Block icon={Sprout} title={t('Culture en aquarium', 'Growing in the aquarium', '水槽での栽培')} id="culture-title">
+            <Block title={t('Culture en aquarium', 'Growing in the aquarium', '水槽での栽培')} id="culture-title">
               <div className="mt-5 max-w-3xl space-y-4 text-[0.95rem] leading-relaxed text-foreground/85">
                 <Prose text={typo(plante.culture, locale)}/>
               </div>

@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import useSWR from 'swr';
 import clsx from 'clsx';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 import { useI18n } from '@/components/I18nProvider';
 import { FEATURED_FAMILIES, familyHref } from '@/lib/families';
@@ -23,11 +23,11 @@ export default function FamilyGrid () {
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div className="max-w-xl">
           <h2 id="familles-title" className="text-3xl font-semibold sm:text-4xl">
-            {t('Des tétras aux cichlidés, trouvez vos futurs pensionnaires.', 'From tetras to cichlids, find your future residents.', 'テトラからシクリッドまで、水槽の新しい仲間を見つけましょう。')}
+            {t('Parcourir par famille', 'Browse by family', '科から探す')}
           </h2>
         </div>
         <Link href={href('/poissons')} className="btn-ghost self-start md:self-auto">
-          {t('Toutes les espèces', 'All species', 'すべての種')} <ArrowUpRight className="h-4 w-4"/>
+          {t('Toutes les espèces', 'All species', 'すべての種')} <ArrowRight className="h-4 w-4"/>
         </Link>
       </div>
 
@@ -51,18 +51,15 @@ export default function FamilyGrid () {
                 alt=""
                 fill
                 sizes={i === 0 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, 50vw'}
-                className="object-cover transition duration-700 group-hover:scale-105"
+                className="object-cover"
                 style={f.position ? { objectPosition: f.position } : undefined}
               />
               {/* Voile sombre dans les deux thèmes : un voile clair (couleur du fond) délavait les photos */}
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent"/>
               <div className="relative p-4 text-white sm:p-5">
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className={clsx('min-w-0 font-semibold', i === 0 ? 'text-2xl' : 'text-[0.95rem] sm:text-lg')}>
-                    {term(f.nom)}
-                  </h3>
-                  <ArrowUpRight className="hidden h-5 w-5 shrink-0 text-teal-300 opacity-0 transition group-hover:opacity-100 sm:block"/>
-                </div>
+                <h3 className={clsx('font-semibold underline-offset-4 group-hover:underline', i === 0 ? 'text-2xl' : 'text-[0.95rem] sm:text-lg')}>
+                  {term(f.nom)}
+                </h3>
                 <p className="mt-1 hidden text-sm text-white/80 sm:line-clamp-2">{t(f.description, f.en, f.ja)}</p>
                 {counts[f.nom.toLowerCase()] && (
                   <p className="mt-2 text-xs font-medium text-teal-200 sm:mt-3">

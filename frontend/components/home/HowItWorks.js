@@ -1,12 +1,9 @@
-import { Droplets, ListChecks, ShieldCheck } from 'lucide-react';
-
 import HomeStats from '@/components/home/HomeStats';
 import SimulatorPreview from '@/components/home/SimulatorPreview';
 import { getI18n } from '@/lib/i18n-server';
 
 const STEPS = [
   {
-    icon: Droplets,
     title: 'Décrivez votre eau',
     text: 'Volume du bac, pH, GH et température : seules les espèces adaptées restent proposées.',
     titleEn: 'Describe your water',
@@ -15,7 +12,6 @@ const STEPS = [
     textJa: '水槽の容量、pH、GH、水温を入力すると、条件に合う種だけが候補に残ります。',
   },
   {
-    icon: ListChecks,
     title: 'Composez votre population',
     text: 'Ajoutez des espèces et ajustez leur nombre, groupe minimum compris.',
     titleEn: 'Choose your stock',
@@ -24,7 +20,6 @@ const STEPS = [
     textJa: '種を追加して数を調整します。最小飼育数も考慮されます。',
   },
   {
-    icon: ShieldCheck,
     title: 'Vérifiez la compatibilité',
     text: 'Surpopulation, agressivité, prédation ou familles incompatibles : le simulateur signale les risques connus.',
     titleEn: 'Check compatibility',
@@ -47,11 +42,10 @@ export default async function HowItWorks () {
           </div>
 
           <ol className="mt-10 max-w-xl space-y-8">
-            {STEPS.map(({ icon: Icon, title, text, titleEn, textEn, titleJa, textJa }, i) => (
+            {STEPS.map(({ title, text, titleEn, textEn, titleJa, textJa }, i) => (
               <li key={title} className="flex gap-5">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
-                  <Icon className="h-5 w-5"/>
-                </span>
+                {/* Un numéro, comme la liste du guide : les étapes se suivent */}
+                <span className="w-7 shrink-0 font-display text-3xl font-semibold leading-none tabular-nums text-accent">{i + 1}</span>
                 <div>
                   <h3 className="text-lg font-semibold">{t(title, titleEn, titleJa)}</h3>
                   <p className="mt-1 text-sm text-muted">{t(text, textEn, textJa)}</p>

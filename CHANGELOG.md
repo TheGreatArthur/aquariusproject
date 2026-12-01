@@ -70,6 +70,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   name.
 
 ### Changed
+- **Less of the generated-site look, continued**: the home steps are numbered instead of icon tiles, and profile
+  blocks keep their title alone; question headlines become plain titles (« Écrire à Aquarius », « Biotopes d'eau
+  douce », « Parcourir par famille »…, the 404 keeps its line); the home figures read as one sentence instead of a
+  strip of big numbers; hovers no longer lift cards, zoom photos or reveal an arrow (border colour or underline
+  only); no dash stands for a missing value (« Non renseigné », or the fact is left out of a plant card).
 - **Less of the generated-site look**: no fade-in any more (the 34 `Reveal` blocks and the hero animation are gone, so
   the home title no longer waits about 3 s for the JavaScript on a phone); Schibsted Grotesk for headings and
   Instrument Sans for text instead of Space Grotesk and Inter; no small uppercase label above page titles and no

@@ -13,10 +13,11 @@ import { hasPreviousPage } from '@/lib/navigation';
 import { formatRange, lightLabel, plantPhoto, TYPES } from '@/lib/plants';
 
 function Stat ({ icon: Icon, label, value }) {
+  const { t } = useI18n();
   return (
     <div className="card p-4">
       <Icon className="h-4 w-4 text-accent"/>
-      <p className="mt-3 font-display text-xl font-semibold tabular-nums first-letter:uppercase">{value ?? '—'}</p>
+      <p className="mt-3 font-display text-xl font-semibold tabular-nums first-letter:uppercase">{value ?? t('Non renseigné', 'Not known', '情報なし')}</p>
       <p className="text-xs text-muted">{label}</p>
     </div>
   );

@@ -29,7 +29,7 @@ export default function BiotopeVideo ({ id, titre, chaine, biotope }) {
             <Image src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" fill unoptimized
                    className="object-cover"/>
             <span className="absolute inset-0 grid place-items-center bg-background/30 transition group-hover:bg-background/10">
-              <span className="grid h-14 w-14 place-items-center rounded-full bg-accent text-background shadow-lg transition group-hover:scale-105">
+              <span className="grid h-14 w-14 place-items-center rounded-full bg-accent text-background shadow-lg transition-colors group-hover:bg-accent-glow">
                 <Play className="h-6 w-6 translate-x-0.5" fill="currentColor" aria-hidden="true"/>
               </span>
             </span>

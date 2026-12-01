@@ -1,15 +1,13 @@
 'use client';
 
-import { Droplets, Egg, Utensils } from 'lucide-react';
-
 import { Block, ProfileSources } from '@/components/fish/FishProfile';
 import { useI18n } from '@/components/I18nProvider';
 import Prose from '@/components/Prose';
 
 const BLOCKS = [
-  ['maintenance', 'Entretien et installation', 'Care and setup', '飼育と設備', Droplets],
-  ['alimentation', 'Alimentation', 'Feeding', '餌', Utensils],
-  ['reproduction', 'Reproduction', 'Breeding', '繁殖', Egg],
+  ['maintenance', 'Entretien et installation', 'Care and setup', '飼育と設備'],
+  ['alimentation', 'Alimentation', 'Feeding', '餌'],
+  ['reproduction', 'Reproduction', 'Breeding', '繁殖'],
 ];
 
 /** Conseils de maintenance d'un invertébré, présentés comme la fiche « Dans la nature », puis les sources */
@@ -22,9 +20,9 @@ export default function InvertebrateCare ({ profil }) {
       </div>
 
       <div className="mt-10 grid gap-6">
-        {BLOCKS.map(([field, title, titleEn, titleJa, Icon]) => (
+        {BLOCKS.map(([field, title, titleEn, titleJa]) => (
           <div key={field}>
-            <Block icon={Icon} title={t(title, titleEn, titleJa)} id={`${field}-title`}>
+            <Block title={t(title, titleEn, titleJa)} id={`${field}-title`}>
               <div className="mt-5 max-w-3xl space-y-4 text-[0.95rem] leading-relaxed text-foreground/85">
                 <Prose text={profil[field]}/>
               </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { BookOpen, ExternalLink, MapPinned, Waves } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 
 import RangeMap, { useWorld } from '@/components/fish/RangeMap';
 import { useI18n } from '@/components/I18nProvider';
@@ -20,11 +20,11 @@ const UICN = {
   NE: { label: 'Non évalué', en: 'Not evaluated', ja: '未評価', tone: 'border-border bg-surface text-muted' },
 };
 
-export function Block ({ icon: Icon, title, id, children, className = '' }) {
+export function Block ({ title, id, children, className = '' }) {
   return (
     <section aria-labelledby={id} className={`card p-6 sm:p-8 ${className}`}>
-      <h3 id={id} className="flex items-center gap-2.5 text-lg font-semibold">
-        <Icon className="h-5 w-5 text-accent"/> {title}
+      <h3 id={id} className="text-lg font-semibold">
+        {title}
       </h3>
       {children}
     </section>
@@ -135,7 +135,7 @@ export default function FishProfile ({ profil, nomScientifique, withSources = tr
 
       <div className="mt-10 grid gap-6">
         <div>
-          <Block icon={BookOpen} title={t('Présentation', 'Overview', '概要')} id="presentation-title">
+          <Block title={t('Présentation', 'Overview', '概要')} id="presentation-title">
             <div className="mt-5 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
               <div className="space-y-4 text-[0.95rem] leading-relaxed text-foreground/85">
                 <Prose text={profil.presentation}/>
@@ -163,7 +163,7 @@ export default function FishProfile ({ profil, nomScientifique, withSources = tr
         </div>
 
         <div>
-          <Block icon={MapPinned} title={t('Habitat naturel', 'Natural habitat', '自然の生息地')} id="habitat-title">
+          <Block title={t('Habitat naturel', 'Natural habitat', '自然の生息地')} id="habitat-title">
             <p className="mt-2 text-sm text-accent-glow"><Italics text={profil.repartition}/></p>
             <div className="mt-6 grid gap-8 lg:grid-cols-[1.25fr_1fr]">
               <div>
@@ -192,7 +192,7 @@ export default function FishProfile ({ profil, nomScientifique, withSources = tr
 
         {profil.comportement && (
           <div>
-            <Block icon={Waves} title={t('Comportement', 'Behaviour', '行動')} id="comportement-title">
+            <Block title={t('Comportement', 'Behaviour', '行動')} id="comportement-title">
               <div className="mt-5 max-w-3xl space-y-4 text-[0.95rem] leading-relaxed text-foreground/85">
                 <Prose text={profil.comportement}/>
               </div>

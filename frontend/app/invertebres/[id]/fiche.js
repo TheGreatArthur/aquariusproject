@@ -14,10 +14,11 @@ import { formatValue, GROUPS, GROUPS_EN, GROUPS_JA, invertebratePhoto, nonLiving
 import { hasPreviousPage } from '@/lib/navigation';
 
 function Stat ({ icon: Icon, label, value }) {
+  const { t } = useI18n();
   return (
     <div className="card p-4">
       <Icon className="h-4 w-4 text-accent"/>
-      <p className="mt-3 font-display text-2xl font-semibold tabular-nums">{value ?? '—'}</p>
+      <p className="mt-3 font-display text-2xl font-semibold tabular-nums">{value ?? t('Non renseigné', 'Not known', '情報なし')}</p>
       <p className="text-xs text-muted">{label}</p>
     </div>
   );
@@ -65,7 +66,7 @@ export default function Invertebre ({ data }) {
           {/* Certaines galeries d'escargots montrent des coquilles vides, une écrevisse des spécimens de musée */}
           {nonLivingViews(data.credits) && (
             <p className="mt-3 text-xs text-muted">
-              {t('Vues :', 'Views:', '写真：')} {data.credits.map((c, i) => `${i + 1} — ${c.vue}`).join(' ; ')}.
+              {t('Vues :', 'Views:', '写真：')} {data.credits.map((c, i) => `${i + 1}. ${c.vue}`).join(' ; ')}.
             </p>
           )}
         </div>

@@ -33,7 +33,7 @@ function reperes (p, { t, term, locale }) {
   if (p.kind === 'plante')
     return [`${t(PORTS[p.type]?.label, PORTS[p.type]?.en, PORTS[p.type]?.ja)} · ${p.famille}`, [
       [t('Lumière', 'Light', '光量'), lightLabel(p.lumiere_mini, p.lumiere_maxi, locale)], ['pH', plage(p.ph_mini, p.ph_maxi)],
-      ['Temp.', plage(p.temp_mini, p.temp_maxi, '°')], ['CO₂', term(p.co2) ?? '–'],
+      ['Temp.', plage(p.temp_mini, p.temp_maxi, '°')], ['CO₂', term(p.co2) ?? '?'],
     ]];
   return [p.kind === 'invertebre' ? `${t(GROUPS[p.groupe], GROUPS_EN[p.groupe], GROUPS_JA[p.groupe])} · ${p.famille}` : term(p.nom_famille), [
     ['Volume', `${p.litrage_mini}\u00a0L`], ['pH', plage(p.ph_mini, p.ph_maxi)],

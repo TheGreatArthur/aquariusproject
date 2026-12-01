@@ -58,8 +58,9 @@
     @apply rounded-2xl border border-border bg-surface/80 backdrop-blur-sm transition duration-300;
   }
 
+  /* Survol sans mouvement : seule la bordure se marque */
   .card-hover {
-    @apply hover:-translate-y-1 hover:border-accent/40 hover:bg-surface-elevated/80;
+    @apply hover:border-accent/40;
   }
 
   .btn {

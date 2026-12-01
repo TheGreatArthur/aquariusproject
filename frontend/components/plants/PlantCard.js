@@ -11,6 +11,7 @@ import { formatRange, lightLabel, plantImage, TYPES } from '@/lib/plants';
 export default function PlantCard ({ plante: p, priority = false }) {
   // Sans nom français vérifié, la fiche reprend le nom scientifique : on ne l'affiche qu'une fois
   const { t, href, locale } = useI18n();
+  const hauteur = formatRange(p.hauteur_mini, p.hauteur_maxi, 'cm', locale);
   const sansNomCommun = p.nom_commun.trim().toLowerCase() === p.nom_scientifique.trim().toLowerCase();
 
   return (
@@ -22,7 +23,7 @@ export default function PlantCard ({ plante: p, priority = false }) {
           fill
           priority={priority}
           sizes="(min-width: 1280px) 300px, (min-width: 1024px) 30vw, 50vw"
-          className="object-cover transition duration-500 group-hover:scale-105"
+          className="object-cover"
         />
       </div>
 
@@ -44,10 +45,13 @@ export default function PlantCard ({ plante: p, priority = false }) {
         </p>
 
         <dl className="mt-auto grid grid-cols-2 gap-1 border-t border-border/70 pt-3 text-[0.7rem] tabular-nums text-muted sm:mt-4 sm:grid-cols-3 sm:gap-2 sm:pt-4 sm:text-xs">
-          <div className="flex items-center gap-1 sm:gap-1.5" title={t('Hauteur en aquarium', 'Height in the aquarium', '水槽での草丈')}>
-            <Ruler className="hidden h-3.5 w-3.5 shrink-0 text-accent sm:block"/><dt className="sr-only">{t('Hauteur', 'Height', '草丈')}</dt>
-            <dd className="whitespace-nowrap">{formatRange(p.hauteur_mini, p.hauteur_maxi, 'cm', locale) ?? '–'}</dd>
-          </div>
+          {/* Sans hauteur connue, la case disparaît plutôt que d'afficher un tiret */}
+          {hauteur && (
+            <div className="flex items-center gap-1 sm:gap-1.5" title={t('Hauteur en aquarium', 'Height in the aquarium', '水槽での草丈')}>
+              <Ruler className="hidden h-3.5 w-3.5 shrink-0 text-accent sm:block"/><dt className="sr-only">{t('Hauteur', 'Height', '草丈')}</dt>
+              <dd className="whitespace-nowrap">{hauteur}</dd>
+            </div>
+          )}
           <div className="flex items-center gap-1 sm:gap-1.5" title="pH">
             <FlaskConical className="hidden h-3.5 w-3.5 shrink-0 text-accent sm:block"/><dt className="sr-only">pH</dt>
             <dd className="whitespace-nowrap"><span aria-hidden="true">pH </span>{formatRange(p.ph_mini, p.ph_maxi, '', locale)}</dd>

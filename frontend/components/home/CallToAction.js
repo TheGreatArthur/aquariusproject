@@ -22,12 +22,11 @@ export default async function CallToAction () {
           <PhotoCredit credit={PHOTO} className="absolute bottom-2 right-3 text-[0.7rem] text-white/75"/>
         </div>
         <div className="px-6 py-12 sm:px-14 sm:py-16">
-          <h2 className="text-3xl font-semibold sm:text-4xl">{t('Prêt à imaginer votre prochain bac ?', 'Ready to plan your next tank?', '次の水槽を計画してみませんか？')}</h2>
+          <h2 className="text-3xl font-semibold sm:text-4xl">{t('Composez votre bac avant d\'acheter', 'Plan your tank before you buy', '購入前に水槽を組み立てる')}</h2>
           <p className="mt-4 text-muted">
-            {t('Testez une population avant d\'acheter vos poissons : c\'est gratuit et vos choix restent '
-              + 'enregistrés dans votre navigateur.',
-            'Try out a stocking plan before buying your fish: it is free and your choices stay saved in your browser.',
-            '魚を買う前に組み合わせを試せます。無料で、選んだ内容はブラウザに保存されます。')}
+            {t('Le simulateur est gratuit, et vos choix restent enregistrés dans votre navigateur.',
+              'The simulator is free, and your choices stay saved in your browser.',
+              'シミュレーターは無料で、選んだ内容はブラウザに保存されます。')}
           </p>
           <Link href={href('/simulation')} className="btn-primary mt-8 !px-6 !py-3 text-base">
             {t('Simuler un bac', 'Plan a tank', '水槽をシミュレート')} <ArrowRight className="h-4 w-4"/>
