@@ -3,7 +3,6 @@ const cours = {
   slug: 'temperature-equipement',
   titre: 'Temperature and equipment',
   resume: 'Choosing the tank, heater, filter and lighting, and understanding why warm water quickly runs short of oxygen.',
-  icone: 'Thermometer',
   sections: [
     {
       id: 'bac',

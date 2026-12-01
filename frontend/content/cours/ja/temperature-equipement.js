@@ -3,7 +3,6 @@ const cours = {
   slug: 'temperature-equipement',
   titre: '水温と器具',
   resume: '水槽、ヒーター、フィルター、照明の選び方と、温かい水がすぐに酸素不足になる理由。',
-  icone: 'Thermometer',
   sections: [
     {
       id: 'bac',

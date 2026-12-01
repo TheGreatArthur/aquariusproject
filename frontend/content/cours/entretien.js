@@ -3,7 +3,6 @@ const cours = {
   slug: 'entretien',
   titre: 'L\'entretien courant',
   resume: 'Une routine de quelques minutes par jour et d\'une demi-heure par semaine : changements d\'eau, filtre, tests et signes d\'alerte.',
-  icone: 'CalendarCheck',
   sections: [
     {
       id: 'routine',

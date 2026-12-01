@@ -70,6 +70,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   name.
 
 ### Changed
+- **Guide and Biotopes pages without grids of identical cards**: the six lessons, meant to be read in order, are a
+  numbered list (number, title, summary, reading time); the biotopes are a photo mosaic, the first one large, with
+  type, region and name over the photo, and the summary left to each biotope's page.
 - **Share image of the site**: a 1200 × 630 card in English with the logo, the name, the tagline and aquarius-pro.com
   over the home page aquascape, in the site's fonts and colours, instead of the bare photo (`scripts/og-image.mjs`
   renders it with Playwright). Species and biotope pages still share their own photo.

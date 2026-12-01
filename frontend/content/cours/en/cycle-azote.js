@@ -3,7 +3,6 @@ const cours = {
   slug: 'cycle-azote',
   titre: 'The nitrogen cycle',
   resume: 'How an aquarium gets rid of its fish’s waste, and how to start a tank without putting them at risk.',
-  icone: 'RefreshCw',
   sections: [
     {
       id: 'dechets',

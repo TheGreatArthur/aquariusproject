@@ -3,7 +3,6 @@ const cours = {
   slug: 'cycle-azote',
   titre: 'Le cycle de l\'azote',
   resume: 'Comment un aquarium se débarrasse des déchets de ses poissons, et comment démarrer un bac sans les mettre en danger.',
-  icone: 'RefreshCw',
   sections: [
     {
       id: 'dechets',

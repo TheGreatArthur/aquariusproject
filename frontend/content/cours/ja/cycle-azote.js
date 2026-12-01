@@ -3,7 +3,6 @@ const cours = {
   slug: 'cycle-azote',
   titre: '窒素循環',
   resume: '水槽が魚の排泄物をどう処理するのか、そして魚を危険にさらさずに水槽を立ち上げる方法。',
-  icone: 'RefreshCw',
   sections: [
     {
       id: 'dechets',

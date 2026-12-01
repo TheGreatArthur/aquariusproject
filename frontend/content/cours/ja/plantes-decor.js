@@ -3,7 +3,6 @@ const cours = {
   slug: 'plantes-decor',
   titre: '水草とレイアウト',
   resume: '奥行きのあるレイアウトをつくり、育てやすい水草を選び、種類に合わせて植え、最初の3か月を乗り切る方法。',
-  icone: 'Leaf',
   sections: [
     {
       id: 'pourquoi',

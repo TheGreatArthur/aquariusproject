@@ -3,7 +3,6 @@ const cours = {
   slug: 'accueillir-poissons',
   titre: '魚の迎え入れと餌やり',
   resume: '健康で相性のよい魚を選び、ショックを与えずに水合わせをし、トリートメントを行い、水を汚さずに餌を与える方法。',
-  icone: 'Fish',
   sections: [
     {
       id: 'choisir',

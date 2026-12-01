@@ -3,7 +3,6 @@ const cours = {
   slug: 'plantes-decor',
   titre: 'Plantes et décor',
   resume: 'Composer un décor qui a de la profondeur, choisir des plantes faciles, les planter selon leur type et passer le cap des trois premiers mois.',
-  icone: 'Leaf',
   sections: [
     {
       id: 'pourquoi',

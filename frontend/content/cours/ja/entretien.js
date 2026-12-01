@@ -3,7 +3,6 @@ const cours = {
   slug: 'entretien',
   titre: '日々のメンテナンス',
   resume: '毎日数分、毎週30分ほどの手入れ。換水、フィルター、水質検査、注意すべきサイン。',
-  icone: 'CalendarCheck',
   sections: [
     {
       id: 'routine',
