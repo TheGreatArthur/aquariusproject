@@ -3,7 +3,6 @@ const cours = {
   slug: 'parametres-eau',
   titre: '水質',
   resume: 'pH、GH、KH、CO₂。これらの値が何を測っているのか、水道水の水質データの読み方、そしてその水に合う魚の選び方。',
-  icone: 'Beaker',
   sections: [
     {
       id: 'mesurer',

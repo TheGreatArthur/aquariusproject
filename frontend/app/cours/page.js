@@ -1,7 +1,6 @@
 import Link from 'next/link';
-import { ArrowRight, Clock } from 'lucide-react';
+import { Clock } from 'lucide-react';
 
-import { ICONES } from '@/components/cours/icones';
 import Texte from '@/components/cours/Texte';
 import PageHeader from '@/components/PageHeader';
 import Reveal from '@/components/Reveal';
@@ -31,29 +30,23 @@ export default async function GuidePratique () {
       </PageHeader>
 
       <section className="container" aria-label={t('Cours', 'Lessons', 'レッスン')}>
-        <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {listeDesCours(locale).map((cours, i) => {
-            const Icone = ICONES[cours.icone];
-            return (
-              <Reveal as="li" key={cours.slug} delay={(i % 3) * 0.06}>
-                <Link href={href(`/cours/${cours.slug}`)} className="card card-hover group flex h-full flex-col p-6">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent/10 text-accent">
-                    <Icone className="h-5 w-5"/>
-                  </span>
-                  <h2 className="mt-5 text-xl font-semibold transition group-hover:text-accent-glow">{cours.titre}</h2>
-                  <p className="mt-2 flex-1 text-sm text-muted"><Texte>{cours.resume}</Texte></p>
-                  <p className="mt-5 flex items-center justify-between border-t border-border/70 pt-4 text-xs text-muted">
-                    <span className="flex items-center gap-1.5">
-                      <Clock className="h-3.5 w-3.5 text-accent"/> {tempsDeLecture(cours, locale)}&nbsp;{t('min', 'min', '分')}
-                    </span>
-                    <span className="flex items-center gap-1 text-foreground/80 group-hover:text-accent-glow">
-                      {t('Lire', 'Read', '読む')} <ArrowRight className="h-3.5 w-3.5"/>
-                    </span>
+        {/* Les cours se lisent dans l'ordre : une liste numérotée plutôt qu'une grille de cartes identiques */}
+        <ol className="max-w-3xl space-y-2">
+          {listeDesCours(locale).map((cours, i) => (
+            <Reveal as="li" key={cours.slug} delay={i * 0.04}>
+              <Link href={href(`/cours/${cours.slug}`)}
+                    className="group grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-4 py-5 sm:grid-cols-[4rem_minmax(0,1fr)]">
+                <span className="font-display text-4xl font-semibold leading-none tabular-nums text-accent sm:text-5xl">{i + 1}</span>
+                <div>
+                  <h2 className="text-xl font-semibold transition group-hover:text-accent-glow sm:text-2xl">{cours.titre}</h2>
+                  <p className="mt-2 text-muted"><Texte>{cours.resume}</Texte></p>
+                  <p className="mt-2 flex items-center gap-1.5 text-sm text-muted">
+                    <Clock className="h-3.5 w-3.5"/> {tempsDeLecture(cours, locale)}&nbsp;{t('min de lecture', 'min read', '分で読めます')}
                   </p>
-                </Link>
-              </Reveal>
-            );
-          })}
+                </div>
+              </Link>
+            </Reveal>
+          ))}
         </ol>
 
         <p className="mt-10 max-w-2xl text-sm text-muted">

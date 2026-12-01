@@ -3,7 +3,6 @@ const cours = {
   slug: 'parametres-eau',
   titre: 'Water parameters',
   resume: 'pH, GH, KH and CO₂: what these values measure, how to read your tap water report and choose fish that will thrive in it.',
-  icone: 'Beaker',
   sections: [
     {
       id: 'mesurer',

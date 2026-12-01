@@ -3,7 +3,6 @@ const cours = {
   slug: 'plantes-decor',
   titre: 'Plants and hardscape',
   resume: 'Creating a layout with depth, choosing easy plants, planting them according to their type and getting through the first three months.',
-  icone: 'Leaf',
   sections: [
     {
       id: 'pourquoi',

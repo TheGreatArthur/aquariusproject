@@ -3,7 +3,6 @@ const cours = {
   slug: 'parametres-eau',
   titre: 'Les paramètres de l\'eau',
   resume: 'pH, GH, KH et CO₂ : ce que mesurent ces valeurs, comment lire l\'analyse de votre eau du robinet et choisir des poissons qui s\'y plairont.',
-  icone: 'Beaker',
   sections: [
     {
       id: 'mesurer',

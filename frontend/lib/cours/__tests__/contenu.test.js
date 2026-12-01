@@ -3,10 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { COURS, COURS_PAR_LANGUE, getCours } from '@/content/cours';
 import { chainesDuCours, segments, tempsDeLecture, typo } from '@/lib/cours/texte';
 
-// Doit correspondre à components/cours/schemas/index.js et components/cours/icones.js
+// Doit correspondre à components/cours/schemas/index.js
 const SCHEMAS = ['CalculateurAmmoniac', 'CalculateurEquipement', 'CourbeOxygene', 'CourbesCyclage', 'EchelleDurete',
   'PlagesPh', 'PlanAquarium', 'TableauAmmoniac', 'TableauCo2'];
-const ICONES = ['Beaker', 'CalendarCheck', 'Fish', 'Leaf', 'RefreshCw', 'Thermometer'];
 const BLOCS = ['p', 'liste', 'etapes', 'flux', 'colonnes', 'tableau', 'encadre', 'figure'];
 const PAGES = ['/poissons', '/plantes', '/simulation', '/cours'];
 
@@ -51,7 +50,6 @@ describe('contenu des cours', () => {
   it.each(['en', 'ja'])('a la même structure en %s', (langue) => {
     const forme = (c) => ({
       slug: c.slug,
-      icone: c.icone,
       sections: c.sections.map((s) => ({
         id: s.id,
         blocs: s.blocs.map((b) => [b.type, b.ton, b.schema, b.props, b.items?.length, b.lignes?.length, b.colonnes?.length]),
@@ -64,7 +62,6 @@ describe('contenu des cours', () => {
 
   it.each(TOUS)('%s est complet', (slug, c, langue) => {
     expect(c.titre && c.resume).toBeTruthy();
-    expect(ICONES).toContain(c.icone);
     expect(c.aRetenir.length).toBeGreaterThanOrEqual(3);
     expect(c.sources.length).toBeGreaterThanOrEqual(3);
     for (const { url } of c.sources)

@@ -3,7 +3,6 @@ const cours = {
   slug: 'temperature-equipement',
   titre: 'Température et équipement',
   resume: 'Choisir le bac, le chauffage, le filtre et l\'éclairage, et comprendre pourquoi une eau chaude manque vite d\'oxygène.',
-  icone: 'Thermometer',
   sections: [
     {
       id: 'bac',

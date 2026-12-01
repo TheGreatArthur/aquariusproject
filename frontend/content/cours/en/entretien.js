@@ -3,7 +3,6 @@ const cours = {
   slug: 'entretien',
   titre: 'Routine maintenance',
   resume: 'A routine of a few minutes a day and half an hour a week: water changes, filter, tests and warning signs.',
-  icone: 'CalendarCheck',
   sections: [
     {
       id: 'routine',

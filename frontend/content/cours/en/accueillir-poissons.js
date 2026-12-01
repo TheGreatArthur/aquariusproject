@@ -3,7 +3,6 @@ const cours = {
   slug: 'accueillir-poissons',
   titre: 'Welcoming and feeding your fish',
   resume: 'Choosing healthy, compatible fish, acclimatising them without shock, quarantining them and feeding them without polluting the water.',
-  icone: 'Fish',
   sections: [
     {
       id: 'choisir',

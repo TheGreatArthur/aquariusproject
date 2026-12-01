@@ -3,7 +3,6 @@ const cours = {
   slug: 'accueillir-poissons',
   titre: 'Accueillir et nourrir ses poissons',
   resume: 'Choisir des poissons sains et compatibles, les acclimater sans choc, les mettre en quarantaine et les nourrir sans polluer l\'eau.',
-  icone: 'Fish',
   sections: [
     {
       id: 'choisir',
