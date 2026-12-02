@@ -21,7 +21,7 @@ const body = Instrument_Sans({ subsets: ['latin'], variable: '--font-body', disp
 const display = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 
 export async function generateMetadata () {
-  const { t, path } = await getI18n();
+  const { t, path, locale } = await getI18n();
   return {
     // Les images de partage (opengraph-image.jpg, photo de chaque fiche) deviennent des adresses absolues
     metadataBase: new URL(SITE_URL),
@@ -38,7 +38,11 @@ export async function generateMetadata () {
       'Freshwater aquarium fish catalogue and compatibility simulator: water parameters, stocking and tankmates.',
       '淡水観賞魚の図鑑と相性シミュレーター：水質、飼育数、混泳をチェック。',
     ),
-    alternates: { languages: { fr: path, en: localize(path, 'en'), ja: localize(path, 'ja'), 'x-default': path } },
+    // Adresse canonique sans paramètres (un catalogue filtré renvoie au catalogue), dans la langue de la page
+    alternates: {
+      canonical: localize(path, locale),
+      languages: { fr: path, en: localize(path, 'en'), ja: localize(path, 'ja'), 'x-default': path },
+    },
   };
 }
 

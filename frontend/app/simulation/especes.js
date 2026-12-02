@@ -65,12 +65,15 @@ export default function Especes ({ catalogue, bac, environnement, onAdd }) {
   return (
     <section aria-labelledby="catalogue-title">
       <h2 id="catalogue-title" className="sr-only">{t('Espèces à ajouter', 'Species to add', '追加する種')}</h2>
-      <div role="tablist" aria-label={t('Type d\'espèce', 'Kind of species', '種の分類')} className="flex gap-2 overflow-x-auto pb-1">
+      {/* Sur téléphone, les trois onglets se partagent la ligne (padding réduit) au lieu de déborder à droite */}
+      <div role="tablist" aria-label={t('Type d\'espèce', 'Kind of species', '種の分類')}
+           className="flex gap-1.5 overflow-x-auto pb-1 sm:gap-2">
         {Object.entries(TYPES).map(([k, { label, en, ja }]) => (
           <button key={k} type="button" role="tab" aria-selected={kind === k} onClick={() => setKind(k)}
-                  className={clsx('chip shrink-0 !px-4 !py-2 !text-sm', kind === k && 'chip-active')}>
+                  className={clsx('chip flex-1 shrink-0 justify-center !px-2 !py-2 !text-sm sm:flex-none sm:!px-4',
+                    kind === k && 'chip-active')}>
             {t(label, en, ja)}
-            <span className="ml-2 tabular-nums opacity-70">
+            <span className="ml-1 tabular-nums opacity-70 sm:ml-2">
               {(catalogue[k] ?? []).filter((p) => tout || adaptee(p)).length}
             </span>
           </button>

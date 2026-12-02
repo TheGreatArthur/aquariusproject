@@ -64,7 +64,7 @@ export default function Plante ({ data }) {
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
         {/* La galerie reste visible pendant la lecture de la colonne de droite, plus haute */}
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <PhotoGallery images={data.images.map((i) => plantPhoto(i.fichier))} credits={data.images} alt={data.nom_commun}/>
+          <PhotoGallery images={data.images.map((i) => plantPhoto(i.fichier))} alt={data.nom_commun}/>
         </div>
 
         <div>

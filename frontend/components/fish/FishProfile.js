@@ -5,6 +5,7 @@ import { ExternalLink } from 'lucide-react';
 
 import RangeMap, { useWorld } from '@/components/fish/RangeMap';
 import { useI18n } from '@/components/I18nProvider';
+import { PhotoCredits } from '@/components/PhotoCredit';
 import Prose, { Italics } from '@/components/Prose';
 
 // Catégories de la Liste rouge UICN
@@ -93,21 +94,22 @@ function RangeLegend ({ points, introduits = [] }) {
   );
 }
 
-/** Liens vers les sources de la fiche et crédit du fond de carte */
-export function ProfileSources ({ sources }) {
+/** Liens vers les sources de la fiche, crédit du fond de carte, puis auteurs et licences des photos */
+export function ProfileSources ({ sources, credits }) {
   const { t } = useI18n();
   return (
     <div>
-      <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted">
+      <p className="flex flex-wrap items-center gap-x-4 text-xs text-muted">
         <span>{t('Sources :', 'Sources:', '出典：')}</span>
         {sources.map((s) => (
           <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer"
-             className="inline-flex items-center gap-1 underline-offset-4 hover:text-accent-glow hover:underline">
+             className="inline-flex items-center gap-1 py-1 underline-offset-4 hover:text-accent-glow hover:underline">
             {s.nom} <ExternalLink className="h-3 w-3"/>
           </a>
         ))}
         <span>· {t('Fond de carte : Natural Earth', 'Base map: Natural Earth', '地図：Natural Earth')}</span>
       </p>
+      <PhotoCredits credits={credits}/>
     </div>
   );
 }
@@ -118,7 +120,8 @@ export function ProfileSources ({ sources }) {
  * place plus bas). `habitatAside` remplace le texte d'habitat et la liste des pays à droite de la carte (plantes) ;
  * sans `comportement`, le bloc n'est pas affiché.
  */
-export default function FishProfile ({ profil, nomScientifique, famille = null, withSources = true, habitatAside = null }) {
+export default function FishProfile ({ profil, nomScientifique, famille = null, credits = null, withSources = true,
+  habitatAside = null }) {
   const { t, locale, term } = useI18n();
   if (!profil)
     return null;
@@ -213,7 +216,7 @@ export default function FishProfile ({ profil, nomScientifique, famille = null, 
           </div>
         )}
 
-        {withSources && <ProfileSources sources={profil.sources}/>}
+        {withSources && <ProfileSources sources={profil.sources} credits={credits}/>}
       </div>
     </section>
   );

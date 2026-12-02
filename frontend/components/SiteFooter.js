@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import clsx from 'clsx';
 
 import { Logo } from '@/components/icons';
 import { LANGUAGE_NAMES, localize, LOCALES } from '@/lib/i18n';
@@ -26,10 +27,10 @@ export default async function SiteFooter () {
 
         <div>
           <h2 className="text-sm font-medium text-muted">{t('Explorer', 'Explore', 'サイト内')}</h2>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-3 space-y-1 text-sm">
             {NAV_LINKS.map(({ href, label, en, ja }) => (
               <li key={href}>
-                <Link href={to(href)} className="text-foreground/80 transition hover:text-accent-glow">{t(label, en, ja)}</Link>
+                <Link href={to(href)} className="inline-block py-1 text-foreground/80 transition hover:text-accent-glow">{t(label, en, ja)}</Link>
               </li>
             ))}
           </ul>
@@ -38,11 +39,11 @@ export default async function SiteFooter () {
         <div>
           <h2 className="text-sm font-medium text-muted">{t('Langue', 'Language', '言語')}</h2>
           {/* Même page dans chaque langue, avec rechargement : la mise en page racine porte la langue */}
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-3 space-y-1 text-sm">
             {LOCALES.map((l) => (
               <li key={l}>
                 <a href={localize(path, l)} hrefLang={l} lang={l} aria-current={l === locale ? 'true' : undefined}
-                   className={l === locale ? 'text-accent-glow' : 'text-foreground/80 transition hover:text-accent-glow'}>
+                   className={clsx('inline-block py-1', l === locale ? 'text-accent-glow' : 'text-foreground/80 transition hover:text-accent-glow')}>
                   {LANGUAGE_NAMES[l]}
                 </a>
               </li>
@@ -58,7 +59,7 @@ export default async function SiteFooter () {
               'Aquarius. This advice is indicative only: always watch your fish.',
               'Aquarius。ここでのアドバイスは目安です。魚の様子を必ず観察してください。')}
           </p>
-          <Link href={to('/cgu')} className="shrink-0 transition hover:text-accent-glow">
+          <Link href={to('/cgu')} className="inline-block shrink-0 py-1 transition hover:text-accent-glow">
             {t('CGU et mentions légales', 'Terms and legal notice', '利用規約・法的表示')}
           </Link>
         </div>

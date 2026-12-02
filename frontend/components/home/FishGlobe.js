@@ -92,18 +92,32 @@ function useNearScreen (ref) {
   return near;
 }
 
-function ZoneList ({ zones, onSelect }) {
+function ZoneList ({ zones, total, onSelect }) {
   const { t } = useI18n();
   const groups = useMemo(() => zonesByRealm(zones), [zones]);
   const especes = useMemo(() => new Set(zones.flatMap((z) => z.especes)).size, [zones]);
+  // Poissons du catalogue absents du globe : formes d'élevage (poissons rouges…) et espèces sans observation localisée
+  const absents = total != null && total > especes ? total - especes : 0;
+  const n = (v) => <span className="tabular-nums">{v}</span>;
 
   return (
     <>
       <div className="border-b border-border/70 p-5 sm:p-6">
         <p className="font-display text-xl font-semibold">
-          <span className="tabular-nums">{zones.length}</span> zones, <span className="tabular-nums">{especes}</span>{' '}
-          {t('espèces', 'species', '種')}
+          {absents > 0
+            ? t(<>{n(zones.length)} zones, {n(especes)} poissons sur {n(total)}</>,
+              <>{n(zones.length)} zones, {n(especes)} of {n(total)} fish</>,
+              <>{n(zones.length)}ゾーン、{n(total)}種中{n(especes)}種の魚</>)
+            : t(<>{n(zones.length)} zones, {n(especes)} poissons</>, <>{n(zones.length)} zones, {n(especes)} fish</>,
+              <>{n(zones.length)}ゾーン、{n(especes)}種の魚</>)}
         </p>
+        {absents > 0 && (
+          <p className="mt-1 text-sm text-muted">
+            {t(<>Les {n(absents)} autres sont des formes d’élevage, comme les poissons rouges, ou des espèces sans observation localisée.</>,
+              <>The other {n(absents)} are bred forms, such as fancy goldfish, or species with no located record.</>,
+              <>残りの{n(absents)}種は、金魚のような改良品種か、観察地点の記録がない種です。</>)}
+          </p>
+        )}
         <p className="mt-1 text-sm text-muted">{t('Touchez un repère sur le globe ou choisissez une zone.', 'Tap a marker on the globe or pick a zone.', '地球儀の目印をタップするか、ゾーンを選んでください。')}</p>
       </div>
       <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5 [scrollbar-width:thin] sm:p-6">
@@ -585,7 +599,7 @@ export default function FishGlobe () {
             ) : selected ? (
               <ZoneDetails zone={selected} poissons={poissonsData?.poissons} onBack={() => select(null)}/>
             ) : (
-              <ZoneList zones={zones} onSelect={select}/>
+              <ZoneList zones={zones} total={poissonsData?.poissons.length} onSelect={select}/>
             )}
           </div>
         </div>

@@ -41,6 +41,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   aurea*, *Rotala rotundifolia*, *Heteranthera dubia*…).
 
 ### Fixed
+- **Photo credits at the bottom of the page**: profiles list their photos' authors and licences under the sources
+  (numbered like the thumbnails), biotope pages list them in « Sources », and the home closing block shows its credit
+  under the card instead of over the photo. Credit, source and footer links are at least 24 px tall for phones.
+- **Heading order in the catalogues**: a hidden « Résultats » h2 sits between the page title and the cards (h3).
+- **Simulator tabs on phones**: Poissons, Invertébrés and Plantes share the row instead of running off the right edge.
+- **Globe count**: « 183 zones, 304 poissons sur 315 », with a line on the 11 others (bred forms such as fancy
+  goldfish, and species with no located record).
+- **SEO details**: canonical address on every page (filters point to the catalogue), own title on the 404 page
+  (« Page introuvable », no canonical or translations), own description on the CGU.
 - **Fish whose family differs from their classification** (42, mostly tetras now in Acestrorhamphidae): the
   « Présentation » block adds « Classé dans le catalogue avec les Characidae » under the classification line.
 - **Simulator fields no longer look filled in**: the grey examples read « ex. 120 », « ex. 7 »… instead of a bare value.

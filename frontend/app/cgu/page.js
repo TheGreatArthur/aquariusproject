@@ -143,7 +143,13 @@ const SECTIONS = [
 
 export async function generateMetadata () {
   const { t } = await getI18n();
-  return { title: t(...TITRE) };
+  return {
+    title: t(...TITRE),
+    description: t('Conditions d\'utilisation et mentions légales d\'Aquarius : éditeur, hébergement, données personnelles du '
+      + 'formulaire de contact et mesure d\'audience sans cookie.', 'Aquarius terms of use and legal notice: publisher, '
+      + 'hosting, personal data from the contact form and cookieless audience measurement.',
+    'Aquarius の利用規約と法的表示：運営者、ホスティング、お問い合わせフォームの個人データ、Cookie を使わないアクセス解析。'),
+  };
 }
 
 export default async function CguPage () {

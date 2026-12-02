@@ -2,6 +2,12 @@ import Link from 'next/link';
 
 import { getI18n } from '@/lib/i18n-server';
 
+export async function generateMetadata () {
+  const { t } = await getI18n();
+  // Ni adresse canonique ni versions traduites pour une adresse qui n'existe pas
+  return { title: t('Page introuvable', 'Page not found', 'ページが見つかりません'), alternates: {} };
+}
+
 export default async function NotFound () {
   const { t, href } = await getI18n();
   return (

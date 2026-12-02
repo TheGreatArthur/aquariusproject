@@ -85,7 +85,7 @@ export default function PlantProfile ({ plante }) {
             </Block>
           </div>
 
-          <ProfileSources sources={plante.sources}/>
+          <ProfileSources sources={plante.sources} credits={plante.images}/>
         </div>
       </section>
     </>

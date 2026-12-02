@@ -18,7 +18,6 @@ export default async function CallToAction () {
         {/* Sur ordinateur, la photo occupe la droite et se fond dans la carte vers le texte */}
         <div className="relative aspect-[16/9] md:order-last md:aspect-auto md:[mask-image:linear-gradient(to_right,transparent,black_35%)]">
           <Image src="/cta-aquascape.jpg" alt="" fill sizes="(min-width: 768px) 55vw, 100vw" className="object-cover"/>
-          <PhotoCredit credit={PHOTO} className="absolute bottom-2 right-3 text-[0.7rem] text-white/75"/>
         </div>
         <div className="px-6 py-12 sm:px-14 sm:py-16">
           <h2 className="text-3xl font-semibold sm:text-4xl">{t('Composez votre bac avant d\'acheter', 'Plan your tank before you buy', '購入前に水槽を組み立てる')}</h2>
@@ -32,6 +31,8 @@ export default async function CallToAction () {
           </Link>
         </div>
       </div>
+      {/* Crédit sous la carte plutôt que sur la photo : lisible et facile à toucher */}
+      <PhotoCredit credit={PHOTO} className="mt-2 text-right text-xs text-muted"/>
     </section>
   );
 }

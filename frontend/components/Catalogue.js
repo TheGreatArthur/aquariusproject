@@ -166,7 +166,8 @@ function CatalogueContent ({ api: endpoint, liste, param, filterKey, options, la
           </p>
         )}
 
-        {/* Résultats */}
+        {/* Résultats ; titre lu seulement par les lecteurs d'écran, pour que les fiches (h3) ne suivent pas directement le h1 */}
+        <h2 className="sr-only">{t('Résultats', 'Results', '検索結果')}</h2>
         {error ? (
           <p className="card mt-10 p-8 text-center text-danger">{t(...texts.error)}</p>
         ) : isLoading ? (

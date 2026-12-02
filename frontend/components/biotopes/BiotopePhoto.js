@@ -1,9 +1,8 @@
 import Image from 'next/image';
 
 import Texte from '@/components/cours/Texte';
-import PhotoCredit from '@/components/PhotoCredit';
 
-/** Photo d'un biotope (milieu naturel ou bac), avec sa légende, son auteur et sa licence */
+/** Photo d'un biotope (milieu naturel ou bac) et sa légende ; l'auteur et la licence sont listés dans les sources de la page */
 export default function BiotopePhoto ({ credit, legende, sizes, priority = false }) {
   return (
     <figure>
@@ -11,10 +10,7 @@ export default function BiotopePhoto ({ credit, legende, sizes, priority = false
         <Image src={`/biotopes/${credit.fichier}`} alt={legende?.replace(/\*/g, '') ?? ''} fill sizes={sizes}
                priority={priority} className="object-cover"/>
       </div>
-      <figcaption>
-        {legende && <p className="mt-3 text-sm text-foreground/85"><Texte>{legende}</Texte></p>}
-        <PhotoCredit credit={credit} className="mt-1 text-xs text-muted"/>
-      </figcaption>
+      {legende && <figcaption className="mt-3 text-sm text-foreground/85"><Texte>{legende}</Texte></figcaption>}
     </figure>
   );
 }

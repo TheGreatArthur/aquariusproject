@@ -54,7 +54,7 @@ export default function Poisson ({ data }) {
         {/* La galerie reste visible pendant la lecture de la colonne de droite, plus haute */}
         <div className="lg:sticky lg:top-24 lg:self-start">
           {/* Crédits des photos Wikimedia Commons des poissons ajoutés par fichier (data/fish/) */}
-          <PhotoGallery images={fishImages(data)} alt={data.nom_commun} credits={data.credits}/>
+          <PhotoGallery images={fishImages(data)} alt={data.nom_commun}/>
         </div>
 
         <div>
@@ -106,7 +106,7 @@ export default function Poisson ({ data }) {
         </div>
       </div>
 
-      <FishProfile profil={data.profil} nomScientifique={data.nom_scientifique} famille={data.nom_famille}/>
+      <FishProfile profil={data.profil} nomScientifique={data.nom_scientifique} famille={data.nom_famille} credits={data.credits}/>
     </div>
   );
 }

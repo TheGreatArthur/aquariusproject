@@ -11,7 +11,7 @@ const BLOCKS = [
 ];
 
 /** Conseils de maintenance d'un invertébré, présentés comme la fiche « Dans la nature », puis les sources */
-export default function InvertebrateCare ({ profil }) {
+export default function InvertebrateCare ({ profil, credits }) {
   const { t } = useI18n();
   return (
     <section className="mt-24" aria-labelledby="aquarium-title">
@@ -30,7 +30,7 @@ export default function InvertebrateCare ({ profil }) {
           </div>
         ))}
 
-        <ProfileSources sources={profil.sources}/>
+        <ProfileSources sources={profil.sources} credits={credits}/>
       </div>
     </section>
   );

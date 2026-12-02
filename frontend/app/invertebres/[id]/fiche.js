@@ -62,7 +62,7 @@ export default function Invertebre ({ data }) {
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
         {/* La galerie reste visible pendant la lecture de la colonne de droite, plus haute */}
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <PhotoGallery images={data.images.map(invertebratePhoto)} alt={data.nom_commun} credits={data.credits}/>
+          <PhotoGallery images={data.images.map(invertebratePhoto)} alt={data.nom_commun}/>
           {/* Certaines galeries d'escargots montrent des coquilles vides, une écrevisse des spécimens de musée */}
           {nonLivingViews(data.credits) && (
             <p className="mt-3 text-xs text-muted">
@@ -127,7 +127,7 @@ export default function Invertebre ({ data }) {
       </div>
 
       <FishProfile profil={data.profil} nomScientifique={data.nom_scientifique} withSources={false}/>
-      <InvertebrateCare profil={data.profil}/>
+      <InvertebrateCare profil={data.profil} credits={data.credits}/>
     </div>
   );
 }

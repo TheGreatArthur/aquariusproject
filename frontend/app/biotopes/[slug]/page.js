@@ -8,6 +8,7 @@ import LoadTankButton from '@/components/biotopes/LoadTankButton';
 import Texte from '@/components/cours/Texte';
 import FishCard from '@/components/fish/FishCard';
 import InvertebrateCard from '@/components/invertebrates/InvertebrateCard';
+import { CreditLinks } from '@/components/PhotoCredit';
 import PlantCard from '@/components/plants/PlantCard';
 import TankPreview from '@/components/TankPreview';
 import { getBiotope, photosDu, textesDu } from '@/content/biotopes';
@@ -208,6 +209,16 @@ export default async function BiotopePage ({ params }) {
             </li>
           ))}
         </ol>
+
+        <h3 className="mt-8 text-base font-semibold">{t('Photos', 'Photos', '写真')}</h3>
+        <ul className="mt-3 max-w-3xl space-y-2 text-sm text-foreground/85">
+          {[...photos.nature, ...photos.bacs].map((photo) => (
+            <li key={photo.fichier}>
+              {textes.legendes[photo.fichier] && <><Texte>{textes.legendes[photo.fichier]}</Texte>{' '}</>}
+              <span className="text-muted">{t('Photo :', 'Photo:', '写真：')} <CreditLinks credit={photo}/></span>
+            </li>
+          ))}
+        </ul>
       </Section>
     </div>
   );
