@@ -13,6 +13,10 @@ import ThemeToggle from '@/components/ThemeToggle';
 import { splitLocale } from '@/lib/i18n';
 import { NAV_LINKS } from '@/lib/navigation';
 
+// Sur ordinateur, le bouton « Simuler un bac » mène déjà au simulateur : pas de lien « Simulation » en double.
+// Le menu mobile le garde, car le bouton y est caché sous 640 px.
+const DESKTOP_LINKS = NAV_LINKS.filter(({ href }) => href !== '/simulation');
+
 export default function SiteHeader () {
   const { t, href: to } = useI18n();
   const pathname = usePathname();
@@ -45,7 +49,7 @@ export default function SiteHeader () {
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
-          {NAV_LINKS.map(({ href, label, en, ja }) => (
+          {DESKTOP_LINKS.map(({ href, label, en, ja }) => (
             <li key={href}>
               <Link
                 href={to(href)}

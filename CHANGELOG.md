@@ -70,6 +70,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   name.
 
 ### Changed
+- **No duplicate simulator entry in the desktop menu**: the « Simuler un bac » button stays, the « Simulation » link
+  goes (it stays in the phone menu, where the button is hidden, and in the footer).
 - **Less of the generated-site look, continued**: the home steps are numbered instead of icon tiles, and profile
   blocks keep their title alone; question headlines become plain titles (« Écrire à Aquarius », « Biotopes d'eau
   douce », « Parcourir par famille »…, the 404 keeps its line); the home figures read as one sentence instead of a
