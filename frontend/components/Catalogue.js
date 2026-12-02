@@ -115,7 +115,7 @@ function CatalogueContent ({ api: endpoint, liste, param, filterKey, options, la
 
       <section className="container">
         {/* Filtres */}
-        <div className="sticky top-16 z-30 -mx-4 border-b border-border/60 bg-background/85 px-4 py-4 backdrop-blur-xl sm:mx-0 sm:rounded-2xl sm:border sm:px-5">
+        <div className="sticky top-16 z-30 -mx-4 border-b border-border/60 bg-background px-4 py-4 sm:mx-0 sm:rounded-2xl sm:border sm:px-5">
           <div className={clsx('grid gap-3', select && 'sm:grid-cols-[minmax(0,1fr)_16rem]')}>
             <label className="relative block">
               <span className="sr-only">{t(...texts.search)}</span>

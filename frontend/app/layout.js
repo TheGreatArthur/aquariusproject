@@ -57,7 +57,7 @@ export default async function RootLayout ({ children }) {
         {/* Thème choisi ou celui du système, appliqué avant le premier affichage */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }}/>
       </head>
-      <body className="grain flex min-h-screen flex-col">
+      <body className="flex min-h-screen flex-col">
         <a href="#contenu" className="skip-link">{t('Aller au contenu', 'Skip to content', '本文へ移動')}</a>
         <I18nProvider locale={locale}>
           <Providers>

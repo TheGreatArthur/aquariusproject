@@ -124,7 +124,7 @@ export default function Bac ({ bac, evaluation, litrage, onChange, onClear }) {
       {/* Téléphone : état du bac toujours visible, qui mène au bac */}
       {bac.length > 0 && (
         <a href="#mon-bac" className="card fixed inset-x-4 bottom-4 z-30 flex items-center justify-between gap-3
-                                      bg-surface/95 px-5 py-3 text-sm backdrop-blur lg:hidden">
+                                      bg-surface px-5 py-3 text-sm lg:hidden">
           <span>{t('Mon bac :', 'My tank:', 'マイ水槽：')} {bac.length} {t(`espèce${bac.length > 1 ? 's' : ''}`, 'species', '種')}</span>
           <span className={clsx('font-medium', verdict === 'ok' ? 'text-success'
             : verdict === 'warning' ? 'text-warning' : 'text-danger')}>

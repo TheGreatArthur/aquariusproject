@@ -39,7 +39,7 @@ export default function SiteHeader () {
     <header
       className={clsx(
         'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
-        scrolled || open ? 'border-b border-border/70 bg-background/80 backdrop-blur-xl' : 'bg-transparent',
+        scrolled || open ? 'border-b border-border/70 bg-background' : 'bg-transparent',
       )}
     >
       <nav className="container flex h-16 items-center justify-between" aria-label={t('Navigation principale', 'Main navigation', 'メインナビゲーション')}>

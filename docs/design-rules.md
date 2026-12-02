@@ -6,7 +6,9 @@ to every new page or component.
 
 ## Tokens and shapes
 - **One accent**, `accent` (`#2DD4BF`), for actions, links and highlights. No gradient text, no glow
-  shadows, no blurred colour blobs behind content.
+  shadows, no blurred colour blobs behind content (page titles included), no gradient-tinted blocks.
+- **Flat surfaces**: no grain overlay and no frosted glass; the header, the sticky filter bar and the cards have a
+  plain background.
 - **Corner radius:** containers and images `rounded-2xl`, form controls and small tiles `rounded-xl`,
   buttons and chips `rounded-full`.
 - **Numbers** that are compared (stats, ranges, quantities) use `tabular-nums`.

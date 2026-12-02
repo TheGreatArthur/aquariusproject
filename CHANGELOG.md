@@ -70,6 +70,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   name.
 
 ### Changed
+- **Flat surfaces, no generated-site effects**: no teal halo behind inner page titles (it also ended in a
+  hard line under the title), no film grain over the page (invisible, a full-screen layer for nothing), no teal
+  gradient on the home closing block, and no frosted glass: the header, the catalogue filter bar and the simulator's
+  phone bar are opaque, the cards lose their background blur.
 - **No box in a box on fish and invertebrate profiles**: in the « Présentation » block, the scientific name,
   classification and IUCN status sit in a plain column next to the text instead of a second bordered frame.
 - **No duplicate simulator entry in the desktop menu**: the « Simuler un bac » button stays, the « Simulation » link

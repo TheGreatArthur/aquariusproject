@@ -15,7 +15,7 @@ export default async function CallToAction () {
   const { t, href } = await getI18n();
   return (
     <section className="container pt-8">
-      <div className="relative isolate grid overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-accent/15 via-surface to-surface md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <div className="relative isolate grid overflow-hidden rounded-2xl border border-border bg-surface md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         {/* Sur ordinateur, la photo occupe la droite et se fond dans la carte vers le texte */}
         <div className="relative aspect-[16/9] md:order-last md:aspect-auto md:[mask-image:linear-gradient(to_right,transparent,black_35%)]">
           <Image src="/cta-aquascape.jpg" alt="" fill sizes="(min-width: 768px) 55vw, 100vw" className="object-cover"/>
