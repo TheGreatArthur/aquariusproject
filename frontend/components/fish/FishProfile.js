@@ -140,7 +140,7 @@ export default function FishProfile ({ profil, nomScientifique, withSources = tr
               <div className="space-y-4 text-[0.95rem] leading-relaxed text-foreground/85">
                 <Prose text={profil.presentation}/>
               </div>
-              <dl className="grid content-start gap-5 rounded-xl border border-border/70 bg-background/40 p-5">
+              <dl className="grid content-start gap-5">
                 <Fact label={t('Nom scientifique', 'Scientific name', '学名')}>
                   <i>{profil.nom_valide ?? nomScientifique}</i> {profil.auteur}
                   {profil.nom_valide && (

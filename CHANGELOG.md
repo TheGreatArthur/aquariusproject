@@ -70,6 +70,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   name.
 
 ### Changed
+- **No box in a box on fish and invertebrate profiles**: in the « Présentation » block, the scientific name,
+  classification and IUCN status sit in a plain column next to the text instead of a second bordered frame.
 - **No duplicate simulator entry in the desktop menu**: the « Simuler un bac » button stays, the « Simulation » link
   goes (it stays in the phone menu, where the button is hidden, and in the footer).
 - **Less of the generated-site look, continued**: the home steps are numbered instead of icon tiles, and profile
