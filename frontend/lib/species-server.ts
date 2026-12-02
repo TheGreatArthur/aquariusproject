@@ -17,6 +17,16 @@ export async function getSpecies (catalogue: 'poissons' | 'invertebres' | 'plant
   return res?.ok ? res.json() : null;
 }
 
+/**
+ * Start of a profile's meta description: « Faux-néon (Paracheirodon simulans, Characidae) », or, for a species with no
+ * common name, « Aciotis acuminifolia (Melastomataceae) » instead of the scientific name twice.
+ */
+export function descriptionHead (p: ApiItem, famille: string, ja = false): string {
+  const sansNomCommun = p.nom_commun.trim().toLowerCase() === p.nom_scientifique.trim().toLowerCase();
+  const inner = sansNomCommun ? famille : `${p.nom_scientifique}${ja ? '、' : ', '}${famille}`;
+  return ja ? `${p.nom_commun}（${inner}）` : `${p.nom_commun} (${inner})`;
+}
+
 /** A whole catalogue list read on the server, in the page's language; empty if the API cannot be reached */
 export async function getCatalogue (catalogue: 'poissons' | 'invertebres' | 'plantes'): Promise<ApiItem[]> {
   const { api } = await getI18n();

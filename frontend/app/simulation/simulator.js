@@ -90,12 +90,13 @@ export default function Simulator () {
           </Link>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {/* Exemples préfixés « ex. » : un « 120 » gris seul passait pour une valeur déjà saisie */}
           {FIELDS.map(({ name, label, en, ja, unit, placeholder }) => (
             <label key={name} htmlFor={name}>
               <span className="label">{t(label, en, ja)}</span>
               <span className="relative block">
                 <input id={name} name={name} className="input pr-10 tabular-nums" inputMode="decimal" autoComplete="off"
-                       placeholder={placeholder} value={eau[name] ?? ''}
+                       placeholder={t(`ex. ${placeholder}`, `e.g. ${placeholder}`, `例：${placeholder}`)} value={eau[name] ?? ''}
                        onChange={(e) => setEau({ ...eau, [name]: e.target.value.replace(',', '.') })}/>
                 {unit && <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted">{unit}</span>}
               </span>

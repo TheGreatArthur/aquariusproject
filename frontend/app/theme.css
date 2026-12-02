@@ -35,8 +35,9 @@ html[data-theme='light'] {
   --color-border: 207 221 230;
   --color-foreground: 11 26 38;
   --color-muted: 74 96 114;
-  --color-accent: 13 148 136;
-  --color-accent-glow: 15 118 110;
+  /* Teal plus foncé qu'en sombre : texte et boutons à 5,2:1 sur fond clair (le 13 148 136 d'avant restait à 3,6:1) */
+  --color-accent: 15 118 110;
+  --color-accent-glow: 17 94 89;
   --color-danger: 225 29 72;
   --color-warning: 180 83 9;
   --color-success: 4 120 87;

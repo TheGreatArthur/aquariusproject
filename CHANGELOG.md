@@ -41,6 +41,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   aurea*, *Rotala rotundifolia*, *Heteranthera dubia*…).
 
 ### Fixed
+- **Fish whose family differs from their classification** (42, mostly tetras now in Acestrorhamphidae): the
+  « Présentation » block adds « Classé dans le catalogue avec les Characidae » under the classification line.
+- **Simulator fields no longer look filled in**: the grey examples read « ex. 120 », « ex. 7 »… instead of a bare value.
+- **Light theme contrast**: the teal is one shade darker in light mode only, so button and link text reach 5.2:1
+  (it was 3.6:1); the dark theme is unchanged.
+- **Profile descriptions for species without a common name** no longer repeat the scientific name
+  (« Aciotis acuminifolia (Melastomataceae) : … »).
 - **Simulator species list**: long common names were squeezed into a column a few dozen pixels wide (next to
   "My tank", with the behaviour badge), and broke word by word. The four key values now sit under the name, so the
   name gets the full width on every screen size.

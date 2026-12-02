@@ -1,7 +1,7 @@
 import Fiche from './fiche';
 import SpeciesUnavailable from '@/components/SpeciesUnavailable';
 import { getI18n } from '@/lib/i18n-server';
-import { getSpecies } from '@/lib/species-server';
+import { descriptionHead, getSpecies } from '@/lib/species-server';
 
 export async function generateMetadata ({ params }) {
   const { t } = await getI18n();
@@ -10,11 +10,10 @@ export async function generateMetadata ({ params }) {
     return { title: t('Fiche invertébré', 'Invertebrate profile', '無脊椎動物の図鑑') };
   const image = p.images?.[0] && `/invertebrates/${p.images[0]}`;
   const title = p.nom_commun;
-  const description = t(`${p.nom_commun} (${p.nom_scientifique}, ${p.famille}) : taille, volume minimum, `
-    + 'paramètres d\'eau, comportement, habitat naturel et maintenance en aquarium.', `${p.nom_commun} `
-    + `(${p.nom_scientifique}, ${p.famille}): size, minimum volume, water parameters, behaviour, natural habitat `
-    + 'and aquarium care.', `${p.nom_commun}（${p.nom_scientifique}、${p.famille}）：サイズ、最小水量、水質、行動、自然の生息地、`
-    + '水槽での飼育。');
+  const head = descriptionHead(p, p.famille);
+  const description = t(`${head} : taille, volume minimum, paramètres d'eau, comportement, habitat naturel et `
+    + 'maintenance en aquarium.', `${head}: size, minimum volume, water parameters, behaviour, natural habitat and `
+    + 'aquarium care.', `${descriptionHead(p, p.famille, true)}：サイズ、最小水量、水質、行動、自然の生息地、水槽での飼育。`);
   // L'objet openGraph d'une fiche remplace celui du site : il reprend le titre et la description
   return { title, description, openGraph: { title, description, images: image ? [image] : undefined } };
 }

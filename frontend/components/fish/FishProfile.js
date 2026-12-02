@@ -118,12 +118,16 @@ export function ProfileSources ({ sources }) {
  * place plus bas). `habitatAside` remplace le texte d'habitat et la liste des pays à droite de la carte (plantes) ;
  * sans `comportement`, le bloc n'est pas affiché.
  */
-export default function FishProfile ({ profil, nomScientifique, withSources = true, habitatAside = null }) {
-  const { t, locale } = useI18n();
+export default function FishProfile ({ profil, nomScientifique, famille = null, withSources = true, habitatAside = null }) {
+  const { t, locale, term } = useI18n();
   if (!profil)
     return null;
 
   const uicn = UICN[profil.uicn];
+  // La classification suit la taxinomie récente (ex. Acestrorhamphidae, détachée des Characidae en 2024) ; le catalogue garde
+  // la famille courante en aquariophilie. On signale l'écart, sauf pour les groupes du catalogue (« Cichlidae américain »).
+  const familleClassification = profil.classification?.split('›').at(-1).trim();
+  const familleCatalogue = famille && familleClassification && !famille.startsWith(familleClassification) ? famille : null;
 
   return (
     <section className="mt-24" aria-labelledby="fiche-title">
@@ -149,7 +153,16 @@ export default function FishProfile ({ profil, nomScientifique, withSources = tr
                     </span>
                   )}
                 </Fact>
-                {profil.classification && <Fact label={t('Classification', 'Classification', '分類')}>{profil.classification}</Fact>}
+                {profil.classification && (
+                  <Fact label={t('Classification', 'Classification', '分類')}>
+                    {profil.classification}
+                    {familleCatalogue && (
+                      <span className="mt-1 block text-xs text-muted">
+                        {t('Classé dans le catalogue avec les', 'Listed in the catalogue under', 'カタログでの分類：')} {term(familleCatalogue)}
+                      </span>
+                    )}
+                  </Fact>
+                )}
                 {uicn && (
                   <Fact label={t('Liste rouge UICN', 'IUCN Red List', 'IUCN レッドリスト')}>
                     <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs ${uicn.tone}`}>

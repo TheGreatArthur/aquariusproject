@@ -106,7 +106,7 @@ export default function Poisson ({ data }) {
         </div>
       </div>
 
-      <FishProfile profil={data.profil} nomScientifique={data.nom_scientifique}/>
+      <FishProfile profil={data.profil} nomScientifique={data.nom_scientifique} famille={data.nom_famille}/>
     </div>
   );
 }

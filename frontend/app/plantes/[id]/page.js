@@ -1,7 +1,7 @@
 import Fiche from './fiche';
 import SpeciesUnavailable from '@/components/SpeciesUnavailable';
 import { getI18n } from '@/lib/i18n-server';
-import { getSpecies } from '@/lib/species-server';
+import { descriptionHead, getSpecies } from '@/lib/species-server';
 
 export async function generateMetadata ({ params }) {
   const { t } = await getI18n();
@@ -10,10 +10,10 @@ export async function generateMetadata ({ params }) {
     return { title: t('Fiche plante', 'Plant profile', '水草の図鑑') };
   const image = p.images?.[0] && `/plants/${p.images[0].fichier}`;
   const title = p.nom_commun;
-  const description = t(`${p.nom_commun} (${p.nom_scientifique}, ${p.famille}) : pH, KH, température, lumière, `
-    + 'hauteur, emplacement et entretien en aquarium.', `${p.nom_commun} (${p.nom_scientifique}, ${p.famille}): `
-    + 'pH, KH, temperature, light, height, position and aquarium care.', `${p.nom_commun}（${p.nom_scientifique}、${p.famille}）：`
-    + 'pH、KH、水温、光量、草丈、配置、水槽での育て方。');
+  const head = descriptionHead(p, p.famille);
+  const description = t(`${head} : pH, KH, température, lumière, hauteur, emplacement et entretien en aquarium.`,
+    `${head}: pH, KH, temperature, light, height, position and aquarium care.`,
+    `${descriptionHead(p, p.famille, true)}：pH、KH、水温、光量、草丈、配置、水槽での育て方。`);
   // L'objet openGraph d'une fiche remplace celui du site : il reprend le titre et la description
   return { title, description, openGraph: { title, description, images: image ? [image] : undefined } };
 }
