@@ -54,7 +54,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Two more species on the globe** (306 of 315): *Corydoras duplicareus* and *Pseudomugil furcatus* had no GBIF
   record, so their profiles now carry the type locality from the Catalog of Fishes (rio Poranga near Cucuí, upper
   rio Negro, placed with the Biotope Aquarium Project; Kwagila River, Papuan peninsula, placed with GeoNames), which
-  also shows on their range maps.
+  also shows on their range maps (API snapshot `backend/demo/aquarius.db` updated for these two profiles only).
 - **SEO details**: canonical address on every page (filters point to the catalogue), own title on the 404 page
   (« Page introuvable », no canonical or translations), own description on the CGU.
 - **Fish whose family differs from their classification** (42, mostly tetras now in Acestrorhamphidae): the
