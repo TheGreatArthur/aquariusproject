@@ -26,8 +26,10 @@ export default function SiteHeader () {
   const [openOn, setOpenOn] = useState(null);
   const open = openOn === pathname;
 
+  // Transparent seulement tout en haut (au-dessus de la photo de l'accueil) : opaque dès le premier pixel défilé,
+  // sans fondu, pour que le texte ne passe jamais visible sous le menu
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 0);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -38,7 +40,7 @@ export default function SiteHeader () {
   return (
     <header
       className={clsx(
-        'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
+        'fixed inset-x-0 top-0 z-50',
         scrolled || open ? 'border-b border-border/70 bg-background' : 'bg-transparent',
       )}
     >

@@ -41,6 +41,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   aurea*, *Rotala rotundifolia*, *Heteranthera dubia*…).
 
 ### Fixed
+- **Header over the text while scrolling**: the menu bar stayed see-through for the first 12 px and then faded in
+  over 300 ms, so the page text showed under it; it now turns opaque on the first pixel scrolled, with no fade, and
+  stays transparent only at the very top (over the home photo).
 - **Photo credits at the bottom of the page**: profiles list their photos' authors and licences under the sources
   (numbered like the thumbnails), biotope pages list them in « Sources », and the home closing block shows its credit
   under the card instead of over the photo. Credit, source and footer links are at least 24 px tall for phones.
