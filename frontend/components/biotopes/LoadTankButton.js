@@ -1,7 +1,6 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { ArrowRight } from 'lucide-react';
 
 import { useI18n } from '@/components/I18nProvider';
 import { evenement } from '@/lib/analytics';
@@ -28,7 +27,7 @@ export default function LoadTankButton ({ biotope, eau, contenu }) {
 
   return (
     <button type="button" onClick={charger} className="btn-primary mt-5">
-      {t('Ouvrir dans le simulateur', 'Open in the simulator', 'シミュレーターで開く')} <ArrowRight className="h-4 w-4"/>
+      {t('Ouvrir dans le simulateur', 'Open in the simulator', 'シミュレーターで開く')}
     </button>
   );
 }

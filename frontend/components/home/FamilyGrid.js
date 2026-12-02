@@ -4,7 +4,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import useSWR from 'swr';
 import clsx from 'clsx';
-import { ArrowRight } from 'lucide-react';
 
 import { useI18n } from '@/components/I18nProvider';
 import { FEATURED_FAMILIES, familyHref } from '@/lib/families';
@@ -27,7 +26,7 @@ export default function FamilyGrid () {
           </h2>
         </div>
         <Link href={href('/poissons')} className="btn-ghost self-start md:self-auto">
-          {t('Toutes les espèces', 'All species', 'すべての種')} <ArrowRight className="h-4 w-4"/>
+          {t('Toutes les espèces', 'All species', 'すべての種')}
         </Link>
       </div>
 

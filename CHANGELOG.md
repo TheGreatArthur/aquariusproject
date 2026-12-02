@@ -70,6 +70,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   name.
 
 ### Changed
+- **No arrow icons on buttons**: « Simuler un bac » (home hero and closing block), « Toutes les espèces » and
+  « Ouvrir dans le simulateur » are plain text buttons; the hero keeps its teal « votre bac » and its two buttons.
 - **Flat surfaces, no generated-site effects**: no teal halo behind inner page titles (it also ended in a
   hard line under the title), no film grain over the page (invisible, a full-screen layer for nothing), no teal
   gradient on the home closing block, and no frosted glass: the header, the catalogue filter bar and the simulator's

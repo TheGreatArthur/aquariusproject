@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 
 import { getI18n } from '@/lib/i18n-server';
 
@@ -43,7 +42,7 @@ export default async function Hero () {
 
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href={href('/simulation')} className="btn-primary !px-6 !py-3 text-base">
-              {t('Simuler un bac', 'Plan a tank', '水槽をシミュレート')} <ArrowRight className="h-4 w-4"/>
+              {t('Simuler un bac', 'Plan a tank', '水槽をシミュレート')}
             </Link>
             <Link href={href('/poissons')} className="btn-ghost !px-6 !py-3 text-base">
               {t('Explorer les espèces', 'Explore the species', '種を探す')}

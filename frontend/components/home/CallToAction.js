@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 
 import PhotoCredit from '@/components/PhotoCredit';
 import { getI18n } from '@/lib/i18n-server';
@@ -29,7 +28,7 @@ export default async function CallToAction () {
               'シミュレーターは無料で、選んだ内容はブラウザに保存されます。')}
           </p>
           <Link href={href('/simulation')} className="btn-primary mt-8 !px-6 !py-3 text-base">
-            {t('Simuler un bac', 'Plan a tank', '水槽をシミュレート')} <ArrowRight className="h-4 w-4"/>
+            {t('Simuler un bac', 'Plan a tank', '水槽をシミュレート')}
           </Link>
         </div>
       </div>
