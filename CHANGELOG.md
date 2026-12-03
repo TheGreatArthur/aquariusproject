@@ -45,6 +45,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   aurea*, *Rotala rotundifolia*, *Heteranthera dubia*…).
 
 ### Fixed
+- **Two profiles without a classification**: *Parambassis ranga* (Ovalentaria › Ambassidae, an order-less
+  family per FishBase and Betancur-R. et al. 2017) and *Rineloricaria* sp. Red (Siluriformes › Loricariidae); the
+  API snapshot only changes these two rows.
 - **Header over the text while scrolling**: the menu bar stayed see-through for the first 12 px and then faded in
   over 300 ms, so the page text showed under it; it now turns opaque on the first pixel scrolled, with no fade, and
   stays transparent only at the very top (over the home photo).
