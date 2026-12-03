@@ -1,29 +1,29 @@
 /**
- * Arbre des poissons du catalogue : grands groupes évolutifs › ordre › famille › (genre) › espèce.
+ * Arbre des poissons du catalogue : grands groupes évolutifs › ordre › famille › espèces.
  * L'ordre et la famille viennent de la ligne « Classification » des fiches (« Characiformes › Acestrorhamphidae ») ;
  * le squelette évolutif et les noms courants, de lib/taxa.ts.
  *
  * Règles pour afficher moins :
- * - un genre n'a son propre nœud que s'il regroupe au moins deux espèces dans une famille qui a plusieurs genres ;
- *   sinon ses espèces se rangent directement sous la famille (le nom scientifique dit déjà le genre) ;
- * - sous les grands groupes, une seule branche est ouverte à la fois (ordre, famille, genre) ;
+ * - les espèces d'une famille ouverte forment une galerie de photos, triées par nom scientifique (les genres restent
+ *   côte à côte, sans nœud à eux) ;
+ * - sous les grands groupes, une seule branche est ouverte à la fois (un ordre, une famille) ;
  * - ouvrir une branche qui n'a qu'un enfant ouvre aussi cet enfant, jusqu'aux espèces ;
- * - un ordre d'une seule famille au même nom courant (Cichliformes › Cichlidae, « Cichlidés ») ne fait qu'une ligne.
+ * - un ordre d'une seule famille au même nom courant (Cichliformes › Cichlidae, « Cichlidés ») ne fait qu'une carte.
  */
 
-import { searchKey } from './fish';
+import { FEATURED_FAMILIES } from './families';
+import { fishImages, searchKey } from './fish';
 import { NOMS, SQUELETTE, type Branche } from './taxa';
 
-export type Niveau = 'racine' | 'clade' | 'ordre' | 'famille' | 'genre' | 'espece';
+export type Niveau = 'racine' | 'clade' | 'ordre' | 'famille' | 'espece';
 
 export interface PoissonArbre {
   id: number
   nom_commun: string
   nom_scientifique: string
   nom_famille?: string | null
-  nom_genre?: string | null
   classification?: string | null
-  images?: string[] | null
+  images?: string[]
 }
 
 export interface Noeud {
@@ -36,21 +36,25 @@ export interface Noeud {
   poisson?: PoissonArbre
   /** Famille unique fondue dans son ordre (même nom courant) */
   famille?: string
+  /** Photo de la carte d'un ordre ou d'une famille */
+  photo?: string
 }
 
 export const AUTRES = 'Autres';
 const parNom = (a: Noeud, b: Noeud) => a.nom.localeCompare(b.nom, 'fr', { sensitivity: 'base' });
 // Niveaux où une seule branche reste ouverte à la fois
-const ACCORDEON = new Set<Niveau>(['ordre', 'famille', 'genre']);
+const ACCORDEON = new Set<Niveau>(['ordre', 'famille']);
+
+// Photos choisies pour les familles de l'accueil ; les cichlidés reprennent celle des cichlidés américains (scalaire)
+const PHOTOS_FAMILLES: Record<string, string> = {
+  ...Object.fromEntries(FEATURED_FAMILIES.map((f) => [f.nom, f.image])),
+  Cichlidae: '/families/cichlidae-americain.jpg',
+};
 
 /** Ordre (ou grand groupe) et famille d'une espèce : ceux de sa fiche, sinon la famille du catalogue */
 export function rangs (p: PoissonArbre) {
   const [ordre, famille] = (p.classification ?? '').split('›').map((s) => s.trim());
-  return {
-    ordre: famille ? ordre : AUTRES,
-    famille: famille || p.nom_famille || AUTRES,
-    genre: p.nom_genre || p.nom_scientifique.split(' ')[0],
-  };
+  return { ordre: famille ? ordre : AUTRES, famille: famille || p.nom_famille || AUTRES };
 }
 
 const noeud = (nom: string, niveau: Niveau, parent: Noeud | null, key = `${parent?.key ?? ''}/${nom}`): Noeud =>
@@ -67,11 +71,9 @@ export function construireArbre (poissons: PoissonArbre[]) {
   };
   const racine = squelette(SQUELETTE, null);
 
-  // Espèces groupées par famille, puis par genre
-  const familles = new Map<Noeud, Map<string, PoissonArbre[]>>();
-  const familleDe = new Map<string, Noeud>();
+  const familles = new Map<string, Noeud>();
   for (const p of poissons) {
-    const { ordre, famille, genre } = rangs(p);
+    const { ordre, famille } = rangs(p);
     let groupe = index.get(ordre);
     if (!groupe || groupe.niveau === 'racine') {
       groupe = index.get(AUTRES) ?? noeud(AUTRES, 'ordre', racine);
@@ -81,60 +83,58 @@ export function construireArbre (poissons: PoissonArbre[]) {
       }
     }
     const cle = `${groupe.key}/${famille}`;
-    let f = familleDe.get(cle);
+    let f = familles.get(cle);
     if (!f) {
       f = noeud(famille, 'famille', groupe);
-      familleDe.set(cle, f);
-      familles.set(f, new Map());
+      familles.set(cle, f);
       // Familles sans ordre (Ambassidae) avant les ordres du groupe, comme dans la classification
       if (groupe.niveau === 'clade')
         groupe.enfants.unshift(f);
       else
         groupe.enfants.push(f);
     }
-    const genres = familles.get(f)!;
-    genres.set(genre, [...(genres.get(genre) ?? []), p]);
+    f.enfants.push({ ...noeud(p.nom_scientifique, 'espece', f, `espece/${p.id}`), poisson: p });
   }
 
-  for (const [f, genres] of familles) {
-    for (const [genre, especes] of genres) {
-      const parent = genres.size > 1 && especes.length > 1 ? noeud(genre, 'genre', f) : f;
-      if (parent !== f)
-        f.enfants.push(parent);
-      for (const p of especes)
-        parent.enfants.push({ ...noeud(p.nom_scientifique, 'espece', parent, `espece/${p.id}`), poisson: p });
-    }
-  }
-
-  // Totaux, tri alphabétique sous les ordres, groupes vides retirés
+  // Totaux, tri alphabétique sous les ordres, groupes vides retirés ; photo : celle choisie pour la famille, sinon
+  // celle de l'espèce la plus ancienne du catalogue (les premières sont les plus courantes en aquarium)
+  const premiere = new Map<Noeud, PoissonArbre>();
   const finir = (n: Noeud): number => {
     if (n.niveau === 'espece')
       return (n.total = 1);
     n.enfants = n.enfants.filter((e) => finir(e) > 0);
-    if (n.niveau === 'ordre' || n.niveau === 'famille' || n.niveau === 'genre')
+    if (n.niveau === 'ordre' || n.niveau === 'famille')
       n.enfants.sort(parNom);
+    const candidats = n.enfants.map((e) => e.poisson ?? premiere.get(e)).filter((p): p is PoissonArbre => !!p);
+    if (candidats.length)
+      premiere.set(n, candidats.reduce((a, b) => (b.id < a.id ? b : a)));
     return (n.total = n.enfants.reduce((s, e) => s + e.total, 0));
   };
   finir(racine);
 
-  // Ordre d'une seule famille au même nom courant : une seule ligne, les espèces directement sous l'ordre
-  const nbFamilles = new Set([...familleDe.values()].map((f) => f.nom)).size;
+  // Ordre d'une seule famille au même nom courant : une seule carte, les espèces directement sous l'ordre
   const fondre = (n: Noeud) => {
     const [f] = n.enfants;
     if (n.niveau === 'ordre' && n.enfants.length === 1 && NOMS[n.nom]?.[0] === NOMS[f.nom]?.[0]) {
       n.famille = f.nom;
       n.enfants = f.enfants.map((e) => ({ ...e, parent: n }));
-      n.enfants.forEach((e) => e.enfants.forEach((s) => { s.parent = e; }));
     }
     n.enfants.forEach(fondre);
   };
   fondre(racine);
 
   const tous = new Map<string, Noeud>();
-  const indexer = (n: Noeud) => { tous.set(n.key, n); n.enfants.forEach(indexer); };
+  const indexer = (n: Noeud) => {
+    tous.set(n.key, n);
+    if (n.niveau === 'ordre' || n.niveau === 'famille') {
+      const p = premiere.get(n);
+      n.photo = PHOTOS_FAMILLES[n.famille ?? n.nom] ?? (p && fishImages(p)[0]);
+    }
+    n.enfants.forEach(indexer);
+  };
   indexer(racine);
   const ordres = [...tous.values()].filter((n) => n.niveau === 'ordre').length;
-  return { racine, noeuds: tous, ordres, familles: nbFamilles };
+  return { racine, noeuds: tous, ordres, familles: new Set([...familles.values()].map((f) => f.nom)).size };
 }
 
 /** Clés des ancêtres d'un nœud, du parent à la racine */
@@ -218,61 +218,128 @@ export function chercher (racine: Noeud, texte: string) {
   return { trouvees, ouverts };
 }
 
-export interface Place {
-  noeud: Noeud
+/** Une galerie : les espèces d'une famille ouverte, en tuiles photo dans un panneau sous sa carte */
+export interface Galerie {
   x: number
   y: number
-  depth: number
-  ouvert: boolean
-  parent: Place | null
+  largeur: number
+  hauteur: number
+  colonnes: number
+  tuiles: { noeud: Noeud, x: number, y: number }[]
 }
 
-export interface Mesures {
-  /** Largeur du nom d'un groupe (nom courant et nom scientifique, sur deux lignes) */
-  groupe: (n: Noeud) => number
-  /** Largeur de la ligne d'une espèce (nom courant et nom scientifique) */
-  espece: (n: Noeud) => number
-  hauteurGroupe: number
-  hauteurEspece: number
-  ecart: number
+export interface Place {
+  noeud: Noeud
+  depth: number
+  /** Étiquette (racine, grand groupe) ou carte (ordre, famille) */
+  forme: 'etiquette' | 'carte'
+  x: number
+  top: number
+  largeur: number
+  hauteur: number
+  /** Milieu vertical, où arrivent et partent les branches */
+  cy: number
+  /** Point où arrive la branche du parent, et d'où partent celles des enfants */
+  entree: number
+  sortie: number
+  ouvert: boolean
+  parent: Place | null
+  galerie?: Galerie
+}
+
+export interface Geometrie {
+  /** Largeur du texte d'une étiquette (bornée par le composant) */
+  etiquette: (n: Noeud) => number
+  hauteurEtiquette: number
+  carte: { largeur: number, hauteur: number }
+  tuile: { largeur: number, hauteur: number }
+  ecartTuiles: number
+  ecartLignes: number
+  ecartColonnes: number
+  /** Largeur du cadre : les galeries la remplissent */
+  largeurDispo: number
+  /** Nombre de colonnes visé pour une galerie (moins si la famille a moins d'espèces) */
+  colonnesGalerie: number
+  /** Marge intérieure du panneau d'une galerie */
+  margeGalerie: number
 }
 
 /**
- * Cladogramme horizontal : une ligne par feuille visible (espèce ou groupe replié), chaque groupe ouvert centré sur ses
- * enfants ; une colonne par profondeur, aussi large que le plus long nom visible à cette profondeur.
+ * Arbre horizontal : une colonne par profondeur ; une ligne par groupe replié ; chaque groupe ouvert centré sur ses
+ * enfants ; une famille ouverte occupe sa carte puis la galerie de ses espèces dessous, sur toute la largeur restante.
  */
-export function disposer (racine: Noeud, ouverts: Set<string>, m: Mesures) {
+export function disposer (racine: Noeud, ouverts: Set<string>, g: Geometrie) {
+  const estOuvert = (n: Noeud) => n.enfants.length > 0 && ouverts.has(n.key);
+  const forme = (n: Noeud) => (n.niveau === 'racine' || n.niveau === 'clade' ? 'etiquette' : 'carte');
+  const largeurDe = (n: Noeud) => (forme(n) === 'etiquette' ? g.etiquette(n) : g.carte.largeur);
+
+  // 1. Largeur de chaque colonne : le nœud visible le plus large à cette profondeur
+  const colonnes: number[] = [];
+  const mesurer = (n: Noeud, d: number) => {
+    if (n.niveau === 'espece')
+      return;
+    colonnes[d] = Math.max(colonnes[d] ?? 0, largeurDe(n));
+    if (estOuvert(n))
+      n.enfants.forEach((e) => mesurer(e, d + 1));
+  };
+  mesurer(racine, 0);
+  const xs = colonnes.map((_, d) => colonnes.slice(0, d).reduce((s, w) => s + w + g.ecartColonnes, 0));
+
+  // 2. Placement de haut en bas. Lignes (cartes et étiquettes) et panneaux de galerie sont notés dans l'ordre :
+  // ceux d'un sous-arbre forment une suite continue
   const places: Place[] = [];
+  const lignes: number[] = [];
+  const panneaux: [number, number][] = [];
   let y = 0;
+  let largeur = 0;
   const placer = (n: Noeud, depth: number, parent: Place | null): Place => {
-    const ouvert = n.enfants.length > 0 && ouverts.has(n.key);
-    const p: Place = { noeud: n, x: 0, y: 0, depth, ouvert, parent };
+    const f = forme(n);
+    const ouvert = estOuvert(n);
+    const hauteur = f === 'etiquette' ? g.hauteurEtiquette : g.carte.hauteur;
+    // Étiquette alignée à droite de sa colonne (son point au bout) ; carte au début de la colonne
+    const w = f === 'etiquette' ? colonnes[depth] : g.carte.largeur;
+    const sortie = xs[depth] + w;
+    const p: Place = { noeud: n, depth, forme: f, x: xs[depth], top: 0, largeur: w, hauteur, cy: 0,
+      entree: f === 'etiquette' ? sortie : xs[depth], sortie, ouvert, parent };
     places.push(p);
-    if (ouvert) {
+    largeur = Math.max(largeur, sortie);
+
+    const especes = ouvert && n.enfants.every((e) => e.niveau === 'espece');
+    if (ouvert && !especes) {
+      const [debutLignes, debutPanneaux] = [lignes.length, panneaux.length];
       const enfants = n.enfants.map((e) => placer(e, depth + 1, p));
-      p.y = (enfants[0].y + enfants[enfants.length - 1].y) / 2;
-    } else {
-      const h = n.niveau === 'espece' ? m.hauteurEspece : m.hauteurGroupe;
-      p.y = y + h / 2;
-      y += h;
+      // Centré sur ses enfants ; si une galerie est ouverte dessous (son panneau peut s'étendre vers la gauche), aligné
+      // sur la ligne de son premier enfant, pour ne jamais passer sous le panneau
+      p.cy = panneaux.length > debutPanneaux ? lignes[debutLignes] : (enfants[0].cy + enfants[enfants.length - 1].cy) / 2;
+      p.top = p.cy - hauteur / 2;
+      return p;
+    }
+    p.top = y;
+    p.cy = y + hauteur / 2;
+    lignes.push(p.cy);
+    y += hauteur + g.ecartLignes;
+    if (especes) {
+      // Panneau sous la carte ; décalé vers la gauche quand la carte est trop à droite pour le nombre de colonnes visé
+      const pas = g.tuile.largeur + g.ecartTuiles;
+      const m = g.margeGalerie;
+      const colonnes = Math.max(1, Math.min(n.enfants.length, g.colonnesGalerie, Math.floor((g.largeurDispo - 2 * m + g.ecartTuiles) / pas)));
+      const largeurTuiles = colonnes * pas - g.ecartTuiles;
+      const gx = Math.max(m, Math.min(xs[depth] + 24, g.largeurDispo - m - largeurTuiles));
+      const gy = p.top + hauteur + 14 + m;
+      const rangees = Math.ceil(n.enfants.length / colonnes);
+      const hauteurTuiles = rangees * (g.tuile.hauteur + g.ecartTuiles) - g.ecartTuiles;
+      p.galerie = {
+        x: gx - m, y: gy - m, largeur: largeurTuiles + 2 * m, hauteur: hauteurTuiles + 2 * m, colonnes,
+        tuiles: n.enfants.map((e, i) => ({
+          noeud: e, x: gx + (i % colonnes) * pas, y: gy + Math.floor(i / colonnes) * (g.tuile.hauteur + g.ecartTuiles),
+        })),
+      };
+      panneaux.push([gy - m, gy + hauteurTuiles + m]);
+      y = gy + hauteurTuiles + m + g.ecartLignes;
+      largeur = Math.max(largeur, gx + largeurTuiles + m);
     }
     return p;
   };
   placer(racine, 0, null);
-
-  // Largeur de chaque colonne : le nom de groupe le plus long qui s'y écrit (sur la branche, à gauche du nœud)
-  const largeurs: number[] = [];
-  for (const p of places) {
-    const w = p.noeud.niveau === 'espece' ? 0 : m.groupe(p.noeud);
-    largeurs[p.depth] = Math.max(largeurs[p.depth] ?? 0, w);
-  }
-  const xs: number[] = [];
-  largeurs.forEach((w, d) => { xs[d] = (d ? xs[d - 1] : 0) + Math.max(w, 24) + m.ecart; });
-  let largeur = 0;
-  for (const p of places) {
-    p.x = xs[p.depth];
-    const droite = p.noeud.niveau === 'espece' ? m.espece(p.noeud) : 64; // nombre d'espèces d'un groupe replié
-    largeur = Math.max(largeur, p.x + droite);
-  }
   return { places, hauteur: y, largeur };
 }

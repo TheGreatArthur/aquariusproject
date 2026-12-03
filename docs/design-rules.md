@@ -39,20 +39,22 @@ to every new page or component.
 - Labels go in the card body, not as pills over photos.
 
 ## Trees (fish tree, `/arbre`)
-- Show less, open on demand: the tree starts on the main evolutionary groups with their orders folded; below them only
-  one branch is open at a time (opening a family closes the other one); a branch with a single child opens through to
-  the species; an order whose only family has the same common name is one row (« Cichlidés », Cichliformes ›
-  Cichlidae); a genus gets its own node only when it holds at least two species in a family of several genera.
+- Cards with photos: orders and families are cards (photo, common name, scientific name, number of species); the main
+  evolutionary groups stay small labels written on their branch, so the photos carry the eye. A card's photo is the
+  one chosen for the home family mosaic when there is one, else the catalogue's oldest (most common) species.
+- Show less, open on demand: the tree starts on the main groups with their orders folded; below them only one branch
+  is open at a time (opening a family closes the other one); a branch with a single child opens through; an order
+  whose only family has the same common name is one card (« Cichlidés », Cichliformes › Cichlidae).
+- An open family shows its species as a gallery of photo tiles (4:3 photo, common name, sorted by scientific name so
+  genera stay together) in a panel under its card, up to 8 tiles a row; the panel slides left when the card is too far
+  right, and a branch holding an open gallery is aligned on its first child so no card ever sits under the panel.
 - Order: main groups in evolutionary order (Betancur-R. et al. 2017, oldest lineage first), then alphabetical.
-- Names: the common name first, its size giving the rank (orders largest, clades muted), the scientific name under it
-  in small muted text. On desktop, species rows show the common name only; the scientific name is in the hover card.
-- Desktop (1024 px and wider): horizontal cladogram, trunk on the left, each group's name written on the branch that
-  leads to it, one column per depth as wide as its longest visible name. Never a sideways scroll: a tree opened wider
-  than the frame is scaled down to fit.
-- Phones and tablets (below 1024 px): accordion list, one row per node at least 44 px tall, 12 px indent per level
-  with guide lines; names wrap instead of being cut; species rows carry a thumbnail.
-- The node that was clicked stays where it was on screen; new rows fade in (180 ms, none with reduced motion).
-  Colour only marks the hovered path and search results.
+- Desktop (1024 px and wider): horizontal tree, trunk on the left, square branches, card width chosen so the starting
+  view fits a 1280 px window; a wider tree is scaled down to fit, never scrolled sideways.
+- Phones and tablets (below 1024 px): accordion list of the same cards, 12 px indent per level with guide lines;
+  an open family shows its species in a 2-column gallery (3 on small tablets, 4 above).
+- The card that was clicked stays where it was on screen (instant scroll correction, browser scroll anchoring off);
+  new cards and tiles fade in (180 ms, none with reduced motion). Colour marks the open branch and the hovered one.
 
 ## Accessibility
 - "Aller au contenu" skip link, `theme-color` matching the background, visible focus rings.

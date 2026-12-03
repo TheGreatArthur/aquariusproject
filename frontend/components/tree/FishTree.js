@@ -9,23 +9,22 @@ import { ChevronRight, Search } from 'lucide-react';
 
 import { useI18n } from '@/components/I18nProvider';
 import { fishImages } from '@/lib/fish';
-import { affiches, basculer, chercher, construireArbre, disposer, vueDeDepart } from '@/lib/fish-tree';
+import { affiches, ancetres, basculer, chercher, construireArbre, disposer, vueDeDepart } from '@/lib/fish-tree';
 import { NOMS } from '@/lib/taxa';
 
-// Cladogramme (ordinateur) : hauteur d'une ligne de groupe (deux lignes de texte) et d'une ligne d'espèce
-const H_GROUPE = 48;
-const H_ESPECE = 30;
-const ECART = 32;
-const MARGE = 12;
-
-// Taille du nom courant selon le niveau : la hiérarchie se lit à la taille du texte, pas à la couleur
-const TAILLE = { racine: 15, clade: 13, ordre: 15, famille: 14, genre: 13 };
-const GRAS = { racine: 600, clade: 500, ordre: 600, famille: 500, genre: 400 };
+// Ordinateur : cartes des ordres et familles, tuiles photo des espèces, étiquettes des grands groupes
+// Largeur choisie pour que la vue de départ tienne sans réduction dans le cadre de 1280 px
+const CARTE = { largeur: 250, hauteur: 72 };
+const TUILE = { largeur: 116, hauteur: 128 };
+const H_ETIQUETTE = 56;
+const ETIQUETTE_MAX = 132;
+const ECART_COLONNES = 28;
 
 /**
- * Arbre des poissons du catalogue, du plus ancien groupe au plus récent. On part des grands groupes et des ordres
- * repliés ; un clic ouvre une branche (une seule à la fois sous les grands groupes) sans déplacer le nœud cliqué.
- * Ordinateur : cladogramme horizontal. Téléphone : liste en accordéon, une ligne par groupe.
+ * Arbre des poissons du catalogue, du plus ancien groupe au plus récent, en cartes illustrées. On part des grands
+ * groupes et des ordres repliés ; un clic ouvre une carte (une seule branche à la fois sous les grands groupes) sans
+ * déplacer la carte cliquée, et une famille ouverte montre ses espèces en galerie de photos.
+ * Ordinateur : arbre horizontal. Téléphone et tablette : liste en accordéon.
  */
 export default function FishTree () {
   const { t, href, api } = useI18n();
@@ -41,18 +40,19 @@ export default function FishTree () {
   const visibles = useMemo(
     () => (enRecherche ? new Set([...depart, ...recherche.ouverts]) : (ouverts ?? depart)), [enRecherche, depart, recherche, ouverts]);
 
-  // Le nœud cliqué garde sa place à l'écran : on mesure sa position avant, on corrige le défilement après
+  // La carte cliquée garde sa place à l'écran : on mesure sa position avant, on corrige le défilement après
   const ancre = useRef(null);
   useLayoutEffect(() => {
     if (!ancre.current)
       return;
     const el = elementVisible(ancre.current.key);
     if (el)
-      window.scrollBy(0, el.getBoundingClientRect().top - ancre.current.top);
+      // Instantané : le défilement doux de la page ferait glisser l'arbre au lieu de le laisser en place
+      window.scrollBy({ top: el.getBoundingClientRect().top - ancre.current.top, behavior: 'instant' });
     ancre.current = null;
   }, [visibles]);
 
-  // Les nœuds qui apparaissent arrivent en fondu (sauf si l'utilisateur limite les animations) : comparés aux nœuds
+  // Les éléments qui apparaissent arrivent en fondu (sauf si l'utilisateur limite les animations) : comparés à ceux
   // affichés avant la dernière ouverture, et gardés jusqu'à la suivante (un survol ne relance ni ne coupe le fondu)
   const [suivi, setSuivi] = useState({ visibles: null, affiches: null, nouveaux: new Set() });
   if (arbre && suivi.visibles !== visibles) {
@@ -71,11 +71,11 @@ export default function FishTree () {
     setTexte('');
     setOuverts(basculer(arbre.noeuds, visibles, key));
   };
-  const nouveau = (key) => suivi.nouveaux.has(key);
-  const props = { visibles, ouvrir, nom, href, t, nouveau, trouvees: recherche.trouvees };
+  const props = { visibles, ouvrir, nom, href, t, nouveau: (key) => suivi.nouveaux.has(key), trouvees: recherche.trouvees };
 
   return (
-    <div>
+    // Pas d'ancrage du défilement par le navigateur : il s'ajouterait à notre correction quand une galerie se ferme
+    <div style={{ overflowAnchor: 'none' }}>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <label className="relative block sm:w-80">
           <span className="sr-only">{t('Chercher une espèce', 'Find a species', '種を探す')}</span>
@@ -95,8 +95,8 @@ export default function FishTree () {
         </p>
       </div>
 
-      {/* Cladogramme à partir de 1024 px ; en dessous, la liste se lit mieux qu'un arbre réduit */}
-      <div className="mt-6 hidden lg:block"><Cladogramme racine={arbre.racine} {...props}/></div>
+      {/* Arbre horizontal à partir de 1024 px ; en dessous, la liste se lit mieux qu'un arbre réduit */}
+      <div className="mt-6 hidden lg:block"><ArbreCartes racine={arbre.racine} {...props}/></div>
       <div className="mt-6 lg:hidden"><Liste racine={arbre.racine} {...props}/></div>
 
       <p className="mt-4 max-w-3xl text-sm text-muted">
@@ -111,146 +111,167 @@ export default function FishTree () {
   );
 }
 
-/** Élément affiché (ordinateur ou téléphone) d'un nœud */
+/** Classe de fondu d'un élément qui vient d'apparaître (la galerie apparaît avec sa première espèce) */
+const suiviNouveau = (key, nouveau) => nouveau(key) && 'motion-safe:animate-apparition';
+
 /** Nom scientifique affiché sous le nom courant (« Cichliformes › Cichlidae » pour une famille fondue dans son ordre) */
 const scientifique = (n) => (n.famille ? `${n.nom} › ${n.famille}` : n.nom);
 
+/** Élément affiché (ordinateur ou téléphone) d'un nœud */
 function elementVisible (key) {
   return [...document.querySelectorAll(`[data-key="${CSS.escape(key)}"]`)].find((el) => el.getClientRects().length);
 }
 
-/** Mesure du texte avec la police de la page (canvas), pour régler la largeur des colonnes */
-function useMesures (nom) {
-  return useMemo(() => {
-    const ctx = document.createElement('canvas').getContext('2d');
-    const famille = getComputedStyle(document.body).fontFamily;
-    const largeur = (texte, taille, poids = 400, italique = false) => {
-      ctx.font = `${italique ? 'italic ' : ''}${poids} ${taille}px ${famille}`;
-      return ctx.measureText(texte).width;
-    };
-    return {
-      groupe: (n) => Math.max(largeur(nom(n), TAILLE[n.niveau], GRAS[n.niveau], n.niveau === 'genre'),
-        n.niveau === 'genre' || nom(n) === n.nom ? 0 : largeur(scientifique(n), 11)) + 10,
-      espece: (n) => 14 + largeur(n.poisson.nom_commun, 13, 500),
-      hauteurGroupe: H_GROUPE,
-      hauteurEspece: H_ESPECE,
-      ecart: ECART,
-    };
-  }, [nom]);
+/** Largeur du cadre, suivie quand la fenêtre change de taille */
+function useLargeur () {
+  const ref = useRef(null);
+  const [largeur, setLargeur] = useState(0);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const observer = new ResizeObserver(() => setLargeur(el.clientWidth));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, largeur];
 }
 
-function Cladogramme ({ racine, visibles, ouvrir, nom, href, t, nouveau, trouvees }) {
-  const mesures = useMesures(nom);
-  const { places, hauteur, largeur } = useMemo(() => disposer(racine, visibles, mesures), [racine, visibles, mesures]);
+function ArbreCartes ({ racine, visibles, ouvrir, nom, href, t, nouveau, trouvees }) {
+  const [cadre, largeurDispo] = useLargeur();
+  const disposition = useMemo(() => {
+    if (!largeurDispo)
+      return null;
+    const ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = `600 13px ${getComputedStyle(document.body).fontFamily}`;
+    return disposer(racine, visibles, {
+      // Étiquette des grands groupes : son texte, sur deux lignes au plus
+      etiquette: (n) => Math.min(ETIQUETTE_MAX, ctx.measureText(nom(n)).width) + 22,
+      hauteurEtiquette: H_ETIQUETTE, carte: CARTE, tuile: TUILE, ecartTuiles: 12, ecartLignes: 12, ecartColonnes: ECART_COLONNES,
+      largeurDispo, colonnesGalerie: 8, margeGalerie: 16,
+    });
+  }, [racine, visibles, nom, largeurDispo]);
   const [survol, setSurvol] = useState(null);
+
+  // Branches en couleur : la branche ouverte (ordre, famille) et celle de la carte survolée
   const chemin = new Set();
-  for (let p = survol; p; p = p.parent)
-    chemin.add(p.noeud.key);
-  const W = largeur + MARGE * 2;
-  const H = hauteur + MARGE * 2;
+  for (const p of disposition?.places ?? []) {
+    if (p.ouvert && (p.noeud.niveau === 'ordre' || p.noeud.niveau === 'famille'))
+      [p.noeud.key, ...ancetres(p.noeud)].forEach((k) => chemin.add(k));
+  }
+  for (let n = survol; n; n = n.parent)
+    chemin.add(n.key);
+
+  const { places = [], hauteur = 0, largeur = 0 } = disposition ?? {};
+  // Un arbre ouvert plus large que le cadre est réduit plutôt que de défiler sur le côté
+  const echelle = largeur > largeurDispo ? largeurDispo / largeur : 1;
 
   return (
-    // Jamais de défilement sur le côté : un arbre ouvert plus large que le cadre est légèrement réduit
-    <div className="card p-2">
-      <div className="relative mx-auto w-full" style={{ maxWidth: W, aspectRatio: `${W} / ${H}` }}>
-        <svg viewBox={`0 0 ${W} ${H}`} className="block h-full w-full"
-             aria-label={t('Arbre des poissons du catalogue', 'Tree of the catalogue fish', 'カタログの魚のツリー')}>
-          <g transform={`translate(${MARGE}, ${MARGE})`}>
-            {/* Branches en équerre */}
+    <div className="card p-5">
+      <div ref={cadre} style={{ height: hauteur * echelle }}>
+        <div className="relative origin-top-left" style={{ width: largeur, height: hauteur, transform: `scale(${echelle})` }}>
+          <svg width={largeur} height={hauteur} className="pointer-events-none absolute inset-0" aria-hidden>
             {places.filter((p) => p.parent).map((p) => {
               const actif = chemin.has(p.noeud.key);
               return (
-                <path key={`l-${p.noeud.key}`} d={`M${p.parent.x},${p.parent.y}V${p.y}H${p.x}`} fill="none" strokeWidth={actif ? 2 : 1.25}
-                      className={clsx(actif ? 'stroke-accent' : 'stroke-border', nouveau(p.noeud.key) && 'motion-safe:animate-apparition')}/>
+                <path key={`l-${p.noeud.key}`} d={`M${p.parent.sortie},${p.parent.cy}H${p.x - ECART_COLONNES / 2}V${p.cy}H${p.entree}`}
+                      fill="none" strokeWidth={actif ? 2 : 1.25} className={clsx(actif ? 'stroke-accent' : 'stroke-border')}/>
               );
             })}
-            {places.map((p) => (p.noeud.poisson
-              ? <Espece key={p.noeud.key} place={p} href={href} actif={chemin.has(p.noeud.key)} trouve={trouvees.has(p.noeud.key)}
-                        nouveau={nouveau(p.noeud.key)} onHover={setSurvol}/>
-              : <Groupe key={p.noeud.key} place={p} nom={nom(p.noeud)} t={t} actif={chemin.has(p.noeud.key)}
-                        nouveau={nouveau(p.noeud.key)} onToggle={ouvrir} onHover={setSurvol}/>))}
-          </g>
-        </svg>
-        {survol?.noeud.poisson && <Apercu place={survol} largeur={W} hauteur={H} t={t}/>}
+            {/* Galerie : une tige de la carte de la famille jusqu'à son panneau */}
+            {places.filter((p) => p.galerie).map(({ noeud: n, x, top, hauteur: h, galerie: g }) => (
+              <path key={`g-${n.key}`} d={`M${x + 18},${top + h}V${g.y}`} fill="none" strokeWidth={2} className="stroke-accent"/>
+            ))}
+          </svg>
+
+          {places.map((p) => (p.forme === 'etiquette'
+            ? <Etiquette key={p.noeud.key} place={p} nom={nom(p.noeud)} t={t} actif={chemin.has(p.noeud.key)}
+                         nouveau={nouveau(p.noeud.key)} onToggle={ouvrir} onHover={setSurvol}/>
+            : <Carte key={p.noeud.key} place={p} nom={nom(p.noeud)} t={t} nouveau={nouveau(p.noeud.key)} onToggle={ouvrir} onHover={setSurvol}/>))}
+          {/* Panneau de chaque galerie, sous les tuiles (il passe devant les branches qu'il croise) */}
+          {places.filter((p) => p.galerie).map(({ noeud: n, galerie: g }) => (
+            <div key={`p-${n.key}`} className={clsx('absolute rounded-2xl border border-accent/40 bg-surface-elevated', suiviNouveau(n.key, nouveau))}
+                 style={{ left: g.x, top: g.y, width: g.largeur, height: g.hauteur }}/>
+          ))}
+          {places.filter((p) => p.galerie).flatMap((p) => p.galerie.tuiles.map((tu) => (
+            <Tuile key={tu.noeud.key} noeud={tu.noeud} style={{ left: tu.x, top: tu.y, width: TUILE.largeur }} href={href}
+                   trouve={trouvees.has(tu.noeud.key)} nouveau={nouveau(tu.noeud.key)} sizes={`${TUILE.largeur}px`}/>
+          )))}
+        </div>
       </div>
     </div>
   );
 }
 
-function Groupe ({ place, nom, t, actif, nouveau, onToggle, onHover }) {
-  const { noeud: n, x, y, ouvert } = place;
-  const racine = n.niveau === 'racine';
-  const avecScientifique = nom !== n.nom && n.niveau !== 'genre';
-  const toggle = () => onToggle(n.key);
-  const r = { racine: 6, clade: 5, ordre: 6, famille: 5, genre: 4 }[n.niveau];
+/** Grand groupe : nom écrit sur la branche qui y mène, point au bout */
+function Etiquette ({ place, nom, t, actif, nouveau, onToggle, onHover }) {
+  const { noeud: n, x, top, largeur, hauteur, ouvert } = place;
   return (
-    <g data-key={n.key} role="button" tabIndex={0} aria-expanded={ouvert}
-       aria-label={t(`${nom}, ${n.total} espèces`, `${nom}, ${n.total} species`, `${nom}、${n.total}種`)}
-       className={clsx('cursor-pointer outline-none [&:focus-visible_circle]:stroke-foreground', nouveau && 'motion-safe:animate-apparition')}
-       onClick={toggle} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), toggle())}
-       onMouseEnter={() => onHover(place)} onMouseLeave={() => onHover(null)} onFocus={() => onHover(place)} onBlur={() => onHover(null)}>
-      {/* Nom courant au-dessus de la branche, nom scientifique dessous (à gauche du nœud pour la racine) */}
-      <text x={x - 12} y={racine ? y - 3 : y - 8} textAnchor="end" fontSize={TAILLE[n.niveau]} fontWeight={GRAS[n.niveau]}
-            className={clsx(n.niveau === 'genre' && 'italic', actif ? 'fill-accent' : n.niveau === 'clade' ? 'fill-muted' : 'fill-foreground')}>
-        {nom}
-      </text>
-      {avecScientifique && <text x={x - 12} y={racine ? y + 13 : y + 16} textAnchor="end" fontSize={11} className="fill-muted">{scientifique(n)}</text>}
-      <circle cx={x} cy={y} r={r} strokeWidth={2} className={clsx('stroke-accent', ouvert ? 'fill-background' : 'fill-accent')}/>
-      {/* Groupe replié : nombre d'espèces et flèche */}
-      {!ouvert && (
-        <text x={x + 12} y={y + 4} fontSize={12} className="fill-muted">
-          {n.total} <tspan dx={2}>›</tspan>
-        </text>
-      )}
-      <rect x={x - 160} y={y - H_GROUPE / 2} width={ouvert ? 172 : 230} height={H_GROUPE} fill="transparent"/>
-    </g>
+    <button type="button" data-key={n.key} aria-expanded={ouvert} onClick={() => onToggle(n.key)}
+            aria-label={t(`${nom}, ${n.total} espèces`, `${nom}, ${n.total} species`, `${nom}、${n.total}種`)}
+            onMouseEnter={() => onHover(n)} onMouseLeave={() => onHover(null)}
+            className={clsx('group absolute text-right', nouveau && 'motion-safe:animate-apparition')} style={{ left: x, top, width: largeur, height: hauteur }}>
+      <span className={clsx('absolute bottom-[calc(50%+4px)] right-4 leading-tight', n.niveau === 'racine' ? 'text-[15px] font-semibold' : 'text-[13px] font-medium',
+        actif ? 'text-accent' : n.niveau === 'racine' ? 'text-foreground' : 'text-muted group-hover:text-foreground')}
+            style={{ maxWidth: ETIQUETTE_MAX }}>{nom}</span>
+      <span className="absolute right-4 top-[calc(50%+5px)] text-[11px] leading-none text-muted/80">{n.nom}</span>
+      <span className={clsx('absolute -right-[6px] top-1/2 h-3 w-3 -translate-y-1/2 rounded-full border-2 border-accent',
+        ouvert ? 'bg-background' : 'bg-accent')}/>
+    </button>
   );
 }
 
-function Espece ({ place, href, actif, trouve, nouveau, onHover }) {
-  const p = place.noeud.poisson;
-  const { x, y } = place;
+/** Ordre ou famille : carte avec photo, noms et nombre d'espèces */
+function Carte ({ place, nom, t, nouveau, onToggle, onHover }) {
+  const { noeud: n, x, top, ouvert } = place;
   return (
-    <Link href={href(`/poissons/${p.id}`)} data-key={place.noeud.key} className={clsx('group outline-none', nouveau && 'motion-safe:animate-apparition')}
-          onMouseEnter={() => onHover(place)} onMouseLeave={() => onHover(null)} onFocus={() => onHover(place)} onBlur={() => onHover(null)}>
-      <circle cx={x} cy={y} r={3.5} className={clsx(actif || trouve ? 'fill-accent' : 'fill-muted')}/>
-      {/* Nom courant seul : le nom scientifique est dans l'aperçu au survol */}
-      <text x={x + 12} y={y + 4} fontSize={13} fontWeight={500}
-            className={clsx('group-hover:underline group-focus-visible:underline', trouve ? 'fill-accent' : 'fill-foreground')}>
+    <button type="button" data-key={n.key} aria-expanded={ouvert} onClick={() => onToggle(n.key)}
+            aria-label={t(`${nom}, ${n.total} espèces`, `${nom}, ${n.total} species`, `${nom}、${n.total}種`)}
+            onMouseEnter={() => onHover(n)} onMouseLeave={() => onHover(null)}
+            className={clsx('absolute flex items-center overflow-hidden rounded-xl border text-left transition-colors',
+              ouvert ? 'border-accent bg-surface-elevated' : 'border-border bg-surface hover:border-accent/60',
+              nouveau && 'motion-safe:animate-apparition')}
+            style={{ left: x, top, width: CARTE.largeur, height: CARTE.hauteur }}>
+      <Vignette src={n.photo} className="h-full w-[72px]" sizes="72px"/>
+      <span className="min-w-0 flex-1 px-3">
+        <span className="line-clamp-2 text-[13px] font-semibold leading-snug">{nom}</span>
+        {nom !== n.nom && <span className="mt-0.5 block truncate text-[11px] text-muted">{scientifique(n)}</span>}
+      </span>
+      <span className="flex shrink-0 items-center gap-0.5 pr-2 text-xs tabular-nums text-muted">
+        {n.total}<ChevronRight className={clsx('h-4 w-4 transition-transform', ouvert && 'rotate-90')}/>
+      </span>
+    </button>
+  );
+}
+
+function Vignette ({ src, className, sizes }) {
+  return (
+    <span className={clsx('relative block shrink-0 overflow-hidden bg-surface-elevated', className)}>
+      {src && <Image src={src} alt="" fill sizes={sizes} className="object-cover"/>}
+    </span>
+  );
+}
+
+/** Espèce : photo et nom commun, vers sa fiche */
+function Tuile ({ noeud: n, style, href, trouve, nouveau, sizes, className }) {
+  const p = n.poisson;
+  return (
+    <Link href={href(`/poissons/${p.id}`)} data-key={n.key} style={style} title={p.nom_scientifique}
+          className={clsx('group block', style && 'absolute', nouveau && 'motion-safe:animate-apparition', className)}>
+      <span className={clsx('relative block aspect-[4/3] overflow-hidden rounded-lg bg-surface-elevated',
+        trouve ? 'ring-2 ring-accent' : 'ring-1 ring-border group-hover:ring-accent/70')}>
+        <Image src={fishImages(p)[0]} alt="" fill sizes={sizes}
+               className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"/>
+      </span>
+      <span className={clsx('mt-1.5 line-clamp-2 text-xs font-medium leading-snug group-hover:underline', trouve && 'text-accent')}>
         {p.nom_commun}
-      </text>
-      <rect x={x - 6} y={y - H_ESPECE / 2} width={260} height={H_ESPECE} fill="transparent"/>
+      </span>
     </Link>
   );
 }
 
-/** Photo et noms de l'espèce survolée : sous la ligne, ou au-dessus en bas du cadre */
-function Apercu ({ place, largeur, hauteur, t }) {
-  const p = place.noeud.poisson;
-  const CARTE = { w: 256, h: 76 };
-  const y = place.y + MARGE;
-  const top = y + 18 + CARTE.h > hauteur ? y - 18 - CARTE.h : y + 18;
-  const left = Math.min(place.x + MARGE + 12, largeur - CARTE.w - 8);
-  // Position en % : elle suit l'arbre quand il est réduit pour tenir dans le cadre
-  return (
-    <div className="pointer-events-none absolute z-10 flex items-center gap-3 rounded-xl border border-border bg-surface p-2 shadow-lg"
-         style={{ left: `${(left / largeur) * 100}%`, top: `${(top / hauteur) * 100}%`, width: CARTE.w, height: CARTE.h }}>
-      <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-lg bg-surface-elevated">
-        <Image src={fishImages(p)[0]} alt="" fill sizes="80px" className="object-cover"/>
-      </div>
-      <div className="min-w-0 text-sm">
-        <p className="truncate font-medium">{p.nom_commun}</p>
-        <p className="truncate text-xs italic text-muted">{p.nom_scientifique}</p>
-        <p className="text-xs text-accent">{t('Voir la fiche', 'Open profile', '詳細を見る')}</p>
-      </div>
-    </div>
-  );
-}
-
-/** Téléphone : liste en accordéon, chaque niveau en retrait sous son parent, avec des lignes de rattachement */
+/** Téléphone et tablette : liste en accordéon de cartes, chaque niveau en retrait, galerie de photos sous la famille */
 function Liste ({ racine, ...props }) {
   return (
-    <div className="card p-4">
+    <div className="card p-3 sm:p-4">
       <Ligne noeud={racine} {...props}/>
       {props.visibles.has(racine.key) && <Branches noeud={racine} {...props}/>}
     </div>
@@ -258,46 +279,48 @@ function Liste ({ racine, ...props }) {
 }
 
 function Branches ({ noeud, ...props }) {
+  if (noeud.enfants.every((e) => e.poisson)) {
+    return (
+      <ul className="ml-[8px] grid grid-cols-2 gap-x-3 gap-y-4 border-l-2 border-accent py-3 pl-3 sm:grid-cols-3 md:grid-cols-4">
+        {noeud.enfants.map((e) => (
+          <li key={e.key}>
+            <Tuile noeud={e} href={props.href} trouve={props.trouvees.has(e.key)} nouveau={props.nouveau(e.key)}
+                   sizes="(min-width: 768px) 25vw, (min-width: 640px) 33vw, 50vw"/>
+          </li>
+        ))}
+      </ul>
+    );
+  }
   return (
     <ul className="ml-[8px] border-l border-border pl-3">
       {noeud.enfants.map((e) => (
-        <li key={e.key} className={clsx('relative before:absolute before:-left-3 before:top-[22px] before:h-px before:w-2.5 before:bg-border',
+        <li key={e.key} className={clsx('relative py-1 before:absolute before:-left-3 before:top-[32px] before:h-px before:w-2.5 before:bg-border',
           props.nouveau(e.key) && 'motion-safe:animate-apparition')}>
           <Ligne noeud={e} {...props}/>
-          {!e.poisson && props.visibles.has(e.key) && <Branches noeud={e} {...props}/>}
+          {props.visibles.has(e.key) && <Branches noeud={e} {...props}/>}
         </li>
       ))}
     </ul>
   );
 }
 
-function Ligne ({ noeud: n, visibles, ouvrir, nom, href, t, trouvees }) {
-  if (n.poisson) {
-    const p = n.poisson;
-    return (
-      <Link href={href(`/poissons/${p.id}`)} data-key={n.key} className="flex min-h-11 items-center gap-3 py-1.5">
-        <span className="relative h-9 w-12 shrink-0 overflow-hidden rounded-md bg-surface-elevated">
-          <Image src={fishImages(p)[0]} alt="" fill sizes="48px" className="object-cover"/>
-        </span>
-        <span className="min-w-0">
-          <span className={clsx('block text-sm font-medium', trouvees.has(n.key) && 'text-accent')}>{p.nom_commun}</span>
-          {p.nom_commun !== p.nom_scientifique && <span className="block text-xs italic text-muted">{p.nom_scientifique}</span>}
-        </span>
-      </Link>
-    );
-  }
+function Ligne ({ noeud: n, visibles, ouvrir, nom, t }) {
   const ouvert = visibles.has(n.key);
   const affiche = nom(n);
+  const carte = n.niveau === 'ordre' || n.niveau === 'famille';
   return (
     <button type="button" data-key={n.key} aria-expanded={ouvert} onClick={() => ouvrir(n.key)}
-            className="flex min-h-11 w-full items-center gap-3 py-1.5 text-left">
-      <span className={clsx('h-[18px] w-[18px] shrink-0 rounded-full border-2 border-accent', ouvert ? 'bg-background' : 'bg-accent')}/>
+            className={clsx('flex min-h-14 w-full items-center gap-3 text-left', carte
+              ? clsx('overflow-hidden rounded-xl border pr-3', ouvert ? 'border-accent bg-surface-elevated' : 'border-border bg-surface')
+              : 'py-1.5')}>
+      {carte
+        ? <Vignette src={n.photo} className="min-h-14 w-16 self-stretch" sizes="64px"/>
+        : <span className={clsx('ml-0.5 h-4 w-4 shrink-0 rounded-full border-2 border-accent', ouvert ? 'bg-background' : 'bg-accent')}/>}
       <span className="min-w-0 flex-1">
-        <span className={clsx('block', {
-          racine: 'text-base font-semibold', clade: 'text-sm text-muted', ordre: 'text-[15px] font-semibold',
-          famille: 'text-sm font-medium', genre: 'text-sm italic',
+        <span className={clsx('block leading-snug', {
+          racine: 'text-base font-semibold', clade: 'text-sm text-muted', ordre: 'text-[15px] font-semibold', famille: 'text-sm font-semibold',
         }[n.niveau])}>{affiche}</span>
-        {affiche !== n.nom && n.niveau !== 'genre' && <span className="block text-xs text-muted">{scientifique(n)}</span>}
+        {affiche !== n.nom && <span className="block truncate text-xs text-muted">{scientifique(n)}</span>}
       </span>
       <span className="shrink-0 text-xs tabular-nums text-muted">{t(`${n.total} esp.`, `${n.total} sp.`, `${n.total}種`)}</span>
       <ChevronRight className={clsx('h-4 w-4 shrink-0 text-muted transition-transform', ouvert && 'rotate-90')}/>
