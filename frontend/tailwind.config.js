@@ -43,6 +43,8 @@ module.exports = {
       },
       animation: {
         'fade-in': 'fade-in 0.6s ease-out both',
+        // Nœuds de l'arbre des poissons qui apparaissent à l'ouverture d'une branche
+        apparition: 'fade-in 180ms ease-out both',
       },
     },
   },

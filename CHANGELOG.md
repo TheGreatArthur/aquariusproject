@@ -6,10 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
-- **Fish tree, test page** (`/arbre`, not in the menu, sitemap or search engines): every catalogue fish in an
-  interactive order › family › genus › species tree with square branches. Groups open and close on click, a
-  species shows its photo on hover and opens its profile, and the search opens only the branches of the species
-  found. The fish list API now gives each fish its profile's `classification` line.
+- **Fish tree, test page** (`/arbre`, not in the menu, sitemap or search engines): every catalogue fish in a tree
+  that follows evolution (Betancur-R. et al. 2017: bichirs first, then bonytongues, ostariophysans and percomorphs),
+  with common names in three languages over the scientific ones (`lib/taxa.ts`). It starts on the main groups and
+  opens one branch at a time; single-child branches open through, same-name order and family share one row, and
+  single-species genera are not shown as nodes. The clicked node stays in place and new rows fade in. Desktop shows
+  a cladogram that scales down instead of scrolling sideways; phones get an accordion list with thumbnails. A
+  species shows its photo on hover and opens its profile; the search opens only the branches of the species found.
+  The fish list API now gives each fish its profile's `classification` line. Design rules in
+  `docs/design-rules.md`.
 - **Custom Vercel Analytics events** (`lib/analytics.js`): `video_lue`, `bac_charge_simulateur`,
   `simulation_espece_ajoutee`, `contact_envoye`, `langue_changee`, `theme_change`, `catalogue_filtre` and
   `catalogue_recherche`, with site identifiers only (biotope, species, catalogue, language), never text typed by the
