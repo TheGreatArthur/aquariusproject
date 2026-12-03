@@ -93,6 +93,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   name.
 
 ### Changed
+- **Home hero without a subtitle**: the title is followed straight by the two buttons (« Simuler un bac », « Explorer
+  les espèces »); the sentence under it repeated what they say.
 - **No arrow icons on buttons**: « Simuler un bac » (home hero and closing block), « Toutes les espèces » and
   « Ouvrir dans le simulateur » are plain text buttons; the hero keeps its teal « votre bac » and its two buttons.
 - **Flat surfaces, no generated-site effects**: no teal halo behind inner page titles (it also ended in a

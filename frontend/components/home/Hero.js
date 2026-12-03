@@ -33,14 +33,8 @@ export default async function Hero () {
             {t('.', '.', 'にぴったりの魚を。')}
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg text-muted">
-            {t('Choisissez vos poissons selon le volume et l\'eau de votre bac. Aquarius signale les cohabitations '
-              + 'à risque avant l\'achat.',
-            'Choose your fish for the volume and water of your tank. Aquarius flags risky tankmates before you buy.',
-            '水槽の容量と水質に合わせて魚を選びましょう。Aquarius は購入前に相性の悪い組み合わせを知らせます。')}
-          </p>
-
-          <div className="mt-9 flex flex-wrap gap-3">
+          {/* Pas de sous-titre : le titre et les deux boutons suffisent */}
+          <div className="mt-10 flex flex-wrap gap-3">
             <Link href={href('/simulation')} className="btn-primary !px-6 !py-3 text-base">
               {t('Simuler un bac', 'Plan a tank', '水槽をシミュレート')}
             </Link>
