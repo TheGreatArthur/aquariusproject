@@ -51,6 +51,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   aurea*, *Rotala rotundifolia*, *Heteranthera dubia*…).
 
 ### Fixed
+- **Globe keeps spinning after « back to the starting view »**: zooming stopped the rotation and the reset button
+  recentred the globe without starting it again. The zone list now only says « Touchez un repère sur le globe ou
+  choisissez une zone géographique » (no more fish count above it).
 - **Two profiles without a classification**: *Parambassis ranga* (Ovalentaria › Ambassidae, an order-less
   family per FishBase and Betancur-R. et al. 2017) and *Rineloricaria* sp. Red (Siluriformes › Loricariidae); the
   API snapshot only changes these two rows.
