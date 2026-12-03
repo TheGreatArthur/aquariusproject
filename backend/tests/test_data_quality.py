@@ -2,7 +2,7 @@ from sqlalchemy import select
 
 import import_excel
 from audit_data import audit, to_markdown
-from corrections import CORRECTIONS, apply_corrections
+from corrections import CORRECTIONS, FAMILLES_PAR_GENRE, apply_corrections
 from models import Comportement, Poisson
 
 EXCEL_ROW = (
@@ -41,6 +41,18 @@ def test_every_correction_has_a_reason():
     for fields in CORRECTIONS.values():
         for value, reason in fields.values():
             assert value is not None and len(reason) > 20
+
+
+def test_family_follows_the_genus():
+    # Néon : Characidae dans le classeur, Acestrorhamphidae depuis la division de 2024
+    fish = {'nom_scientifique': 'Paracheirodon innesi', 'genre': 'Paracheirodon', 'famille': 'Characidae'}
+
+    assert apply_corrections(fish)['famille'] == 'Acestrorhamphidae'
+
+
+def test_every_family_correction_has_a_reason():
+    for famille, reason in FAMILLES_PAR_GENRE.values():
+        assert famille.endswith('idae') and len(reason) > 20
 
 
 def test_delete_unused_nomenclatures(client):

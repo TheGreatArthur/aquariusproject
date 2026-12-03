@@ -340,10 +340,31 @@ CORRECTIONS: dict[str, dict[str, tuple[object, str]]] = {
     },
 }
 
+# --- Families -----------------------------------------------------------------------------------------
+# La famille dépend du genre : corrigée par genre plutôt qu'espèce par espèce. Les fiches (data/profiles/)
+# suivaient déjà cette classification dans leur ligne « Classification ».
+SPLIT_2024 = ('Characidae was split into four families by Melo et al. 2024 (Zool. J. Linn. Soc. 202: zlae101); '
+              'FB and the Catalog of Fishes place this genus in {}.')
+
+# genre -> (famille, justification)
+FAMILLES_PAR_GENRE: dict[str, tuple[str, str]] = {
+    **{genre: ('Acestrorhamphidae', SPLIT_2024.format('Acestrorhamphidae (American tetras)'))
+       for genre in ('Astyanax', 'Gymnocorymbus', 'Hasemania', 'Hemigrammus', 'Hyphessobrycon', 'Paracheirodon',
+                     'Petitella', 'Thayeria')},
+    'Tyttocharax': ('Stevardiidae', SPLIT_2024.format('Stevardiidae (subfamily Xenurobryconinae)')),
+    'Austrolebias': (
+        'Rivulidae',
+        'FB and the Catalog of Fishes keep the South American annual killifishes in Rivulidae '
+        '(subfamily Cynolebiinae), not in a family Cynolebiidae.',
+    ),
+}
+
 
 def apply_corrections(fish: dict) -> dict:
     """ Applique les corrections connues à un poisson (dictionnaire de valeurs lues dans l'Excel)
     """
     for field, (value, _reason) in CORRECTIONS.get(fish['nom_scientifique'], {}).items():
         fish[field] = value
+    if famille := FAMILLES_PAR_GENRE.get(fish.get('genre')):
+        fish['famille'] = famille[0]
     return fish

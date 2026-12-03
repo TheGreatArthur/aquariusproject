@@ -7,8 +7,9 @@
 
 export const FEATURED_FAMILIES = [
   {
-    nom: 'Characidae',
-    image: '/families/characidae.jpg',
+    // Néons et tétras américains, détachés des Characidae en 2024 (Melo et al.)
+    nom: 'Acestrorhamphidae',
+    image: '/families/acestrorhamphidae.jpg',
     description: 'Tétras et néons : petits poissons de banc, vifs et colorés.',
     en: 'Tetras and neons: small, lively and colourful shoaling fish.',
     ja: 'テトラとネオン：群れで泳ぐ、活発で色鮮やかな小型魚。',

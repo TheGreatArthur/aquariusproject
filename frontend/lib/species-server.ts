@@ -18,7 +18,7 @@ export async function getSpecies (catalogue: 'poissons' | 'invertebres' | 'plant
 }
 
 /**
- * Start of a profile's meta description: « Faux-néon (Paracheirodon simulans, Characidae) », or, for a species with no
+ * Start of a profile's meta description: « Faux-néon (Paracheirodon simulans, Acestrorhamphidae) », or, for a species with no
  * common name, « Aciotis acuminifolia (Melastomataceae) » instead of the scientific name twice.
  */
 export function descriptionHead (p: ApiItem, famille: string, ja = false): string {

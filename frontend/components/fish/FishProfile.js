@@ -127,8 +127,8 @@ export default function FishProfile ({ profil, nomScientifique, famille = null, 
     return null;
 
   const uicn = UICN[profil.uicn];
-  // La classification suit la taxinomie récente (ex. Acestrorhamphidae, détachée des Characidae en 2024) ; le catalogue garde
-  // la famille courante en aquariophilie. On signale l'écart, sauf pour les groupes du catalogue (« Cichlidae américain »).
+  // Le catalogue suit la même taxinomie que la classification (backend/corrections.py, FAMILLES_PAR_GENRE) ; si une
+  // fiche ajoutée plus tard diverge, on signale l'écart, sauf pour les groupes du catalogue (« Cichlidae américain »).
   const familleClassification = profil.classification?.split('›').at(-1).trim();
   const familleCatalogue = famille && familleClassification && !famille.startsWith(familleClassification) ? famille : null;
 

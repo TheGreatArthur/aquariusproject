@@ -93,6 +93,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   name.
 
 ### Changed
+- **Catalogue families follow the 2024 classification**: Characidae was split into four families (Melo et al. 2024,
+  *Zool. J. Linn. Soc.* 202: zlae101), which FishBase and the Catalog of Fishes now use. 37 tetras (neons,
+  cardinals, *Hyphessobrycon*, *Hemigrammus*…) move to Acestrorhamphidae, *Tyttocharax* and *Boehlkea* to
+  Stevardiidae; *Austrolebias* goes back to Rivulidae and *Arnoldichthys* to Lepidarchidae. Workbook fish are
+  corrected by genus (`FAMILLES_PAR_GENRE` in `corrections.py`), file-described fish in `data/fish/`; the API
+  snapshot only changes these 42 rows. The home « Tétras et néons » card now opens Acestrorhamphidae, and the
+  « Classé dans le catalogue avec les… » note no longer shows, since profiles and catalogue agree.
 - **Small labels in sentence case**: « Nom scientifique », « Classification »… on profiles, realm names on the home
   globe and the simulator's tank and verdict headings no longer use spaced-out capitals.
 - **Share image in the site fonts**: `app/opengraph-image.jpg` is rendered again with Schibsted Grotesk and
