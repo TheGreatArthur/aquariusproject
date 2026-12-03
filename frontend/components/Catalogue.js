@@ -1,6 +1,7 @@
 'use client';
 
 import { Suspense, useMemo, useState } from 'react';
+import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import useSWR from 'swr';
 import clsx from 'clsx';
@@ -22,21 +23,27 @@ const PER_PAGE = 24;
 export default function Catalogue (config) {
   return (
     // Le filtre est lu dans l'URL : la page statique affiche l'en-tête et la grille d'attente
-    <Suspense fallback={<><CatalogueHeader texts={config.texts}/><section className="container"><Skeleton/></section></>}>
+    <Suspense fallback={<><CatalogueHeader texts={config.texts} lien={config.lien}/><section className="container"><Skeleton/></section></>}>
       <CatalogueContent {...config}/>
     </Suspense>
   );
 }
 
-function CatalogueHeader ({ texts, count }) {
-  const { t } = useI18n();
+/** `lien` : bouton vers une autre vue du catalogue, à côté du nombre d'espèces ({ href, texte: [fr, en, ja] }) */
+function CatalogueHeader ({ texts, count, lien }) {
+  const { t, href } = useI18n();
   return (
     <PageHeader
       title={t(...texts.title)}
-      aside={count != null && (
-        <p className="text-sm text-muted">
-          <span className="font-display text-2xl font-semibold text-foreground">{count}</span> {t(...texts.unit)}
-        </p>
+      aside={(count != null || lien) && (
+        <div className="flex flex-wrap items-center gap-4">
+          {count != null && (
+            <p className="text-sm text-muted">
+              <span className="font-display text-2xl font-semibold text-foreground">{count}</span> {t(...texts.unit)}
+            </p>
+          )}
+          {lien && <Link href={href(lien.href)} className="btn-ghost !py-2">{t(...lien.texte)}</Link>}
+        </div>
       )}
     />
   );
@@ -52,7 +59,7 @@ function Skeleton () {
   );
 }
 
-function CatalogueContent ({ api: endpoint, liste, param, filterKey, options, label, matches, sort, select, Card, texts, children }) {
+function CatalogueContent ({ api: endpoint, liste, param, filterKey, options, label, matches, sort, select, Card, texts, lien, children }) {
   const params = useSearchParams();
   const router = useRouter();
   const i18n = useI18n();
@@ -111,7 +118,7 @@ function CatalogueContent ({ api: endpoint, liste, param, filterKey, options, la
 
   return (
     <>
-      <CatalogueHeader texts={texts} count={data ? resultats.length : null}/>
+      <CatalogueHeader texts={texts} count={data ? resultats.length : null} lien={lien}/>
 
       <section className="container">
         {/* Filtres */}

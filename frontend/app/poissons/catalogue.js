@@ -30,6 +30,7 @@ const Card = ({ item, priority }) => <FishCard poisson={item} priority={priority
 export default function PoissonsCatalogue () {
   return (
     <Catalogue api="/api/poissons" liste="poissons" param="famille" filterKey="nom_famille" select
-               options={familles} label={nomFamille} matches={matchesSearch} Card={Card} texts={TEXTS}/>
+               options={familles} label={nomFamille} matches={matchesSearch} Card={Card} texts={TEXTS}
+               lien={{ href: '/arbre', texte: ['Voir l’arbre des poissons', 'See the fish tree', '魚の分類ツリーを見る'] }}/>
   );
 }

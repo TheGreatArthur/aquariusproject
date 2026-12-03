@@ -6,7 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
-- **Fish tree, test page** (`/arbre`, not in the menu, sitemap or search engines): every catalogue fish in a tree
+- **Fish tree** (`/arbre`, opened from the « Voir l’arbre des poissons » button of the fish catalogue, in the
+  sitemap): every catalogue fish in a tree
   that follows evolution (Betancur-R. et al. 2017: bichirs first, then bonytongues, ostariophysans and percomorphs),
   drawn with photo cards: orders and families are cards with a photo and their common name in three languages
   (`lib/taxa.ts`), and an open family shows its species as a gallery of photo tiles leading to their profiles. It
