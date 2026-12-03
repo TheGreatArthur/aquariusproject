@@ -114,3 +114,14 @@ def test_upsert_updates_an_existing_profile(client):
 
     profil = client.get('/poissons/1').get_json()['profil']
     assert (profil['uicn'], profil['points']) == ('NT', [[-64.8, 2.1]])
+
+
+def test_list_gives_each_fish_its_classification(client):
+    from app import db
+
+    upsert_profiles(db.session, {'Paracheirodon axelrodi': PROFILE}, {})
+    db.session.commit()
+
+    poissons = {p['nom_scientifique']: p for p in client.get('/poissons').get_json()['poissons']}
+    assert poissons['Paracheirodon axelrodi']['classification'] == 'Characiformes › Acestrorhamphidae'
+    assert poissons['Pterophyllum scalare']['classification'] is None  # pas de fiche

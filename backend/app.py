@@ -12,7 +12,7 @@ from flask_cors import CORS
 from flask_sqlalchemy import SQLAlchemy
 
 import contact
-from models import Poisson, Famille, Invertebre, Plante
+from models import Poisson, Famille, Invertebre, Plante, Profil
 from translations import language, translate
 
 # Instantané de la base pour la démo en ligne, ouvert en lecture seule (make demo-db)
@@ -37,7 +37,10 @@ def poissons():
     """ Liste des poissons ; la recherche et le filtre par famille se font dans le navigateur, sur cette liste
     """
     lang = language()
-    return {'poissons': [translate(p.as_dict(), 'fish', lang) for p in db.session.scalars(db.select(Poisson))]}
+    # Ligne « Ordre › Famille » de chaque fiche (arbre des espèces), sans charger les textes des fiches
+    classifications = dict(db.session.execute(db.select(Profil.id_poisson, Profil.classification)).all())
+    return {'poissons': [translate({**p.as_dict(), 'classification': classifications.get(p.id)}, 'fish', lang)
+                         for p in db.session.scalars(db.select(Poisson))]}
 
 
 @app.route('/poissons/<int:id>')
