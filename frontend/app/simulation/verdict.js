@@ -60,7 +60,7 @@ export default function Verdict ({ verdict, issues, ranges }) {
         const items = issues.filter((i) => i.severity === severity);
         return items.length > 0 && (
           <div key={severity} className="mt-4">
-            <p className={clsx('flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider', color)}>
+            <p className={clsx('flex items-center gap-1.5 text-sm font-medium', color)}>
               <SeverityIcon className="h-3.5 w-3.5"/> {t(title, titleEn, titleJa)}
             </p>
             <ul className="mt-2 space-y-1.5 text-sm text-foreground/85">

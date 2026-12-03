@@ -19,6 +19,8 @@ to every new page or component.
   (`&nbsp;` in JSX, ` ` in strings) so they never start a line.
 - No em dash in visible text. Missing values read "Non renseigné".
 - Form labels are in sentence case (`.label`): uppercase turned "pH" into "PH".
+- Small labels are in sentence case too (profile facts, globe realms, simulator tank and verdict headings): no
+  `uppercase tracking-wider` captions; only the language code (FR, EN, JA) stays in capitals.
 - No small uppercase label above a title, and no descriptive sentence under a page title: the title says what the page
   is; an explanation, when needed, goes in the page itself.
 

@@ -123,7 +123,7 @@ function ZoneList ({ zones, total, onSelect }) {
       <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5 [scrollbar-width:thin] sm:p-6">
         {groups.map(({ royaume, zones: liste }) => (
           <section key={royaume} aria-label={t(`Domaine ${royaume}`, `${REALMS_EN[royaume] ?? royaume} realm`, `${REALMS_JA[royaume] ?? royaume}区`)}>
-            <h4 className="text-xs uppercase tracking-wider text-muted">{t(royaume, REALMS_EN[royaume] ?? royaume, REALMS_JA[royaume] ?? royaume)}</h4>
+            <h4 className="text-sm text-muted">{t(royaume, REALMS_EN[royaume] ?? royaume, REALMS_JA[royaume] ?? royaume)}</h4>
             <ul className="mt-3 flex flex-wrap gap-2">
               {liste.map((zone) => (
                 <li key={zone.id}>

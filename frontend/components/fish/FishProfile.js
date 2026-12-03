@@ -35,7 +35,7 @@ export function Block ({ title, id, children, className = '' }) {
 export function Fact ({ label, children }) {
   return (
     <div>
-      <dt className="text-xs uppercase tracking-wider text-muted">{label}</dt>
+      <dt className="text-sm text-muted">{label}</dt>
       <dd className="mt-1 text-sm">{children}</dd>
     </div>
   );

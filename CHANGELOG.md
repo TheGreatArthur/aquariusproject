@@ -93,6 +93,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   name.
 
 ### Changed
+- **Small labels in sentence case**: « Nom scientifique », « Classification »… on profiles, realm names on the home
+  globe and the simulator's tank and verdict headings no longer use spaced-out capitals.
 - **Share image in the site fonts**: `app/opengraph-image.jpg` is rendered again with Schibsted Grotesk and
   Instrument Sans (it still used Inter and Space Grotesk); same photo, logo and text.
 - **Home hero without a subtitle**: the title is followed straight by the two buttons (« Simuler un bac », « Explorer

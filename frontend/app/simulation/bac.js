@@ -82,7 +82,7 @@ export default function Bac ({ bac, evaluation, litrage, onChange, onClear }) {
             const especes = bac.filter((p) => p.kind === kind);
             return especes.length > 0 && (
               <div key={kind} className="mt-5">
-                <p className="text-xs font-medium uppercase tracking-wider text-muted">{t(label, en, ja)}</p>
+                <p className="text-sm font-medium text-muted">{t(label, en, ja)}</p>
                 <ul className="mt-1 divide-y divide-border/70">
                   {especes.map((p) => (
                     <li key={p.id} className="flex items-center gap-3 py-2">
