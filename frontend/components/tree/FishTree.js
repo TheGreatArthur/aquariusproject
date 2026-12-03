@@ -10,6 +10,7 @@ import { ChevronRight, Search } from 'lucide-react';
 import { useI18n } from '@/components/I18nProvider';
 import { fishImages } from '@/lib/fish';
 import { affiches, ancetres, basculer, chercher, construireArbre, disposer, vueDeDepart } from '@/lib/fish-tree';
+import { useEtatSession } from '@/lib/session-state';
 import { NOMS } from '@/lib/taxa';
 
 // Ordinateur : cartes des ordres et familles, tuiles photo des espèces, étiquettes des grands groupes
@@ -32,8 +33,11 @@ export default function FishTree () {
   const arbre = useMemo(() => data && construireArbre(data.poissons), [data]);
   const depart = useMemo(() => (arbre ? vueDeDepart(arbre.racine) : new Set()), [arbre]);
 
-  const [ouverts, setOuverts] = useState(null);
-  const [texte, setTexte] = useState('');
+  // Branches ouvertes et recherche gardées pour la session : revenir d'une fiche retrouve l'arbre tel qu'on l'a laissé
+  const [ouvertsListe, setOuvertsListe] = useEtatSession('arbre:ouverts', null);
+  const ouverts = useMemo(() => ouvertsListe && new Set(ouvertsListe), [ouvertsListe]);
+  const setOuverts = (s) => setOuvertsListe(s && [...s]);
+  const [texte, setTexte] = useEtatSession('arbre:recherche', '');
   const nom = useCallback((n) => (NOMS[n.nom] ? t(...NOMS[n.nom]) : n.nom), [t]);
   const recherche = useMemo(() => arbre && chercher(arbre.racine, texte.trim().length >= 2 ? texte : ''), [arbre, texte]);
   const enRecherche = recherche?.trouvees.size > 0;

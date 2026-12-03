@@ -106,6 +106,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   name.
 
 ### Changed
+- **Back button keeps your place**: the fish, invertebrate and plant catalogues remember their page and search,
+  the fish tree its open branches, and the simulator its tab, search and number of cards, for the browser tab's
+  session (`lib/session-state.js`), so coming back from a profile lands where you left.
 - **Catalogue families follow the 2024 classification**: Characidae was split into four families (Melo et al. 2024,
   *Zool. J. Linn. Soc.* 202: zlae101), which FishBase and the Catalog of Fishes now use. 37 tetras (neons,
   cardinals, *Hyphessobrycon*, *Hemigrammus*…) move to Acestrorhamphidae, *Tyttocharax* and *Boehlkea* to

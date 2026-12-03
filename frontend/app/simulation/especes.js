@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import clsx from 'clsx';
@@ -12,6 +11,7 @@ import { votreEau } from '@/lib/compat/rules/eau';
 import { fishImage, matchesSearch } from '@/lib/fish';
 import { GROUPS, GROUPS_EN, GROUPS_JA, invertebrateImage } from '@/lib/invertebrates';
 import { lightLabel, plantImage, TYPES as PORTS } from '@/lib/plants';
+import { useEtatSession } from '@/lib/session-state';
 
 const PAR_PAGE = 24;
 
@@ -48,10 +48,11 @@ function reperes (p, { t, term, locale }) {
 export default function Especes ({ catalogue, bac, environnement, onAdd }) {
   const i18n = useI18n();
   const { t, href, locale } = i18n;
-  const [kind, setKind] = useState('poisson');
-  const [terme, setTerme] = useState('');
-  const [tout, setTout] = useState(false);
-  const [limite, setLimite] = useState({ cle: '', n: PAR_PAGE });
+  // Onglet, recherche et nombre de cartes affichées gardés pour la session : revenir d'une fiche retrouve la liste
+  const [kind, setKind] = useEtatSession('simulateur:onglet', 'poisson');
+  const [terme, setTerme] = useEtatSession('simulateur:recherche', '');
+  const [tout, setTout] = useEtatSession('simulateur:tout', false);
+  const [limite, setLimite] = useEtatSession('simulateur:limite', { cle: '', n: PAR_PAGE });
 
   const adaptee = (p) => !votreEau([p], environnement).length;
   const especes = (catalogue[kind] ?? [])

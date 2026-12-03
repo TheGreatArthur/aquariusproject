@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useMemo, useState } from 'react';
+import { Suspense, useMemo } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import useSWR from 'swr';
@@ -12,6 +12,7 @@ import PageHeader from '@/components/PageHeader';
 import Pagination from '@/components/Pagination';
 import { evenement } from '@/lib/analytics';
 import { splitLocale } from '@/lib/i18n';
+import { useEtatSession } from '@/lib/session-state';
 
 const PER_PAGE = 24;
 
@@ -67,7 +68,8 @@ function CatalogueContent ({ api: endpoint, liste, param, filterKey, options, la
   // Le chemin sans /en : href() remet la langue de la page
   const { path } = splitLocale(usePathname());
 
-  const [terme, setTerme] = useState('');
+  // Recherche et page gardées pour la session : revenir d'une fiche ramène sur la même page
+  const [terme, setTerme] = useEtatSession(`catalogue:${liste}:recherche`, '');
   // Le filtre vient de l'URL, ce qui suit aussi les liens /poissons?famille=... (accueil, fiches)
   const filtre = params.get(param) ?? '';
 
@@ -78,7 +80,7 @@ function CatalogueContent ({ api: endpoint, liste, param, filterKey, options, la
 
   // La page courante ne vaut que pour la recherche en cours : toute nouvelle recherche repart de la page 1
   const recherche = `${filtre}|${terme}`;
-  const [pagination, setPagination] = useState({ recherche, page: 1 });
+  const [pagination, setPagination] = useEtatSession(`catalogue:${liste}:page`, { recherche, page: 1 });
   const currentPage = pagination.recherche === recherche ? pagination.page : 1;
 
   const setFiltreUrl = (value) =>
