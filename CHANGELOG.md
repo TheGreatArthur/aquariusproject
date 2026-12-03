@@ -93,6 +93,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   name.
 
 ### Changed
+- **Share image in the site fonts**: `app/opengraph-image.jpg` is rendered again with Schibsted Grotesk and
+  Instrument Sans (it still used Inter and Space Grotesk); same photo, logo and text.
 - **Home hero without a subtitle**: the title is followed straight by the two buttons (« Simuler un bac », « Explorer
   les espèces »); the sentence under it repeated what they say.
 - **No arrow icons on buttons**: « Simuler un bac » (home hero and closing block), « Toutes les espèces » and
