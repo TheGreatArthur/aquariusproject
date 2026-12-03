@@ -137,18 +137,26 @@ function useLargeur () {
 
 function ArbreCartes ({ racine, visibles, ouvrir, nom, href, t, nouveau, trouvees }) {
   const [cadre, largeurDispo] = useLargeur();
-  const disposition = useMemo(() => {
-    if (!largeurDispo)
+  // Les largeurs de texte sont mesurées avec la police du site : on remesure une fois qu'elle est chargée
+  const [polices, setPolices] = useState(0);
+  useLayoutEffect(() => { document.fonts?.ready.then(() => setPolices((n) => n + 1)); }, []);
+  const mesure = useMemo(() => {
+    if (typeof document === 'undefined')
       return null;
     const ctx = document.createElement('canvas').getContext('2d');
     ctx.font = `600 13px ${getComputedStyle(document.body).fontFamily}`;
+    return (texte) => ctx.measureText(texte).width;
+  }, [polices]); // eslint-disable-line react-hooks/exhaustive-deps -- remesurer quand les polices arrivent
+  const disposition = useMemo(() => {
+    if (!largeurDispo || !mesure)
+      return null;
     return disposer(racine, visibles, {
       // Étiquette des grands groupes : son texte, sur deux lignes au plus
-      etiquette: (n) => Math.min(ETIQUETTE_MAX, ctx.measureText(nom(n)).width) + 22,
+      etiquette: (n) => Math.min(ETIQUETTE_MAX, mesure(nom(n))) + 22,
       hauteurEtiquette: H_ETIQUETTE, carte: CARTE, tuile: TUILE, ecartTuiles: 12, ecartLignes: 12, ecartColonnes: ECART_COLONNES,
       largeurDispo, colonnesGalerie: 8, margeGalerie: 16,
     });
-  }, [racine, visibles, nom, largeurDispo]);
+  }, [racine, visibles, nom, largeurDispo, mesure]);
   const [survol, setSurvol] = useState(null);
 
   // Branches en couleur : la branche ouverte (ordre, famille) et celle de la carte survolée
@@ -211,8 +219,8 @@ function Etiquette ({ place, nom, t, actif, nouveau, onToggle, onHover }) {
             className={clsx('group absolute text-right', nouveau && 'motion-safe:animate-apparition')} style={{ left: x, top, width: largeur, height: hauteur }}>
       <span className={clsx('absolute bottom-[calc(50%+4px)] right-4 leading-tight', n.niveau === 'racine' ? 'text-[15px] font-semibold' : 'text-[13px] font-medium',
         actif ? 'text-accent' : n.niveau === 'racine' ? 'text-foreground' : 'text-muted group-hover:text-foreground')}
-            style={{ maxWidth: ETIQUETTE_MAX }}>{nom}</span>
-      <span className="absolute right-4 top-[calc(50%+5px)] text-[11px] leading-none text-muted/80">{n.nom}</span>
+            style={{ maxWidth: Math.min(ETIQUETTE_MAX, largeur - 20) }}>{nom}</span>
+      <span className="absolute right-4 top-[calc(50%+5px)] truncate text-[11px] leading-none text-muted/80" style={{ maxWidth: largeur - 20 }}>{n.nom}</span>
       <span className={clsx('absolute -right-[6px] top-1/2 h-3 w-3 -translate-y-1/2 rounded-full border-2 border-accent',
         ouvert ? 'bg-background' : 'bg-accent')}/>
     </button>
