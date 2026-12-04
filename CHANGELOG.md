@@ -109,6 +109,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   name.
 
 ### Changed
+- **Fish catalogue filters**: the scientific family drop-down is replaced by a « Filtres » panel with clickable
+  chips by category: temperament (peaceful, slightly aggressive, territorial, aggressive or predator), care level
+  (easy, intermediate, delicate) and tank size (under 60 L, 60 to 150 L, over 150 L). Chips of one category add up,
+  categories narrow down; checked chips stay visible when the panel is closed and are kept for the session.
 - **Back button keeps your place**: the fish, invertebrate and plant catalogues remember their page and search,
   the fish tree its open branches, and the simulator its tab, search and number of cards, for the browser tab's
   session (`lib/session-state.js`), so coming back from a profile lands where you left.
