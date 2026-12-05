@@ -109,6 +109,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   name.
 
 ### Changed
+- **Plant catalogue filters**: the same « Filtres » panel as the fish, with difficulty, light (low is enough,
+  medium, high), CO₂ (none, some, high), place in the tank (foreground, midground, background, surface, on decor) and
+  growth form, which replaces the row of form chips; `?type=` links still filter.
 - **Fish catalogue filters**: the scientific family drop-down is replaced by a « Filtres » panel with clickable
   chips by category: temperament (peaceful, slightly aggressive, territorial, aggressive or predator), care level
   (easy, intermediate, delicate) and tank size (under 60 L, 60 to 150 L, over 150 L). Chips of one category add up,

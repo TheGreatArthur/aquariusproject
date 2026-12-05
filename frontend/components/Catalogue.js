@@ -173,7 +173,7 @@ function CatalogueContent ({ api: endpoint, liste, param, filterKey, options, la
           </div>
 
           {filtres && panneau && (
-            <div id="panneau-filtres" className="mt-4 grid gap-4 border-t border-border/60 pt-4 sm:grid-cols-3">
+            <div id="panneau-filtres" className="mt-4 grid gap-4 border-t border-border/60 pt-4 sm:grid-cols-2 lg:grid-cols-3">
               {filtres.map((cat) => (
                 <div key={cat.id} role="group" aria-labelledby={`filtre-${cat.id}`}>
                   <p id={`filtre-${cat.id}`} className="text-sm text-muted">{t(...cat.titre)}</p>
