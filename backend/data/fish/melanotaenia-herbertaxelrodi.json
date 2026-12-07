@@ -1,0 +1,39 @@
+{
+  "nom_scientifique": "Melanotaenia herbertaxelrodi",
+  "nom_commun": "Arc-en-ciel jaune du lac Tebera",
+  "famille": "Melanotaeniidae",
+  "genre": "Melanotaenia",
+  "zone_geo": "Océanie",
+  "type_eau": "douce",
+  "ph_mini": 7.0,
+  "ph_maxi": 8.0,
+  "kh": null,
+  "gh_mini": 10.0,
+  "gh_maxi": 15.0,
+  "temp_mini": 20,
+  "temp_maxi": 26,
+  "taille": 10.0,
+  "litrage_mini": 200,
+  "nb_individus": 8,
+  "points": 10,
+  "regime": "omnivore",
+  "mode_vie": "banc",
+  "comportement": "pacifique",
+  "robustesse": "robuste",
+  "dispo": "peu courant",
+  "longevite": 8,
+  "courant": "doux",
+  "photos": [
+    "File:Melanotaenia herbertaxelrodi.jpg"
+  ],
+  "sources": [
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/melanotaenia-herbertaxelrodi/"
+    },
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Melanotaenia-herbertaxelrodi.html"
+    }
+  ]
+}

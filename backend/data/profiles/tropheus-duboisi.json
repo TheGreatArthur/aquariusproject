@@ -1,0 +1,30 @@
+{
+  "nom_scientifique": "Tropheus duboisi",
+  "nom_valide": null,
+  "auteur": "Marlier, 1959",
+  "classification": "Cichliformes › Cichlidae",
+  "uicn": "EN",
+  "repartition": "Lac Tanganyika : côtes nord, en Tanzanie, au Burundi et en RD Congo",
+  "pays": [
+    "BDI",
+    "COD",
+    "TZA"
+  ],
+  "presentation": "Les jeunes, noirs semés de points blancs, sont parmi les poissons les plus spectaculaires du lac. Les adultes deviennent bleu sombre, barrés d'une bande blanche ou jaune selon la population.",
+  "habitat": "Il vit sur les éboulis rocheux, plus profond que les autres Tropheus, où il broute les algues qui couvrent les pierres.",
+  "comportement": "Il se maintient en groupe d'au moins dix dans un grand bac rocheux, pour répartir les agressions entre individus. Son tube digestif, adapté aux algues, supporte mal les aliments riches en protéines : on lui donne surtout des aliments végétaux, en petites quantités. Les femelles incubent les œufs dans la bouche.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Tropheus-duboisi.html"
+    },
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/tropheus-duboisi/"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2372570"
+    }
+  ]
+}

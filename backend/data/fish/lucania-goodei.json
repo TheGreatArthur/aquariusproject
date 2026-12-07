@@ -1,0 +1,35 @@
+{
+  "nom_scientifique": "Lucania goodei",
+  "nom_commun": "Killi à nageoires bleues",
+  "famille": "Fundulidae",
+  "genre": "Lucania",
+  "zone_geo": "Amérique du Nord",
+  "type_eau": "douce",
+  "ph_mini": 6.5,
+  "ph_maxi": 8.0,
+  "kh": null,
+  "gh_mini": 5.0,
+  "gh_maxi": 20.0,
+  "temp_mini": 12,
+  "temp_maxi": 24,
+  "taille": 4.5,
+  "litrage_mini": 60,
+  "nb_individus": 5,
+  "points": 5,
+  "regime": "carnivore",
+  "mode_vie": "petit groupe",
+  "comportement": "pacifique",
+  "robustesse": "robuste",
+  "dispo": "rare",
+  "longevite": 5,
+  "courant": "stagnant, doux",
+  "photos": [
+    "File:Lucania goodei.jpg"
+  ],
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Lucania-goodei.html"
+    }
+  ]
+}

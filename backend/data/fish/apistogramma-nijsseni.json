@@ -1,0 +1,39 @@
+{
+  "nom_scientifique": "Apistogramma nijsseni",
+  "nom_commun": "Apistogramma de Nijssen",
+  "famille": "Cichlidae américain",
+  "genre": "Apistogramma",
+  "zone_geo": "Amérique du Sud",
+  "type_eau": "douce",
+  "ph_mini": 5.0,
+  "ph_maxi": 6.5,
+  "kh": null,
+  "gh_mini": 0.0,
+  "gh_maxi": 4.0,
+  "temp_mini": 24,
+  "temp_maxi": 28,
+  "taille": 4.0,
+  "litrage_mini": 70,
+  "nb_individus": 3,
+  "points": 5,
+  "regime": "carnivore",
+  "mode_vie": "harem",
+  "comportement": "territorial",
+  "robustesse": "sensible",
+  "dispo": "peu courant",
+  "longevite": 4,
+  "courant": "stagnant, doux",
+  "photos": [
+    "File:Nijsseni female.JPG"
+  ],
+  "sources": [
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/apistogramma-nijsseni/"
+    },
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Apistogramma-nijsseni.html"
+    }
+  ]
+}

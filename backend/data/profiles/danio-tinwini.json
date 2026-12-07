@@ -1,0 +1,28 @@
+{
+  "nom_scientifique": "Danio tinwini",
+  "nom_valide": null,
+  "auteur": "Kullander & Fang, 2009",
+  "classification": "Cypriniformes › Danionidae",
+  "uicn": "NE",
+  "repartition": "Myanmar : nord du pays, bassin du haut Irrawaddy",
+  "pays": [
+    "MMR"
+  ],
+  "presentation": "Décrit en 2009 et nommé en l'honneur du collecteur birman U Tin Win, ce tout petit danio doré est couvert de points noirs alignés en rangées.",
+  "habitat": "Il vit dans les petits ruisseaux clairs à fond de graviers, avec un courant léger à modéré et une végétation abondante.",
+  "comportement": "Paisible et vif, il se maintient en banc d'au moins huit dans un bac planté, avec un peu de courant. Il supporte une eau assez fraîche. Il se nourrit de petites proies et d'aliments secs fins.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Danio-tinwini.html"
+    },
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/danio-tinwini/"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2362694"
+    }
+  ]
+}

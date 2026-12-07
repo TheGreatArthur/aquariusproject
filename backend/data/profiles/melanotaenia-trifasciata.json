@@ -1,0 +1,28 @@
+{
+  "nom_scientifique": "Melanotaenia trifasciata",
+  "nom_valide": null,
+  "auteur": "(Rendahl, 1922)",
+  "classification": "Atheriniformes › Melanotaeniidae",
+  "uicn": "LC",
+  "repartition": "Nord de l'Australie : Terre d'Arnhem et péninsule du cap York",
+  "pays": [
+    "AUS"
+  ],
+  "presentation": "Ce poisson arc-en-ciel varie beaucoup d'une rivière à l'autre : les aquariophiles maintiennent séparément des populations de localités précises, aux couleurs différentes (Goyder, Wonga Creek…).",
+  "habitat": "Il vit dans les rivières claires et les trous d'eau des zones tropicales, souvent près de la végétation et du bois immergé.",
+  "comportement": "Paisible et actif, il se maintient en banc dans un grand bac avec de l'espace pour nager. Pour conserver les caractères de chaque population, on évite de mélanger les localités. Omnivore, il accepte la plupart des aliments.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Melanotaenia-trifasciata.html"
+    },
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/melanotaenia-trifasciata/"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2411686"
+    }
+  ]
+}

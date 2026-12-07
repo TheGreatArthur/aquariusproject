@@ -1,0 +1,24 @@
+{
+  "nom_scientifique": "Lucania goodei",
+  "nom_valide": null,
+  "auteur": "Jordan, 1880",
+  "classification": "Cyprinodontiformes › Fundulidae",
+  "uicn": "LC",
+  "repartition": "Sud-est des États-Unis : surtout la Floride, jusqu'en Géorgie et en Caroline du Sud",
+  "pays": [
+    "USA"
+  ],
+  "presentation": "Ce petit killi d'Amérique du Nord porte une bande sombre en zigzag sur le flanc. Le mâle a une dorsale et une anale bordées de bleu électrique et une queue rouge.",
+  "habitat": "Il vit dans les sources, les marais et les eaux lentes très végétalisées de Floride, souvent claires et fraîches.",
+  "comportement": "Paisible, il se maintient en petit groupe dans un bac planté, sans chauffage dans une pièce tempérée. Il tolère une large plage de températures. Il pond ses œufs dans les plantes fines. Il se nourrit de petites proies et accepte les aliments secs fins.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Lucania-goodei.html"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2349571"
+    }
+  ]
+}

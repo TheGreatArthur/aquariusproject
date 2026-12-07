@@ -1,0 +1,31 @@
+{
+  "nom_scientifique": "Nannostomus beckfordi",
+  "nom_valide": null,
+  "auteur": "Günther, 1872",
+  "classification": "Characiformes › Lebiasinidae",
+  "uicn": "LC",
+  "repartition": "Nord-est de l'Amérique du Sud : Guyana, Suriname, Guyane et bas Amazone (Brésil)",
+  "pays": [
+    "BRA",
+    "GUF",
+    "GUY",
+    "SUR"
+  ],
+  "presentation": "Décrit par Albert Günther en 1872, c'est l'un des poissons-crayons les plus anciennement maintenus en aquarium. Une bande sombre court du museau à la queue, soulignée d'une ligne dorée ; les nageoires du mâle se teintent de rouge.",
+  "habitat": "Il vit dans les petits cours d'eau, les marais et les bras morts riches en végétation, souvent dans une eau calme et légèrement acide.",
+  "comportement": "Paisible, il se maintient en groupe d'au moins huit individus dans un bac planté avec des zones d'eau libre. Les mâles se disputent sans gravité de petits territoires. Il chasse de petites proies près de la surface et accepte volontiers les aliments secs fins.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Nannostomus-beckfordi.html"
+    },
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/nannostomus-beckfordi/"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2355627"
+    }
+  ]
+}

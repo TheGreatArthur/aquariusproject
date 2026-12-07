@@ -197,6 +197,15 @@
       "comportement": "It is kept with one male for several females; the female lays her eggs on the ceiling of a cave and cares for eggs and larvae alone. Aquarium-bred fish do well in a peaceful community tank, wild ones rather alone or with small midwater fish, without other Apistogramma. Mostly carnivorous, it needs live or frozen prey."
     }
   },
+  "Apistogramma nijsseni": {
+    "nom_commun": "Nijssen's apistogramma",
+    "profil": {
+      "repartition": "Peru: lower Ucayali basin, around Jenaro Herrera",
+      "presentation": "Described by Sven Kullander in 1979 and named after the Dutch ichthyologist Han Nijssen, this apistogramma is nicknamed the “panda apisto”: the bright yellow female bears large black blotches on the head and flank.",
+      "habitat": "It lives in small forest streams with very soft, acidic blackwater, among dead leaves and submerged wood.",
+      "comportement": "It needs very soft, acidic, stable and clean water, in a dim tank with leaf litter and hiding places. It is kept as a pair or a small harem; the female guards the fry fiercely. It feeds on small live or frozen prey."
+    }
+  },
   "Apistogramma trifasciata": {
     "nom_commun": "Three-striped dwarf cichlid",
     "profil": {
@@ -404,6 +413,15 @@
       "comportement": "Discreet, it is intimidated by larger or lively fish: it does better alone or with very peaceful species. Opinions differ on keeping it in groups; most breeders recommend one pair per tank, as dominant fish can harass the others.\n\nIn the wild it feeds almost exclusively on insects, especially damselfly larvae, which it hunts at the surface; an excellent jumper, it even leaps to catch prey above the water. The male builds a bubble nest."
     }
   },
+  "Betta channoides": {
+    "nom_commun": "Snakehead betta",
+    "profil": {
+      "repartition": "Indonesia: eastern Borneo (East Kalimantan), Mahakam basin",
+      "presentation": "This small betta owes its name to a head recalling that of a snakehead (*Channa*). The male is orange-red, with fins edged in white and black. It is listed as endangered.",
+      "habitat": "It lives in shallow forest streams with soft, acidic blackwater, among dead leaves.",
+      "comportement": "It is kept as a pair in a small covered, dim tank with leaves and hiding places, in soft, acidic water. The male broods the eggs in its mouth. It prefers small live or frozen prey."
+    }
+  },
   "Betta gladiator": {
     "nom_commun": "Gladiator betta",
     "profil": {
@@ -530,6 +548,24 @@
       "comportement": "Active and sociable, it is kept in a group; it can intimidate small fish and nip long fins. It lives well with midwater cyprinids. Mostly carnivorous (molluscs, insects, worms), it takes dry and frozen food and also eats soft plants."
     }
   },
+  "Botia lohachata": {
+    "nom_commun": "Reticulated loach",
+    "profil": {
+      "repartition": "Indian subcontinent: Ganges and Brahmaputra basins (India, Nepal, Bangladesh, Pakistan)",
+      "presentation": "This loach has a black reticulated pattern on a pale body, which changes with age. It is often confused with *Botia almorhae*, the “yoyo loach”.",
+      "habitat": "It lives in clear rivers over sand and pebbles, with current.",
+      "comportement": "Active, especially at dusk, it is kept in a group of at least five with plenty of hiding places. It squabbles with its own kind and may pester slow fish. It eats small snails and takes pellets and frozen food."
+    }
+  },
+  "Brevibora dorsiocellata": {
+    "nom_commun": "Eyespot rasbora",
+    "profil": {
+      "repartition": "South-East Asia: southern Thailand, Malay Peninsula, Singapore and Sumatra",
+      "presentation": "This small silvery rasbora has a white-ringed black spot on its dorsal fin, which gives it its name. Long placed in the genus *Rasbora*, it now belongs to *Brevibora*.",
+      "habitat": "It lives in peat swamps and forest streams with soft, acidic blackwater.",
+      "comportement": "Peaceful and gregarious, it is kept in a shoal of at least ten in a planted tank. It suits community tanks of small, calm fish. It feeds on small prey and fine dry food."
+    }
+  },
   "Carassius auratus 'Black Moor'": {
     "nom_commun": "Black moor",
     "profil": {
@@ -600,6 +636,15 @@
       "presentation": "Probably the smallest of the pufferfish (under 2.5 cm), also called the “Malabar puffer”. Popular for its face and its surprising way of swimming, it is often sold without the information needed to care for it, and it is listed as vulnerable.",
       "habitat": "Strictly a freshwater fish, it lives in the slow, heavily vegetated waters of inland Kerala.",
       "comportement": "Poorly suited to a community tank: it nips the fins of slow fish and is outcompeted at feeding time by lively species. It is best kept in a species tank, possibly with *Otocinclus*. It needs small shelled snails to wear down its ever-growing teeth, and live or frozen prey. Very sensitive to water quality."
+    }
+  },
+  "Carnegiella marthae": {
+    "nom_commun": "Black-winged hatchetfish",
+    "profil": {
+      "repartition": "Orinoco and Rio Negro basins: Venezuela and Brazil",
+      "presentation": "It is one of the smallest hatchetfish. Its very deep belly, edged with black, and long pectoral fins let it leap out of the water to escape a predator.",
+      "habitat": "It lives just below the surface of very soft, acidic blackwater, in forest streams and flooded areas.",
+      "comportement": "Timid, it is kept in a shoal of at least eight in a covered tank, since it jumps, with floating plants and little current. It is sensitive to water quality. It feeds at the surface on small insects and floating food."
     }
   },
   "Carnegiella strigata": {
@@ -836,6 +881,15 @@
       "comportement": "Unlike most corydoras, it readily swims in open water, in tight shoals, sometimes mixed with other small fish: it makes an excellent “dither fish” for dwarf cichlids. Very peaceful but tiny, it is intimidated by larger tankmates, and angelfish or gouramis may eat it.\n\nA group of at least 6, ideally 10, is recommended. Its small mouth calls for fine or crushed food. Seen from above, females are broader and slightly larger."
     }
   },
+  "Corydoras rabauti": {
+    "nom_commun": "Rabaut's corydoras",
+    "profil": {
+      "repartition": "Upper and middle Amazon: Brazil and Colombia",
+      "presentation": "Described in 1941 and named after the collector Auguste Rabaut, this coppery corydoras bears a broad dark band along its back. The very different young have a black spot on the flank. Some authors now place it in the genus *Osteogaster*.",
+      "habitat": "It lives in shoals in Amazon tributaries and flooded areas, over sandy bottoms.",
+      "comportement": "Gregarious and peaceful, it is kept in a group of at least six over fine sand, which spares its barbels. It swims in open water more than many corydoras. It sifts the bottom for small prey and takes sinking pellets and frozen food."
+    }
+  },
   "Corydoras robineae": {
     "nom_commun": "Bannertail corydoras",
     "profil": {
@@ -879,6 +933,15 @@
       "presentation": "Described in 1971 by the Dutch ichthyologist Han Nijssen, this corydoras is named after Stanley Weitzman, an American specialist in small characiforms. It has a dark band running through the eye and a large black blotch on the back.\n\nA genetic revision published in 2024 split the old genus *Corydoras* into several genera: FishBase now places it in *Hoplisoma*, as *Hoplisoma weitzmani*.",
       "habitat": "FishBase places it in the western Amazon basin, in Peru. Like most corydoras, it lives on the bottom of small streams, among sand, leaf litter and wood.\n\nThe parameter ranges given by FishBase are wide: pH 6 to 8, low to medium hardness, 22 to 26 °C.",
       "comportement": "Peaceful and gregarious like all corydoras, it sifts the substrate in a group for small invertebrates and debris. A group of at least 6 to 8 makes it more active and less fearful; fine sand protects its barbels.\n\nIt can breathe air: it is sometimes seen darting up to the surface to gulp a bubble, a normal behaviour in corydoras."
+    }
+  },
+  "Crenuchus spilurus": {
+    "nom_commun": "Sailfin tetra",
+    "profil": {
+      "repartition": "Amazon and Orinoco basins, and the rivers of the Guianas",
+      "presentation": "The only member of its genus, this big-headed characin has a black spot at the base of the tail. The adult male grows large dorsal and anal fins edged with red and gold.",
+      "habitat": "It lives in small forest streams with soft, acidic water, among dead leaves, roots and shaded banks.",
+      "comportement": "Shy, it stays near cover in a dim, calm tank with leaves and wood. It is peaceful with fish it cannot swallow but hunts very small ones. The male guards the eggs laid in a cave. It prefers live or frozen prey."
     }
   },
   "Crossocheilus langei": {
@@ -980,6 +1043,15 @@
       "comportement": "The same as the zebra danio: peaceful and very active, it lives in a shoal and should be kept in a group of at least 8 to 10. It can be mixed with striped danios, with which it breeds freely.\n\nAn undemanding micropredator, it accepts all foods. An egg scatterer with no parental care, it breeds easily in a planted tank; females are rounder and slightly larger than males."
     }
   },
+  "Danio tinwini": {
+    "nom_commun": "Gold ring danio",
+    "profil": {
+      "repartition": "Myanmar: northern part of the country, upper Irrawaddy basin",
+      "presentation": "Described in 2009 and named after the Burmese collector U Tin Win, this tiny golden danio is covered in black spots arranged in rows.",
+      "habitat": "It lives in small clear streams over gravel, with light to moderate current and abundant vegetation.",
+      "comportement": "Peaceful and lively, it is kept in a shoal of at least eight in a planted tank with some current. It tolerates fairly cool water. It feeds on small prey and fine dry food."
+    }
+  },
   "Dario dario": {
     "nom_commun": "Scarlet badis",
     "profil": {
@@ -1023,6 +1095,15 @@
       "presentation": "Halfbeaks owe their name to their elongated lower jaw. Males of this species fight by gripping each other by the jaws, hence the name “wrestling halfbeak”; male fights are even staged in some countries. It is a livebearing fish.",
       "habitat": "It lives in slow or still water rich in surface vegetation: rivers, canals, ditches, rice paddies, lakes and ponds; it is sometimes found in brackish water near mangroves in the rainy season.",
       "comportement": "Peaceful but shy, it lives with species of similar size (livebearers, small rainbowfish, freshwater gobies), not with larger or lively fish. It feeds only at the surface: fruit flies, brine shrimp, larvae. Sensitive to sudden changes in water and temperature, it needs small, frequent water changes."
+    }
+  },
+  "Desmopuntius pentazona": {
+    "nom_commun": "Five-banded barb",
+    "profil": {
+      "repartition": "South-East Asia: Malay Peninsula, Singapore, Sumatra and Borneo",
+      "presentation": "This pinkish barb has five vertical black bars, one through the eye. Much calmer than the tiger barb, it is also more demanding.",
+      "habitat": "It lives in very soft, acidic blackwater of peat swamps and forest streams.",
+      "comportement": "Peaceful, it is kept in a shoal of at least eight in a dimly lit planted tank with soft, acidic water. It is sensitive to changes in water quality. Omnivorous, it takes dry and frozen food."
     }
   },
   "Desmopuntius rhomboocellatus": {
@@ -1077,6 +1158,15 @@
       "presentation": "Described in 2009 by the German ichthyologist Anton Lamboj, this small West African cichlid required a new genus, *Enigmatochromis*, so much did its features set it apart from its close relatives: hence the name “enigmatic cichlid”. It measures only about 4.5 cm without the tail.\n\nIt belongs to the African riverine cichlids (Pseudocrenilabrinae), close to *Pelvicachromis*. Its species name honours Oliver Lucanus, an explorer and photographer specialising in freshwater fish. It has not yet been assessed by the IUCN.",
       "habitat": "It is known only from its type locality, the Foto River, a small savannah river near the bauxite-mining town of Fria, in coastal Guinea, north of Conakry.\n\nIt lives there alongside *Pelvicachromis humilis*, in soft, acidic water. Its tiny range, in a mining region, makes it potentially vulnerable.",
       "comportement": "Like the small West African cichlids it is related to, it lives in pairs or small groups, defends a modest territory and sifts the substrate for food (detritus, small invertebrates).\n\nIn the aquarium it needs soft, acidic water, fine sand, dead leaves and hiding places, with peaceful companions. Reference sources still give few details on its biology."
+    }
+  },
+  "Enneacanthus gloriosus": {
+    "nom_commun": "Bluespotted sunfish",
+    "profil": {
+      "repartition": "Eastern United States: Atlantic and Gulf coastal plain, from New York to Florida",
+      "presentation": "This small sunfish is one of the few North American coldwater fish well suited to aquariums. Its dark body is sprinkled with bright blue spots.",
+      "habitat": "It lives in marshes, ponds and slow, densely vegetated streams, often with acidic, stained water.",
+      "comportement": "It is kept unheated, ideally in a species tank or with small coldwater fish. The male becomes territorial when breeding and guards the nest dug in the sand. It prefers live or frozen prey."
     }
   },
   "Epalzeorhynchos bicolor": {
@@ -1185,6 +1275,15 @@
       "presentation": "The type species of the genus *Geophagus* (“earth eater”), it is nevertheless one of the most often misidentified, since the populations of the Orinoco, the Guianas and the Tocantins are now separate species. Females brood the eggs in their mouths.",
       "habitat": "It lives in the lower reaches of rivers, up to the first rapids, and in flooded-forest lakes (várzea), mostly in clear or black water, along gently sloping banks with a bottom of sand, fine gravel and mud.",
       "comportement": "Outside breeding it is surprisingly peaceful and eats only tiny fish: it lives with most peaceful freshwater species, but not with aggressive bottom-dwellers. It constantly sifts the sand: a fine sand substrate is essential, as is a varied, fine diet."
+    }
+  },
+  "Geophagus surinamensis": {
+    "nom_commun": "Redstriped eartheater",
+    "profil": {
+      "repartition": "Suriname and French Guiana: coastal rivers",
+      "presentation": "The type species of a name often misused: many “Geophagus surinamensis” in the trade belong to related species. The true one, described by Bloch in 1791, has rows of pearly spots and a dark blotch in the middle of the flank.",
+      "habitat": "It lives in sandy-bottomed coastal rivers of the Guianas, where it sifts the substrate for food.",
+      "comportement": "Peaceful for a cichlid of this size, it is kept in a group in a large tank with fine sand, which it constantly sifts through its mouth. It needs clean water and regular changes. The parents brood the eggs and then the fry in their mouths."
     }
   },
   "Girardinus metallicus": {
@@ -1356,6 +1455,15 @@
       "presentation": "The severum, one of the most popular and widely available cichlids, comes in a wild green form and a golden form. Many people do not realise that it grows quite large (30 cm) and is therefore not suited to every aquarium. Fish in the trade, long sold as *Heros severus*, mostly belong to this species.",
       "habitat": "It lives in slow rivers, tributaries and floodplain lakes, mainly in deep, calm water among submerged roots and branches, but also in flooded areas and tidal estuaries.",
       "comportement": "Outside breeding it is fairly calm for a cichlid of its size: a good choice for a tank of large, peaceful South American fish, with no fish small enough to be eaten. A lone fish may become cantankerous with age: the company of its own kind often prevents this. An omnivore, mainly a fruit eater in the wild: dry food, meaty prey and plant matter (peas, spinach, spirulina)."
+    }
+  },
+  "Herotilapia multispinosa": {
+    "nom_commun": "Rainbow cichlid",
+    "profil": {
+      "repartition": "Atlantic and Pacific slopes of Central America: Honduras, Nicaragua and Costa Rica",
+      "presentation": "Nicknamed the “rainbow cichlid”, it changes colour with its mood, from golden yellow to black in breeding parents. Its tricuspid teeth, rare among cichlids, are used to graze algae.",
+      "habitat": "It lives in lakes, lagoons and slow rivers with muddy, well-vegetated bottoms, including the lakes of Nicaragua.",
+      "comportement": "Small and not very aggressive for a Central American cichlid, it suits a community tank with robust fish. It becomes territorial when breeding: the pair spawns on a flat stone and actively guards the fry. Its diet needs plant matter."
     }
   },
   "Heterandria formosa": {
@@ -1556,6 +1664,15 @@
       "comportement": "Territorial, it lives with other Tanganyikan cichlids (Altolamprologus, Cyprichromis). Except in a very large tank, keep it as a pair, as it is aggressive towards its own kind. Mostly live and frozen prey, dry food less often, and a little plant matter."
     }
   },
+  "Julidochromis transcriptus": {
+    "nom_commun": "Masked julie",
+    "profil": {
+      "repartition": "Lake Tanganyika: north-western shore, in the Democratic Republic of the Congo",
+      "presentation": "It is the smallest Julidochromis. Its body is almost black, marked with white or yellowish spots in a chequered pattern. It is listed as critically endangered because of its very small range.",
+      "habitat": "It lives along the lake's rocky shores, in crevices and rubble, in hard, alkaline water.",
+      "comportement": "The pair defends a territory among the rocks, where it raises several generations of young. It needs a rockwork tank full of crevices, hard alkaline water and Tanganyika tankmates that use other parts of the tank."
+    }
+  },
   "Kryptopterus bicirrhis": {
     "nom_commun": "Glass catfish",
     "profil": {
@@ -1592,6 +1709,15 @@
       "comportement": "Relatively peaceful, it suits many hard-water tanks: in a Malawi biotope with peaceful haplochromines, or with rainbowfish and some hard-water cyprinids. It can live in a group but becomes territorial when breeding; males chase females vigorously, hence several females per male. Mostly plant matter, supplemented with live or frozen prey."
     }
   },
+  "Ladigesia roloffi": {
+    "nom_commun": "Jellybean tetra",
+    "profil": {
+      "repartition": "West Africa: Sierra Leone and Liberia",
+      "presentation": "The only member of its genus, this small African characin has an iridescent line along the flank and fins edged with red and white. It is listed as critically endangered.",
+      "habitat": "It lives in small, shaded forest streams with soft, acidic, clear water.",
+      "comportement": "Peaceful and shy, it is kept in a shoal in a covered tank, since it jumps, with dim light and floating plants. It needs soft, acidic, clean water. It feeds on small prey and fine dry food."
+    }
+  },
   "Laetacara curviceps": {
     "nom_commun": "Smiling acara",
     "profil": {
@@ -1619,6 +1745,15 @@
       "comportement": "It vigorously defends its shell and the small territory around it, but tolerates species from other zones of the tank: rock cichlids such as *Neolamprologus brichardi* or small Julidochromis, and Cyprichromis in open water. In a group it forms a colony: provide more shells than fish. Mostly live and frozen prey."
     }
   },
+  "Leporinus fasciatus": {
+    "nom_commun": "Banded leporinus",
+    "profil": {
+      "repartition": "Amazon and Orinoco basins, and the rivers of the Guianas",
+      "presentation": "With its black bars on a yellow body, it is the best-known Leporinus. The genus name, “little hare”, refers to its mouth with prominent teeth. It often grows beyond 25 cm.",
+      "habitat": "It lives in rivers with strong current and, in the rainy season, in flooded forests, often near rocks and wood.",
+      "comportement": "Active, lively and a jumper, it needs a very large covered tank with noticeable current. It can be quarrelsome with its own kind and nibbles plants. Keep it alone or in a large group, with robust fish of similar size. Omnivorous, it eats a lot of plant matter."
+    }
+  },
   "Limia melanogaster": {
     "nom_commun": "Blackbelly limia",
     "profil": {
@@ -1626,6 +1761,24 @@
       "presentation": "This small livebearer from the Antilles, whose female has a black belly patch, has switched genus several times between *Limia* and *Poecilia*: it is still found as *Poecilia melanogaster* in much of the literature. It is uncommon in the trade and listed as near threatened.",
       "habitat": "It lives in small streams, near the surface, where it feeds on worms, crustaceans, insects and plant matter.",
       "comportement": "Peaceful, it lives with other small fish that tolerate hard water. Very undemanding, it accepts most foods, with a plant component."
+    }
+  },
+  "Limia nigrofasciata": {
+    "nom_commun": "Humpbacked limia",
+    "profil": {
+      "repartition": "Haiti: Lake Miragoâne and nearby streams",
+      "presentation": "Endemic to Haiti, this livebearer with dark bars is listed as critically endangered. The adult male develops a humped back and a large dorsal fin.",
+      "habitat": "It lives in the hard, calm, warm water of Lake Miragoâne and the surrounding streams, rich in algae.",
+      "comportement": "Peaceful and hardy, it is kept in a group in a planted tank with hard water. It grazes heavily on algae: its diet must include plant matter. Females give birth to formed young; captive populations help preserve the species."
+    }
+  },
+  "Lucania goodei": {
+    "nom_commun": "Bluefin killifish",
+    "profil": {
+      "repartition": "South-eastern United States: mainly Florida, up to Georgia and South Carolina",
+      "presentation": "This small North American killifish has a dark zigzag band along the flank. The male's dorsal and anal fins are edged with electric blue and its tail is red.",
+      "habitat": "It lives in springs, marshes and slow, densely vegetated water in Florida, often clear and cool.",
+      "comportement": "Peaceful, it is kept in a small group in a planted tank, unheated in a temperate room. It tolerates a wide temperature range. It lays its eggs among fine-leaved plants. It feeds on small prey and takes fine dry food."
     }
   },
   "Macropodus opercularis": {
@@ -1673,6 +1826,15 @@
       "comportement": "Very peaceful but lively and rather timid, it does best in a shoal of at least 6 to 8, in a long tank. Its fast movements can disturb slow or smaller fish; it lives with other rainbowfish, barbs, danios and even hard-water African cichlids.\n\nAn undemanding omnivore, it colours up better with live or frozen prey. It scatters its eggs among fine-leaved plants or a spawning mop; the tiny fry are delicate to raise."
     }
   },
+  "Melanotaenia herbertaxelrodi": {
+    "nom_commun": "Lake Tebera rainbowfish",
+    "profil": {
+      "repartition": "Papua New Guinea: Lake Tebera and its tributaries, in the highlands",
+      "presentation": "This golden-yellow rainbowfish with a dark band along the flank lives only in a small mountain lake. It is listed as vulnerable.",
+      "habitat": "It lives in Lake Tebera and its streams, in clear, hard, fairly cool water near vegetated banks.",
+      "comportement": "Peaceful and active, it is kept in a shoal in a long tank with swimming space and plants. Males display to each other, which intensifies their colours. Omnivorous, it takes most foods."
+    }
+  },
   "Melanotaenia lacustris": {
     "nom_commun": "Lake Kutubu rainbowfish",
     "profil": {
@@ -1689,6 +1851,15 @@
       "presentation": "This small neon-blue rainbowfish with red fins (yellow in the female) comes from one of the largest rivers in New Guinea, more than 2,000 km long. It scatters its eggs and breeds easily, but the fry are delicate to raise at first.",
       "habitat": "It frequents the river's fast-flowing tributaries and the surrounding marshes, and gathers near aquatic vegetation, roots and submerged logs.",
       "comportement": "Very peaceful and small, it suits many community tanks: other rainbowfish, tetras, Danio, barbs, dwarf cichlids, freshwater gobies, Corydoras. Fairly timid, it feels much better in a shoal of at least 6 to 8, where males show their finest colours. An omnivore, it accepts almost anything, with live prey for brilliance."
+    }
+  },
+  "Melanotaenia trifasciata": {
+    "nom_commun": "Banded rainbowfish",
+    "profil": {
+      "repartition": "Northern Australia: Arnhem Land and Cape York Peninsula",
+      "presentation": "This rainbowfish varies widely from one river to another: hobbyists keep populations from specific localities separate, each with its own colours (Goyder, Wonga Creek…).",
+      "habitat": "It lives in clear rivers and waterholes of the tropics, often near vegetation and submerged wood.",
+      "comportement": "Peaceful and active, it is kept in a shoal in a large tank with swimming space. To preserve the traits of each population, localities are not mixed. Omnivorous, it takes most foods."
     }
   },
   "Mesonauta festivus": {
@@ -1790,6 +1961,15 @@
       "comportement": "A good, if slightly boisterous, choice for a community tank: it can intimidate calm species (anabantoids, dwarf cichlids). Keep it with active fish: tetras of similar size, rainbowfish, large Rasbora, barbs, Danio, with Corydoras, small Loricariidae or loaches on the bottom. Keep it in a shoal. It accepts almost anything, with small live or frozen prey and a little plant matter."
     }
   },
+  "Mogurnda adspersa": {
+    "nom_commun": "Purple-spotted gudgeon",
+    "profil": {
+      "repartition": "Eastern Australia: Queensland, New South Wales and the Murray-Darling basin",
+      "presentation": "This stocky sleeper goby is covered in red and purple spots on a brownish-violet body. Now rare in the south of its range, it is the subject of reintroduction programmes.",
+      "habitat": "It lives in slow, vegetated water of rivers, ponds and backwaters, near the bottom and shelter.",
+      "comportement": "Territorial, it is kept alone or as a pair in a tank with hiding places, without small fish it would eat. The male guards the eggs laid on a stone or in a cave. It prefers live or frozen prey."
+    }
+  },
   "Nandus nebulosus": {
     "nom_commun": "Bornean leaffish",
     "profil": {
@@ -1806,6 +1986,15 @@
       "presentation": "This dwarf cichlid, beautiful, hardy and cheap, is an excellent first cichlid for learning about breeding. Males are larger and more colourful, with longer unpaired fins. As in some Apistogramma, the mother communicates with her fry through body movements and colour changes. Fish in the trade come from farms.",
       "habitat": "It often lives in the flooded savannahs of the coastal lowlands.",
       "comportement": "Very peaceful, it lives with most calm fish, but the female becomes very aggressive when guarding her fry, which can be a problem in a community tank. One male to several females. A micropredator of worms, insects and crustaceans: cichlid pellets, plant matter and live or frozen prey."
+    }
+  },
+  "Nannostomus beckfordi": {
+    "nom_commun": "Golden pencilfish",
+    "profil": {
+      "repartition": "North-eastern South America: Guyana, Suriname, French Guiana and the lower Amazon (Brazil)",
+      "presentation": "Described by Albert Günther in 1872, it is one of the pencilfish kept longest in aquariums. A dark band runs from snout to tail, underlined by a golden line; the male's fins turn red.",
+      "habitat": "It lives in small streams, swamps and backwaters rich in vegetation, often in calm, slightly acidic water.",
+      "comportement": "Peaceful, it is kept in a group of at least eight in a planted tank with some open water. Males squabble harmlessly over small territories. It hunts small prey near the surface and readily takes fine dry food."
     }
   },
   "Nannostomus eques": {
@@ -1914,6 +2103,15 @@
       "presentation": "Described in 1926 by Ernst Ahl, Rachow's nothobranch is named after the German aquarist Arthur Rachow. It is one of the most colourful annual killifish: the male is covered in a network of blue, red-edged scales, with a flame-coloured tail.\n\nIts life is governed by the seasons: it hatches with the rains, reaches adulthood in three weeks, breeds and dies when its pool dries out, leaving only eggs buried in the mud. The oldest aquarium strain descends from an import made in 1958.",
       "habitat": "It lives in depressions, pools and temporary marshes on the floodplains of the lower Pungwe and lower Zambezi, in Mozambique.\n\nThe depth of these pools decreases during the dry season until they dry out completely for several months. The vegetation includes grasses, water lilies (*Nymphaea*), *Ottelia* and bladderworts; some pools are used to grow rice. It shares them with other *Nothobranchius*, the African catfish and the lungfish.",
       "comportement": "Males are territorial and display to each other; keep one male with two or three females in a small species tank. A micropredator, it needs live or frozen prey.\n\nIn the aquarium the pair spawns in a tank of fine peat; the peat is then removed and kept damp for several months, like the pool's soil in the dry season, before being re-wetted to hatch the eggs. Its life is short: about a year in the aquarium."
+    }
+  },
+  "Notropis chrosomus": {
+    "nom_commun": "Rainbow shiner",
+    "profil": {
+      "repartition": "South-eastern United States: Mobile and Alabama basins (Alabama, Georgia, Tennessee)",
+      "presentation": "In breeding season this North American shiner takes on colours rare in a coldwater fish: blue, violet and red sheens, fins edged with red. Some authors place it in the genus *Hydrophlox*.",
+      "habitat": "It lives in small, clear, cool streams over sand and gravel, with moderate current.",
+      "comportement": "Gregarious and peaceful, it is kept in a shoal in a long, well-oxygenated, unheated tank with current. Its colours are brightest in spring. It feeds on small prey and dry food."
     }
   },
   "Oliotius oligolepis": {
@@ -2087,6 +2285,15 @@
       "comportement": "Recommended for community tanks, but very territorial when breeding. Rather shy, it should not live with very lively or large species. Good companions: small characins, barbs, Danio, Rasbora, Corydoras, gouramis, Loricariidae, and other West African dwarf cichlids if space allows territories. Keep it as a pair. It accepts almost anything, with live and frozen prey."
     }
   },
+  "Pelvicachromis subocellatus": {
+    "nom_commun": "Eyespot pelvicachromis",
+    "profil": {
+      "repartition": "Central Africa: coastal lowlands from Gabon to the Congo, DR Congo and Angola (Cabinda)",
+      "presentation": "Close to the kribensis, this small cichlid takes its name from the eyespot on its dorsal fin. When breeding, the female takes on a striking dress: violet belly and a pale band on a black body.",
+      "habitat": "It lives in slow coastal rivers and near estuaries, sometimes in slightly brackish water.",
+      "comportement": "Territorial but not very aggressive beyond the caves it defends, it suits a community tank with caves. The pair spawns in a cavity and guards the fry together. It accepts water of varied hardness."
+    }
+  },
   "Pelvicachromis taeniatus": {
     "nom_commun": "Striped kribensis",
     "profil": {
@@ -2148,6 +2355,15 @@
       "presentation": "Described in 1964 by Jacques Géry and Henri Boutière, the false rummy-nose is the type species of the genus *Petitella*, named after the French zoologist Georges Petit (1892–1973); the species name honours Georgie, Géry's wife.\n\nIt looks very much like the two other “rummy-noses” (*Hemigrammus rhodostomus* and *Petitella bleheri*). It is recognised by the absence of a dark spot under the caudal peduncle and by the broad black band that extends the tail's central stripe into the body.",
       "habitat": "It is native to the upper Amazon basin in Peru and the Purus, Negro and Madeira basins in Brazil.\n\nIt lives mainly in clear-water tributaries and small rivers, at 22 to 26 °C, in soft, slightly acidic water.",
       "comportement": "Very peaceful, it forms one of the tightest shoals among small tetras: at least ten are needed, more if possible, for it to feel safe. It does not tolerate boisterous or much larger companions.\n\nIts tiny mouth calls for fine food: worms, small crustaceans and plant matter in the wild, small live prey and crushed dry food in the aquarium. Its breeding in captivity is said to be tricky; mature females have a rounder body."
+    }
+  },
+  "Phallichthys amates": {
+    "nom_commun": "Merry widow",
+    "profil": {
+      "repartition": "Atlantic slope of Central America, from Guatemala to Panama",
+      "presentation": "This small livebearer owes its English name of “merry widow” to the black edge of the female's dorsal fin. The smaller male carries a very long gonopodium.",
+      "habitat": "It lives in calm, well-vegetated water of streams, ponds and coastal ditches.",
+      "comportement": "Peaceful and easy, it suits a planted community tank, in a group with more females than males. The female gives birth to fully formed young, which adults may eat: dense plants give them cover. Omnivorous, it also grazes algae."
     }
   },
   "Phenacogrammus interruptus": {
@@ -2240,6 +2456,15 @@
       "comportement": "Peaceful, it is too small for a classic community aquarium: keep it with tiny, calm species (dwarf corydoras, *Pseudomugil*, small tetras). Males tolerate each other, but females can be territorial towards one another.\n\nVery prolific, it breeds continuously. It should not be kept with guppies, to avoid hybrids that threaten the purity of the lines. An omnivore, it eats small invertebrates, detritus and plant matter."
     }
   },
+  "Poropanchax normani": {
+    "nom_commun": "Norman's lampeye",
+    "profil": {
+      "repartition": "West and Central Africa: from Senegal to Chad and South Sudan",
+      "presentation": "This small killifish is nicknamed the “lampeye”: a bright blue glint shines in the upper part of its eye, clearly visible in a dim tank.",
+      "habitat": "It lives in shoals near the surface of streams, marshes and flooded savannahs, in calm, vegetated water.",
+      "comportement": "Peaceful and easy, it is kept in a shoal in a planted tank with floating plants. It swims near the surface and suits community tanks of small fish. It lays its eggs among fine-leaved plants or roots."
+    }
+  },
   "Pristella maxillaris": {
     "nom_commun": "X-ray tetra",
     "profil": {
@@ -2310,6 +2535,15 @@
       "presentation": "This is the most widespread blue-eye in Australia, described from around Sydney. Highly variable between populations, with at least 15 recognised geographic forms, it may be split into several species in the future.",
       "habitat": "It is found in the sea as well as in fresh water: tidal mangrove creeks, salt marshes, but also clear, cool forest streams, sometimes fast-flowing, and a few acidic blackwaters. The temperature varies from 15 to 28 °C depending on the season and latitude.",
       "comportement": "Most forms are peaceful and suit selected community tanks, with cyprinids, gobies, Eleotridae and small rainbowfish of similar size and temperament. In a shoal of at least 8 to 10, more if possible, it is less nervous. Food to match its size, mostly live (Daphnia, Moina, Artemia nauplii), and fine floating dry food."
+    }
+  },
+  "Pseudosphromenus dayi": {
+    "nom_commun": "Day's paradise fish",
+    "profil": {
+      "repartition": "South-western India: Kerala",
+      "presentation": "This small reddish-brown labyrinth fish has two dark bands along the flank and tail rays extended into filaments. It breathes air at the surface with its labyrinth organ.",
+      "habitat": "It lives in calm, vegetated water of ditches, rice paddies and slow streams of the coastal plains.",
+      "comportement": "Fairly peaceful, it is kept as a pair in a planted tank with hiding places and a calm surface. The male builds a bubble nest in a cave and guards the eggs. It prefers small live or frozen prey."
     }
   },
   "Pterophyllum altum": {
@@ -2537,6 +2771,24 @@
       "comportement": "Slow, it is intimidated or outcompeted at feeding time by larger or boisterous companions. Keep it with small, peaceful midwater cyprinids (Trigonostigma, small Rasbora) or Pangio loaches, but not with its cousin *S. selatanensis* (risk of hybridisation). A micropredator, sometimes fussy: small live or frozen prey, dry food being accepted only over time."
     }
   },
+  "Steatocranus casuarius": {
+    "nom_commun": "Buffalo head cichlid",
+    "profil": {
+      "repartition": "Lower Congo: river rapids downstream of Kinshasa and Brazzaville",
+      "presentation": "Nicknamed the “humphead” or “buffalo head” cichlid, the adult male develops a large forehead hump. Its reduced swim bladder keeps it on the bottom, adapted to the rapids.",
+      "habitat": "It lives in the rapids of the Congo River, among rocks, in very strong current.",
+      "comportement": "The closely bonded pair defends a cave under the stones and can be aggressive towards bottom dwellers. It needs a well-oxygenated rocky tank with current. It moves in short hops along the bottom and digs in the substrate."
+    }
+  },
+  "Sturisomatichthys panamensis": {
+    "nom_commun": "Royal farlowella",
+    "profil": {
+      "repartition": "Panama, Colombia and Ecuador",
+      "presentation": "Long known as *Sturisoma panamense*, this very elongated armoured catfish is recognised by its pointed snout and the long filaments of its tail fin. It has been bred in aquariums for decades.",
+      "habitat": "It lives in clear rivers with moderate current, over sand, gravel and wood, where it grazes on algae.",
+      "comportement": "Peaceful and discreet, it suits calm community tanks without fin-nippers. It needs well-oxygenated water, some current and roots. It grazes on algae and biofilm: add vegetables and plant-based food. The male guards the eggs laid on the glass or a root."
+    }
+  },
   "Symphysodon aequifasciatus": {
     "nom_commun": "Discus",
     "profil": {
@@ -2553,6 +2805,15 @@
       "presentation": "One of the most popular Synodontis, often sold very young (3 to 8 cm) as the “network Synodontis”, for its reticulated markings, with no mention of its adult size. This network breaks up into simple spots with age. The large dorsal fin with long filaments earns it its name. It sometimes swims upside down.",
       "habitat": "It lives over muddy, sometimes rocky bottoms and feeds mainly on insect larvae, but also on algae.",
       "comportement": "It should not live with fish small enough to be eaten. Good companions: African tetras (Alestidae), robust West African cichlids, Mormyridae, knifefish, gouramis, large Rasbora and barbs. Slightly territorial with age, especially towards other Synodontis, but much less so than its cousins. An undemanding omnivore, it also rasps plant matter (peas, cucumber)."
+    }
+  },
+  "Synodontis multipunctata": {
+    "nom_commun": "Cuckoo catfish",
+    "profil": {
+      "repartition": "Lake Tanganyika, endemic (Tanzania, Burundi, DR Congo, Zambia)",
+      "presentation": "This black-spotted synodontis is famous for its breeding: like the cuckoo, it slips its eggs among those of mouthbrooding cichlids, and its young, hatching first, eat theirs.",
+      "habitat": "It lives over the lake's rocky and sandy bottoms, in groups, in hard, alkaline water.",
+      "comportement": "Peaceful with fish of similar size, it is kept in a small group in a Tanganyika tank with rocky caves. It is most active at dusk. Omnivorous, it takes pellets and frozen food."
     }
   },
   "Synodontis nigriventris": {
@@ -2751,6 +3012,15 @@
       "presentation": "Described in 1904 by the German ichthyologist Georg Duncker, the harlequin rasbora has a black triangular patch on the rear of its body, which gave its name to the genus *Trigonostigma* (“triangle mark”), split from *Rasbora* by Maurice Kottelat and Kai-Erik Witte in 1999.\n\nA DNA barcoding study (2012) detected two distinct genetic lineages among fish in the trade, suggesting that the current species may include several. Blue, black and golden captive-bred forms exist.",
       "habitat": "Its type locality is Kuala Lumpur. It is found on the Malay Peninsula, notably in the peat swamp forests of Selangor, Kelantan, Terengganu, Pahang and Johor states, in Singapore in the Nee Soon swamp, and in Narathiwat district in Thailand.\n\nIt frequents the calm parts of forest streams where dense beds of *Cryptocoryne* grow. The water, soft, slightly acidic and often stained by tannins, is dimly lit under the canopy; in peat swamps it forms shoals of more than a hundred fish.",
       "comportement": "Very peaceful, it is an ideal choice for beginners and for a community aquarium of small fish, including shy anabantoids. A shoaling fish, it is kept in a group of at least 8 to 10.\n\nA micropredator, it feeds on small insects, worms and zooplankton. Its spawning is unusual: the pair turns upside down under a broad leaf and sticks its eggs there, with no parental care. In the male, the black triangle is sharper and its front edge reaches down to the belly."
+    }
+  },
+  "Tropheus duboisi": {
+    "nom_commun": "White-spotted cichlid",
+    "profil": {
+      "repartition": "Lake Tanganyika: northern shores, in Tanzania, Burundi and DR Congo",
+      "presentation": "The young, black with white spots, are among the most striking fish of the lake. Adults turn dark blue, with a white or yellow band depending on the population.",
+      "habitat": "It lives on rocky rubble, deeper than other Tropheus, where it grazes the algae covering the stones.",
+      "comportement": "It is kept in a group of at least ten in a large rocky tank, to spread aggression among individuals. Its gut, adapted to algae, copes poorly with protein-rich food: feed mainly plant-based food, in small amounts. Females brood the eggs in their mouths."
     }
   },
   "Tropheus moorii": {

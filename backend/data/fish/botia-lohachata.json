@@ -1,0 +1,35 @@
+{
+  "nom_scientifique": "Botia lohachata",
+  "nom_commun": "Botia réticulé",
+  "famille": "Botiidae",
+  "genre": "Botia",
+  "zone_geo": "Asie",
+  "type_eau": "douce",
+  "ph_mini": 6.0,
+  "ph_maxi": 8.0,
+  "kh": null,
+  "gh_mini": 5.0,
+  "gh_maxi": 12.0,
+  "temp_mini": 24,
+  "temp_maxi": 30,
+  "taille": 11.0,
+  "litrage_mini": 200,
+  "nb_individus": 5,
+  "points": 20,
+  "regime": "omnivore",
+  "mode_vie": "petit groupe",
+  "comportement": "peu agressif",
+  "robustesse": "robuste",
+  "dispo": "peu courant",
+  "longevite": 8,
+  "courant": "doux",
+  "photos": [
+    "File:Botia lohachata.jpg"
+  ],
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Botia-lohachata.html"
+    }
+  ]
+}

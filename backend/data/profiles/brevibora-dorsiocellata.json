@@ -1,0 +1,31 @@
+{
+  "nom_scientifique": "Brevibora dorsiocellata",
+  "nom_valide": null,
+  "auteur": "(Duncker, 1904)",
+  "classification": "Cypriniformes › Danionidae",
+  "uicn": "EN",
+  "repartition": "Asie du Sud-Est : sud de la Thaïlande, péninsule Malaise, Singapour et Sumatra",
+  "pays": [
+    "IDN",
+    "MYS",
+    "SGP",
+    "THA"
+  ],
+  "presentation": "Ce petit rasbora argenté porte une tache noire cerclée de blanc sur la nageoire dorsale, qui lui vaut son nom. Longtemps placé dans le genre *Rasbora*, il appartient aujourd'hui à *Brevibora*.",
+  "habitat": "Il vit dans les marais tourbeux et les ruisseaux forestiers aux eaux noires douces et acides.",
+  "comportement": "Paisible et grégaire, il se maintient en banc d'au moins dix dans un bac planté. Il convient aux bacs communautaires de petits poissons calmes. Il se nourrit de petites proies et d'aliments secs fins.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Brevibora-dorsiocellata.html"
+    },
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/brevibora-dorsiocellata/"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/5962644"
+    }
+  ]
+}

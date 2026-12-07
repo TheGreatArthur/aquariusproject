@@ -1,0 +1,28 @@
+{
+  "nom_scientifique": "Melanotaenia herbertaxelrodi",
+  "nom_valide": null,
+  "auteur": "Allen, 1981",
+  "classification": "Atheriniformes › Melanotaeniidae",
+  "uicn": "VU",
+  "repartition": "Papouasie-Nouvelle-Guinée : lac Tebera et ses affluents, dans les hautes terres",
+  "pays": [
+    "PNG"
+  ],
+  "presentation": "Ce poisson arc-en-ciel au corps jaune doré et à la bande sombre sur le flanc ne vit que dans un petit lac de montagne. Il est classé vulnérable.",
+  "habitat": "Il vit dans le lac Tebera et ses ruisseaux, dans une eau claire, dure et assez fraîche, près des berges végétalisées.",
+  "comportement": "Paisible et actif, il se maintient en banc dans un bac long avec de l'espace pour nager et des plantes. Les mâles se montrent en paradant, ce qui intensifie leurs couleurs. Omnivore, il accepte la plupart des aliments.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Melanotaenia-herbertaxelrodi.html"
+    },
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/melanotaenia-herbertaxelrodi/"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2411662"
+    }
+  ]
+}

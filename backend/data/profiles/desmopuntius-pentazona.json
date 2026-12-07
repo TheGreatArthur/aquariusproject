@@ -1,0 +1,32 @@
+{
+  "nom_scientifique": "Desmopuntius pentazona",
+  "nom_valide": null,
+  "auteur": "(Boulenger, 1894)",
+  "classification": "Cypriniformes › Cyprinidae",
+  "uicn": "LC",
+  "repartition": "Asie du Sud-Est : péninsule Malaise, Singapour, Sumatra et Bornéo",
+  "pays": [
+    "IDN",
+    "KHM",
+    "MYS",
+    "SGP",
+    "VNM"
+  ],
+  "presentation": "Ce barbu au corps rosé porte cinq bandes noires verticales, dont une traverse l'œil. Beaucoup plus calme que le barbu de Sumatra, il est aussi plus exigeant.",
+  "habitat": "Il vit dans les eaux noires très douces et acides des marais tourbeux et des ruisseaux forestiers.",
+  "comportement": "Paisible, il se maintient en banc d'au moins huit dans un bac planté à la lumière tamisée, avec une eau douce et acide. Il est sensible aux variations de qualité de l'eau. Omnivore, il accepte les aliments secs et congelés.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Desmopuntius-pentazona.html"
+    },
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/desmopuntius-pentazona/"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/7894327"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "nom_scientifique": "Poropanchax normani",
+  "nom_valide": null,
+  "auteur": "(Ahl, 1928)",
+  "classification": "Cyprinodontiformes › Procatopodidae",
+  "uicn": "LC",
+  "repartition": "Afrique de l'Ouest et du Centre : du Sénégal au Tchad et au Soudan du Sud",
+  "pays": [
+    "BEN",
+    "BFA",
+    "CAF",
+    "CIV",
+    "CMR",
+    "GHA",
+    "GIN",
+    "GMB",
+    "GNB",
+    "LBR",
+    "MLI",
+    "NER",
+    "NGA",
+    "SDN",
+    "SEN",
+    "SLE",
+    "TCD",
+    "TGO"
+  ],
+  "presentation": "Ce petit killi est surnommé « œil-lampe » : un éclat bleu vif brille dans la partie supérieure de son œil, bien visible dans un bac sombre.",
+  "habitat": "Il vit en bancs près de la surface des ruisseaux, des marais et des savanes inondées, dans une eau calme et végétalisée.",
+  "comportement": "Paisible et facile, il se maintient en banc dans un bac planté avec des plantes flottantes. Il nage près de la surface et convient aux bacs communautaires de petits poissons. Il pond ses œufs dans les plantes fines ou les racines.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Poropanchax-normani.html"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2349901"
+    }
+  ]
+}

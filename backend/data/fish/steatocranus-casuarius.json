@@ -1,0 +1,39 @@
+{
+  "nom_scientifique": "Steatocranus casuarius",
+  "nom_commun": "Cichlidé bossu",
+  "famille": "Cichlidae africain",
+  "genre": "Steatocranus",
+  "zone_geo": "Afrique",
+  "type_eau": "douce",
+  "ph_mini": 6.0,
+  "ph_maxi": 7.5,
+  "kh": null,
+  "gh_mini": 2.0,
+  "gh_maxi": 15.0,
+  "temp_mini": 24,
+  "temp_maxi": 28,
+  "taille": 8.5,
+  "litrage_mini": 120,
+  "nb_individus": 2,
+  "points": 10,
+  "regime": "omnivore",
+  "mode_vie": "couple",
+  "comportement": "territorial",
+  "robustesse": "robuste",
+  "dispo": "peu courant",
+  "longevite": 8,
+  "courant": "modéré, fort",
+  "photos": [
+    "File:Steatocranus casuarius, male with offspring.jpg"
+  ],
+  "sources": [
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/steatocranus-casuarius/"
+    },
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Steatocranus-casuarius.html"
+    }
+  ]
+}

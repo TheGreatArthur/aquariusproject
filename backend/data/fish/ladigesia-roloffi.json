@@ -1,0 +1,39 @@
+{
+  "nom_scientifique": "Ladigesia roloffi",
+  "nom_commun": "Tétra de Sierra Leone",
+  "famille": "Alestidae",
+  "genre": "Ladigesia",
+  "zone_geo": "Afrique",
+  "type_eau": "douce",
+  "ph_mini": 5.0,
+  "ph_maxi": 7.0,
+  "kh": null,
+  "gh_mini": 1.0,
+  "gh_maxi": 8.0,
+  "temp_mini": 20,
+  "temp_maxi": 26,
+  "taille": 3.0,
+  "litrage_mini": 70,
+  "nb_individus": 8,
+  "points": 5,
+  "regime": "carnivore",
+  "mode_vie": "banc",
+  "comportement": "pacifique",
+  "robustesse": "sensible",
+  "dispo": "rare",
+  "longevite": 4,
+  "courant": "stagnant, doux",
+  "photos": [
+    "File:Ladigesia roloffi - AquaPorteDoree 01.JPG"
+  ],
+  "sources": [
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/ladigesia-roloffi/"
+    },
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Ladigesia-roloffi.html"
+    }
+  ]
+}

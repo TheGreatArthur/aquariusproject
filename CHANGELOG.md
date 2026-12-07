@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **30 new fish**, chosen to fill the regions and families the catalogue lacked (North America 6 → 9 species,
+  Central America and Oceania 3 more each): *Nannostomus beckfordi*, *Apistogramma nijsseni*, *Sturisomatichthys
+  panamensis*, *Corydoras rabauti*, *Leporinus fasciatus*, *Geophagus surinamensis*, *Crenuchus spilurus*,
+  *Carnegiella marthae*, *Herotilapia multispinosa*, *Phallichthys amates*, *Limia nigrofasciata*, *Lucania goodei*,
+  *Enneacanthus gloriosus*, *Notropis chrosomus*, *Pelvicachromis subocellatus*, *Julidochromis transcriptus*,
+  *Tropheus duboisi*, *Ladigesia roloffi*, *Synodontis multipunctata*, *Poropanchax normani*, *Steatocranus
+  casuarius*, *Desmopuntius pentazona*, *Brevibora dorsiocellata*, *Betta channoides*, *Botia lohachata*, *Danio
+  tinwini*, *Pseudosphromenus dayi*, *Melanotaenia herbertaxelrodi*, *M. trifasciata* and *Mogurnda adspersa*, through
+  the usual pipeline (`fetch_sources`, `draft_fish` reviewed by hand, profiles in three languages, Commons photos
+  picked by eye, GBIF range points). Values missing from the sources for the species without a Seriously Fish page
+  were completed by hand. Left out: *Hemiodus gracilis* and *Sundadanio axelrodi* (only “cf.” photos on Commons) and
+  *Polypterus senegalus* (only albino photos, like the discus left out in ADR 0011).
 - **Fish tree** (`/arbre`, opened from the « Voir l’arbre des poissons » button of the fish catalogue, in the
   sitemap): every catalogue fish in a tree
   that follows evolution (Betancur-R. et al. 2017: bichirs first, then bonytongues, ostariophysans and percomorphs),

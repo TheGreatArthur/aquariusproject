@@ -1,0 +1,28 @@
+{
+  "nom_scientifique": "Phallichthys amates",
+  "nom_valide": null,
+  "auteur": "(Miller, 1907)",
+  "classification": "Cyprinodontiformes › Poeciliidae",
+  "uicn": "LC",
+  "repartition": "Versant atlantique de l'Amérique centrale, du Guatemala au Panama",
+  "pays": [
+    "CRI",
+    "GTM",
+    "HND",
+    "NIC",
+    "PAN"
+  ],
+  "presentation": "Ce petit vivipare doit son nom anglais de « merry widow » (joyeuse veuve) à la bordure noire de la nageoire dorsale de la femelle. Le mâle, plus petit, porte un gonopode très long.",
+  "habitat": "Il vit dans les eaux calmes et végétalisées des ruisseaux, des mares et des fossés côtiers.",
+  "comportement": "Paisible et facile, il convient au bac communautaire planté, en groupe avec plus de femelles que de mâles. La femelle donne naissance à des jeunes déjà formés, que les adultes peuvent manger : des plantes denses leur servent d'abri. Omnivore, il broute aussi les algues.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Phallichthys-amates.html"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2349742"
+    }
+  ]
+}

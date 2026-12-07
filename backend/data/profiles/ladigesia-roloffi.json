@@ -1,0 +1,29 @@
+{
+  "nom_scientifique": "Ladigesia roloffi",
+  "nom_valide": null,
+  "auteur": "Géry, 1968",
+  "classification": "Characiformes › Alestidae",
+  "uicn": "CR",
+  "repartition": "Afrique de l'Ouest : Sierra Leone et Libéria",
+  "pays": [
+    "LBR",
+    "SLE"
+  ],
+  "presentation": "Seul membre de son genre, ce petit characin africain porte une ligne irisée sur le flanc et des nageoires bordées de rouge et de blanc. Il est classé en danger critique d'extinction.",
+  "habitat": "Il vit dans les petits ruisseaux forestiers ombragés, aux eaux douces, acides et claires.",
+  "comportement": "Paisible et craintif, il se maintient en banc dans un bac couvert, car il saute, à la lumière tamisée avec des plantes flottantes. Il demande une eau douce, acide et propre. Il se nourrit de petites proies et d'aliments secs fins.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Ladigesia-roloffi.html"
+    },
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/ladigesia-roloffi/"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2356280"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "nom_scientifique": "Botia lohachata",
+  "nom_valide": null,
+  "auteur": "Chaudhuri, 1912",
+  "classification": "Cypriniformes › Botiidae",
+  "uicn": "LC",
+  "repartition": "Sous-continent indien : bassins du Gange et du Brahmapoutre (Inde, Népal, Bangladesh, Pakistan)",
+  "pays": [
+    "BGD",
+    "IND",
+    "NPL",
+    "PAK"
+  ],
+  "presentation": "Cette loche porte un dessin noir en réseau sur fond clair, qui change avec l'âge. Elle est souvent confondue avec *Botia almorhae*, la « loche yoyo ».",
+  "habitat": "Elle vit dans les rivières claires au fond de sable et de galets, avec du courant.",
+  "comportement": "Active, surtout au crépuscule, elle se maintient en groupe d'au moins cinq avec de nombreuses cachettes. Elle se chamaille avec ses congénères et peut harceler les poissons lents. Elle mange les petits escargots et accepte pastilles et aliments congelés.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Botia-lohachata.html"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2368026"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "nom_scientifique": "Sturisomatichthys panamensis",
+  "nom_commun": "Sturisoma du Panama",
+  "famille": "Loricariidae",
+  "genre": "Sturisomatichthys",
+  "zone_geo": "Amérique du Sud",
+  "type_eau": "douce",
+  "ph_mini": 6.5,
+  "ph_maxi": 7.5,
+  "kh": null,
+  "gh_mini": 4.0,
+  "gh_maxi": 15.0,
+  "temp_mini": 22,
+  "temp_maxi": 28,
+  "taille": 20.0,
+  "litrage_mini": 250,
+  "nb_individus": 1,
+  "points": 30,
+  "regime": "herbivore, alguivore",
+  "mode_vie": "solitaire",
+  "comportement": "pacifique",
+  "robustesse": "tolérant",
+  "dispo": "peu courant",
+  "longevite": 10,
+  "courant": "doux, modéré",
+  "photos": [
+    "File:Sturisoma panamense.jpg",
+    "File:Sturisoma panamense 2.jpg"
+  ],
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Sturisomatichthys-panamensis.html"
+    }
+  ]
+}

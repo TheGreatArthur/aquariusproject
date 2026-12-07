@@ -1,0 +1,31 @@
+{
+  "nom_scientifique": "Pelvicachromis subocellatus",
+  "nom_valide": null,
+  "auteur": "(Günther, 1872)",
+  "classification": "Cichliformes › Cichlidae",
+  "uicn": "LC",
+  "repartition": "Afrique centrale : basses terres côtières du Gabon au Congo, en RD Congo et en Angola (Cabinda)",
+  "pays": [
+    "AGO",
+    "COD",
+    "COG",
+    "GAB"
+  ],
+  "presentation": "Proche du kribensis, ce petit cichlidé tire son nom de l'ocelle de la dorsale. En période de reproduction, la femelle prend une livrée spectaculaire : ventre violet et bande pâle sur fond noir.",
+  "habitat": "Il vit dans les cours d'eau côtiers lents et les zones proches des estuaires, parfois légèrement saumâtres.",
+  "comportement": "Territorial mais peu agressif hors des cachettes qu'il défend, il convient à un bac communautaire avec des grottes. Le couple pond dans une cavité et garde les alevins ensemble. Il accepte une eau de dureté variée.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Pelvicachromis-subocellatus.html"
+    },
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/pelvicachromis-subocellatus/"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2372938"
+    }
+  ]
+}

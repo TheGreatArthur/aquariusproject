@@ -1,0 +1,25 @@
+{
+  "nom_scientifique": "Geophagus surinamensis",
+  "nom_valide": null,
+  "auteur": "(Bloch, 1791)",
+  "classification": "Cichliformes › Cichlidae",
+  "uicn": "LC",
+  "repartition": "Suriname et Guyane : fleuves côtiers",
+  "pays": [
+    "GUF",
+    "SUR"
+  ],
+  "presentation": "Espèce type d'un nom souvent mal employé : beaucoup de « Geophagus surinamensis » du commerce appartiennent à des espèces voisines. Le vrai, décrit par Bloch en 1791, porte des rangées de points nacrés et une tache sombre au milieu du flanc.",
+  "habitat": "Il vit dans les cours d'eau côtiers à fond de sable des Guyanes, où il fouille le sol à la recherche de nourriture.",
+  "comportement": "Paisible pour un cichlidé de cette taille, il se maintient en groupe dans un grand bac à sol de sable fin, qu'il tamise sans cesse avec la bouche. Il lui faut une eau propre et des changements réguliers. Les parents incubent les œufs puis les alevins dans la bouche.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Geophagus-surinamensis.html"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/5208434"
+    }
+  ]
+}

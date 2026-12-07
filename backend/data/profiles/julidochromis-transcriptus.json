@@ -1,0 +1,28 @@
+{
+  "nom_scientifique": "Julidochromis transcriptus",
+  "nom_valide": null,
+  "auteur": "Matthes, 1959",
+  "classification": "Cichliformes › Cichlidae",
+  "uicn": "CR",
+  "repartition": "Lac Tanganyika : côte nord-ouest, en République démocratique du Congo",
+  "pays": [
+    "COD"
+  ],
+  "presentation": "C'est le plus petit des Julidochromis. Son corps est presque noir, marqué de taches blanches ou jaunâtres en damier. Il est classé en danger critique d'extinction en raison de son aire très réduite.",
+  "habitat": "Il vit le long des côtes rocheuses du lac, dans les fissures et les éboulis, dans une eau dure et alcaline.",
+  "comportement": "Le couple défend un territoire dans les rochers, où il élève plusieurs générations de jeunes. Il lui faut un bac à décor rocheux plein de fissures, une eau dure et alcaline et des compagnons du Tanganyika qui vivent dans d'autres zones du bac.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Julidochromis-transcriptus.html"
+    },
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/julidochromis-transcriptus/"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2372482"
+    }
+  ]
+}

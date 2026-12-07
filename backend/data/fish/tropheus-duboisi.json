@@ -1,0 +1,39 @@
+{
+  "nom_scientifique": "Tropheus duboisi",
+  "nom_commun": "Tropheus à points blancs",
+  "famille": "Cichlidae africain",
+  "genre": "Tropheus",
+  "zone_geo": "Afrique",
+  "type_eau": "douce",
+  "ph_mini": 8.0,
+  "ph_maxi": 9.5,
+  "kh": null,
+  "gh_mini": 8.0,
+  "gh_maxi": 25.0,
+  "temp_mini": 23,
+  "temp_maxi": 27,
+  "taille": 12.0,
+  "litrage_mini": 300,
+  "nb_individus": 10,
+  "points": 20,
+  "regime": "herbivore, alguivore",
+  "mode_vie": "petit groupe",
+  "comportement": "moyennement agressif",
+  "robustesse": "sensible",
+  "dispo": "peu courant",
+  "longevite": 10,
+  "courant": "doux",
+  "photos": [
+    "File:Tropheus duboisi Schoenbrunn2008.jpg"
+  ],
+  "sources": [
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/tropheus-duboisi/"
+    },
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Tropheus-duboisi.html"
+    }
+  ]
+}

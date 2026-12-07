@@ -1,0 +1,40 @@
+{
+  "nom_scientifique": "Mogurnda adspersa",
+  "nom_commun": "Gobie pourpre tacheté",
+  "famille": "Eleotridae",
+  "genre": "Mogurnda",
+  "zone_geo": "Océanie",
+  "type_eau": "douce",
+  "ph_mini": 7.0,
+  "ph_maxi": 7.5,
+  "kh": null,
+  "gh_mini": 10.0,
+  "gh_maxi": 20.0,
+  "temp_mini": 16,
+  "temp_maxi": 24,
+  "taille": 12.0,
+  "litrage_mini": 140,
+  "nb_individus": 2,
+  "points": 20,
+  "regime": "carnivore",
+  "mode_vie": "couple",
+  "comportement": "territorial",
+  "robustesse": "robuste",
+  "dispo": "rare",
+  "longevite": 8,
+  "courant": "stagnant, doux",
+  "photos": [
+    "File:Mogurnda adspersa 1.JPG",
+    "File:Southern purple spotted gudgeon (Mogurnda adspersa) at Sea Life Melbourne Aquarium.jpg"
+  ],
+  "sources": [
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/mogurnda-adspersa/"
+    },
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Mogurnda-adspersa.html"
+    }
+  ]
+}

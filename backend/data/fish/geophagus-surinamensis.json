@@ -1,0 +1,36 @@
+{
+  "nom_scientifique": "Geophagus surinamensis",
+  "nom_commun": "Géophagus du Surinam",
+  "famille": "Cichlidae américain",
+  "genre": "Geophagus",
+  "zone_geo": "Amérique du Sud",
+  "type_eau": "douce",
+  "ph_mini": 6.0,
+  "ph_maxi": 8.0,
+  "kh": null,
+  "gh_mini": 5.0,
+  "gh_maxi": 19.0,
+  "temp_mini": 22,
+  "temp_maxi": 25,
+  "taille": 17.0,
+  "litrage_mini": 300,
+  "nb_individus": 5,
+  "points": 30,
+  "regime": "omnivore",
+  "mode_vie": "petit groupe",
+  "comportement": "pacifique",
+  "robustesse": "tolérant",
+  "dispo": "occasionnel",
+  "longevite": 12,
+  "courant": "doux",
+  "photos": [
+    "File:Geophagus surinamensis1.jpg",
+    "File:Cichlidae Geophagus surinamensis 1.jpg"
+  ],
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Geophagus-surinamensis.html"
+    }
+  ]
+}
