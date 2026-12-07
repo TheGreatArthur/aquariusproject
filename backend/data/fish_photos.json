@@ -426,6 +426,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:AMacMasteri.jpg"
     }
   ],
+  "apistogramma-nijsseni": [
+    {
+      "fichier": "apistogramma-nijsseni-1.jpg",
+      "auteur": "William Kreijkes",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Nijsseni_female.JPG"
+    }
+  ],
   "apistogramma-trifasciata": [
     {
       "fichier": "apistogramma-trifasciata-1.jpg",
@@ -825,6 +834,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Betta_albimarginata_060311_8.jpg"
     }
   ],
+  "betta-channoides": [
+    {
+      "fichier": "betta-channoides-1.jpg",
+      "auteur": "Ryan O.Hershey",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Betta_channoides_female_09-07-2025.jpg"
+    }
+  ],
   "betta-imbellis": [
     {
       "fichier": "betta-imbellis-1.jpg",
@@ -1059,6 +1077,24 @@
       "source": "https://commons.wikimedia.org/wiki/File:Botia_kubotai3.jpg"
     }
   ],
+  "botia-lohachata": [
+    {
+      "fichier": "botia-lohachata-1.jpg",
+      "auteur": "ABach",
+      "licence": "Public domain",
+      "licence_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Botia_lohachata.jpg"
+    }
+  ],
+  "brevibora-dorsiocellata": [
+    {
+      "fichier": "brevibora-dorsiocellata-1.jpg",
+      "auteur": "Pseudogastromyzon",
+      "licence": "Public domain",
+      "licence_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Rasbora_dorsiocellata.jpg"
+    }
+  ],
   "carassius-auratus-black-moor": [
     {
       "fichier": "carassius-auratus-black-moor-1.jpg",
@@ -1241,6 +1277,15 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:%E3%82%A2%E3%83%99%E3%83%8B%E3%83%BC%E3%83%91%E3%83%95%E3%82%A1%E3%83%BC.jpg"
+    }
+  ],
+  "carnegiella-marthae": [
+    {
+      "fichier": "carnegiella-marthae-1.jpg",
+      "auteur": "Tsunamicarlos at English Wikipedia",
+      "licence": "Public domain",
+      "licence_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "source": "https://commons.wikimedia.org/wiki/File:BlackWingedHatchetfish.jpg"
     }
   ],
   "carnegiella-strigata": [
@@ -1671,6 +1716,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:C.pygmaeus.jpg"
     }
   ],
+  "corydoras-rabauti": [
+    {
+      "fichier": "corydoras-rabauti-1.jpg",
+      "auteur": "Jörg Vierke",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Corydoras_rabauti.jpg"
+    }
+  ],
   "corydoras-schwartzi": [
     {
       "fichier": "corydoras-schwartzi-1.jpg",
@@ -1747,6 +1801,15 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Callichthyidae_Corydoras_weitzmani_1.jpg"
+    }
+  ],
+  "crenuchus-spilurus": [
+    {
+      "fichier": "crenuchus-spilurus-1.jpg",
+      "auteur": "Clinton & Charles Robertson",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Crenuchus_spilurus.jpg"
     }
   ],
   "crossocheilus-langei": [
@@ -1953,6 +2016,22 @@
       "source": "https://commons.wikimedia.org/wiki/File:Leopard_Danio_(4050116019).jpg"
     }
   ],
+  "danio-tinwini": [
+    {
+      "fichier": "danio-tinwini-1.jpg",
+      "auteur": "David M. Parichy",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Danio_tinwini.jpg"
+    },
+    {
+      "fichier": "danio-tinwini-2.jpg",
+      "auteur": "AverageWalrus",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Danio_tinwini_sparring_males.jpg"
+    }
+  ],
   "dario-hysginon": [
     {
       "fichier": "dario-hysginon-1.jpg",
@@ -2024,6 +2103,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Dermogenys_pusilla_by_OpenCage.jpg"
     }
   ],
+  "desmopuntius-pentazona": [
+    {
+      "fichier": "desmopuntius-pentazona-1.jpg",
+      "auteur": "NasserHalaweh",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cyprinidae_Desmopuntius_pentazona_1.jpg"
+    }
+  ],
   "desmopuntius-rhomboocellatus": [
     {
       "fichier": "desmopuntius-rhomboocellatus-1.jpg",
@@ -2090,6 +2178,15 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Enigmatochromis-lucanusi-FotoRiver-Fria-Guinea.jpg"
+    }
+  ],
+  "enneacanthus-gloriosus": [
+    {
+      "fichier": "enneacanthus-gloriosus-1.jpg",
+      "auteur": "Brian Gratwicke",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Enneacanthus_gloriosus_1.jpg"
     }
   ],
   "epalzeorhynchos-bicolor": [
@@ -2308,6 +2405,22 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Altifrons.jpg"
+    }
+  ],
+  "geophagus-surinamensis": [
+    {
+      "fichier": "geophagus-surinamensis-1.jpg",
+      "auteur": "This illustration was made by Citron You must credit this : Citron",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Geophagus_surinamensis1.jpg"
+    },
+    {
+      "fichier": "geophagus-surinamensis-2.jpg",
+      "auteur": "NasserHalaweh",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cichlidae_Geophagus_surinamensis_1.jpg"
     }
   ],
   "girardinus-metallicus": [
@@ -2703,6 +2816,15 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Heros_efasciatus_in_the_Leningrad_zoo.jpg"
+    }
+  ],
+  "herotilapia-multispinosa": [
+    {
+      "fichier": "herotilapia-multispinosa-1.jpg",
+      "auteur": "Klaus Rudloff",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Herotilapia_multispinosa.jpg"
     }
   ],
   "heterandria-formosa": [
@@ -3118,6 +3240,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Julidochromis_regani_(Wroclaw_zoo)-2.JPG"
     }
   ],
+  "julidochromis-transcriptus": [
+    {
+      "fichier": "julidochromis-transcriptus-1.jpg",
+      "auteur": "Хомелка",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Julidochromis_transcriptus_in_Minsk_Zoo_1.JPG"
+    }
+  ],
   "kryptopterus-bicirrhis": [
     {
       "fichier": "kryptopterus-bicirrhis-1.jpg",
@@ -3203,6 +3334,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:2023-08-20._%D0%90%D0%BD%D0%B0%D0%BF%D0%B0_DSC_5508.jpg"
     }
   ],
+  "ladigesia-roloffi": [
+    {
+      "fichier": "ladigesia-roloffi-1.jpg",
+      "auteur": "Cedricguppy - Loury Cédric",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ladigesia_roloffi_-_AquaPorteDoree_01.JPG"
+    }
+  ],
   "laetacara-curviceps": [
     {
       "fichier": "laetacara-curviceps-1.jpg",
@@ -3235,6 +3375,22 @@
       "source": "https://commons.wikimedia.org/wiki/File:Neolamprologus_ocellatus_gold_-_Aqua_Porte_doree_04.JPG"
     }
   ],
+  "leporinus-fasciatus": [
+    {
+      "fichier": "leporinus-fasciatus-1.jpg",
+      "auteur": "Pengo",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Leporinus_fasciatus,_Pengo.jpg"
+    },
+    {
+      "fichier": "leporinus-fasciatus-2.jpg",
+      "auteur": "Bernard DUPONT from FRANCE",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Banded_Leporinus_(Leporinus_fasciatus)_(7124562451).jpg"
+    }
+  ],
   "limia-melanogaster": [
     {
       "fichier": "limia-melanogaster-1.jpg",
@@ -3256,6 +3412,24 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Limia_melanogaster_(3)_(cropped).jpg"
+    }
+  ],
+  "limia-nigrofasciata": [
+    {
+      "fichier": "limia-nigrofasciata-1.jpg",
+      "auteur": "The original uploader was Mariejanelle at French Wikipedia .",
+      "licence": "CC BY-SA 2.5",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Limia_nigrofasciata.JPG"
+    }
+  ],
+  "lucania-goodei": [
+    {
+      "fichier": "lucania-goodei-1.jpg",
+      "auteur": "Brian Gratwicke",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lucania_goodei.jpg"
     }
   ],
   "macropodus-opercularis": [
@@ -3366,6 +3540,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Aquarium_de_la_Porte_Dor%C3%A9e_-_Poisson_06.jpg"
     }
   ],
+  "melanotaenia-herbertaxelrodi": [
+    {
+      "fichier": "melanotaenia-herbertaxelrodi-1.jpg",
+      "auteur": "Klaus Rudloff",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Melanotaenia_herbertaxelrodi.jpg"
+    }
+  ],
   "melanotaenia-lacustris": [
     {
       "fichier": "melanotaenia-lacustris-1.jpg",
@@ -3403,6 +3586,22 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Melanotaenia_praecox.jpg"
+    }
+  ],
+  "melanotaenia-trifasciata": [
+    {
+      "fichier": "melanotaenia-trifasciata-1.jpg",
+      "auteur": "coenobita",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Melanotaenia_trifasciata_17573960.jpg"
+    },
+    {
+      "fichier": "melanotaenia-trifasciata-2.jpg",
+      "auteur": "coenobita",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Melanotaenia_trifasciata_17630539.jpg"
     }
   ],
   "mesonauta-festivus": [
@@ -3600,6 +3799,22 @@
       "source": "https://commons.wikimedia.org/wiki/File:Moenkhausia_sanctaefilomenae_-_T%C3%A9tra_yeux_rouge_-_Aqua_Porte_Dor%C3%A9e_03.JPG"
     }
   ],
+  "mogurnda-adspersa": [
+    {
+      "fichier": "mogurnda-adspersa-1.jpg",
+      "auteur": "User:Haplochromis",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Mogurnda_adspersa_1.JPG"
+    },
+    {
+      "fichier": "mogurnda-adspersa-2.jpg",
+      "auteur": "Ethmostigmus",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Southern_purple_spotted_gudgeon_(Mogurnda_adspersa)_at_Sea_Life_Melbourne_Aquarium.jpg"
+    }
+  ],
   "nandus-nebulosus": [
     {
       "fichier": "nandus-nebulosus-1.jpg",
@@ -3630,6 +3845,15 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Nannacara_anomala06.jpg"
+    }
+  ],
+  "nannostomus-beckfordi": [
+    {
+      "fichier": "nannostomus-beckfordi-1.jpg",
+      "auteur": "SelEle-MS",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Nannostomus-beckfordi.jpg"
     }
   ],
   "nannostomus-eques": [
@@ -3850,6 +4074,15 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Nothobranchius_rachovii_Lower_Shire_River_MZMW_09-04_light_background.png"
+    }
+  ],
+  "notropis-chrosomus": [
+    {
+      "fichier": "notropis-chrosomus-1.jpg",
+      "auteur": "H. Zell",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Notropis_chrosomus_-_Wilhelma_01.jpg"
     }
   ],
   "oliotius-oligolepis": [
@@ -4219,6 +4452,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Hallo_to_ja.JPG"
     }
   ],
+  "pelvicachromis-subocellatus": [
+    {
+      "fichier": "pelvicachromis-subocellatus-1.jpg",
+      "auteur": "Udo12345",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pelvicachromis_subocellatus_Moulondo_female.jpg"
+    }
+  ],
   "pelvicachromis-taeniatus": [
     {
       "fichier": "pelvicachromis-taeniatus-1.jpg",
@@ -4343,6 +4585,15 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Characidae_Petitella_georgiae_1.jpg"
+    }
+  ],
+  "phallichthys-amates": [
+    {
+      "fichier": "phallichthys-amates-1.jpg",
+      "auteur": "(c) Nick Tobler (Cowturtle), some rights reserved (CC BY)",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Merry_Widow,_Calle_Central,_R%C3%ADo_Cuarto,_Alajuela,_CR_imported_from_iNaturalist_photo_400705619.jpg"
     }
   ],
   "phenacogrammus-interruptus": [
@@ -4561,6 +4812,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Endlers_Guppy_Poecilia_wingei.JPG"
     }
   ],
+  "poropanchax-normani": [
+    {
+      "fichier": "poropanchax-normani-1.jpg",
+      "auteur": "Obsidian Soul",
+      "licence": "CC0",
+      "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Poropanchax_normani_(Norman%27s_lampeye_killifish)_01.jpg"
+    }
+  ],
   "pristella-maxillaris": [
     {
       "fichier": "pristella-maxillaris-1.jpg",
@@ -4690,6 +4950,15 @@
       "licence": "CC BY 4.0",
       "licence_url": "https://creativecommons.org/licenses/by/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Pseudomugil_signifer_28436969.jpg"
+    }
+  ],
+  "pseudosphromenus-dayi": [
+    {
+      "fichier": "pseudosphromenus-dayi-1.jpg",
+      "auteur": "Beta Mahatvaraj",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pseudosphromenus_dayi_hi_res.jpg"
     }
   ],
   "pterophyllum-altum": [
@@ -5151,6 +5420,31 @@
       "source": "https://commons.wikimedia.org/wiki/File:Sphaerichthys_osphromenoides_Borneo.jpg"
     }
   ],
+  "steatocranus-casuarius": [
+    {
+      "fichier": "steatocranus-casuarius-1.jpg",
+      "auteur": "5snake5",
+      "licence": "CC0",
+      "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Steatocranus_casuarius,_male_with_offspring.jpg"
+    }
+  ],
+  "sturisomatichthys-panamensis": [
+    {
+      "fichier": "sturisomatichthys-panamensis-1.jpg",
+      "auteur": "Daiju Azuma",
+      "licence": "CC BY-SA 2.5",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Sturisoma_panamense.jpg"
+    },
+    {
+      "fichier": "sturisomatichthys-panamensis-2.jpg",
+      "auteur": "Togabi",
+      "licence": "CC BY-SA 2.5",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Sturisoma_panamense_2.jpg"
+    }
+  ],
   "symphysodon-aequifasciatus": [
     {
       "fichier": "symphysodon-aequifasciatus-1.jpg",
@@ -5195,6 +5489,15 @@
       "licence": "CC BY-SA 3.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Synodontis_eupterus.jpg"
+    }
+  ],
+  "synodontis-multipunctata": [
+    {
+      "fichier": "synodontis-multipunctata-1.jpg",
+      "auteur": "Fernando Losada Rodríguez",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Synodontis_multipunctatus.001_-_Aquarium_Finisterrae.jpg"
     }
   ],
   "synodontis-nigriventris": [
@@ -5634,6 +5937,15 @@
       "licence": "CC BY-SA 3.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "source": "https://commons.wikimedia.org/wiki/File:02.Trigonostigma_heteromorpha.JPG"
+    }
+  ],
+  "tropheus-duboisi": [
+    {
+      "fichier": "tropheus-duboisi-1.jpg",
+      "auteur": "Manfred Werner",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Tropheus_duboisi_Schoenbrunn2008.jpg"
     }
   ],
   "tropheus-moorii": [
