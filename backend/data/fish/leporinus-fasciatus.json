@@ -1,0 +1,40 @@
+{
+  "nom_scientifique": "Leporinus fasciatus",
+  "nom_commun": "Léporinus rayé",
+  "famille": "Anostomidae",
+  "genre": "Leporinus",
+  "zone_geo": "Amérique du Sud",
+  "type_eau": "douce",
+  "ph_mini": 5.0,
+  "ph_maxi": 7.5,
+  "kh": null,
+  "gh_mini": 1.0,
+  "gh_maxi": 15.0,
+  "temp_mini": 22,
+  "temp_maxi": 26,
+  "taille": 30.0,
+  "litrage_mini": 600,
+  "nb_individus": 1,
+  "points": 50,
+  "regime": "herbivore et omnivore",
+  "mode_vie": "solitaire",
+  "comportement": "moyennement agressif",
+  "robustesse": "robuste",
+  "dispo": "peu courant",
+  "longevite": 15,
+  "courant": "doux, modéré",
+  "photos": [
+    "File:Leporinus fasciatus, Pengo.jpg",
+    "File:Banded Leporinus (Leporinus fasciatus) (7124562451).jpg"
+  ],
+  "sources": [
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/leporinus-fasciatus/"
+    },
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Leporinus-fasciatus.html"
+    }
+  ]
+}

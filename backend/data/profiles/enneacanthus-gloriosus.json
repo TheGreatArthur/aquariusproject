@@ -1,0 +1,24 @@
+{
+  "nom_scientifique": "Enneacanthus gloriosus",
+  "nom_valide": null,
+  "auteur": "(Holbrook, 1855)",
+  "classification": "Centrarchiformes › Centrarchidae",
+  "uicn": "LC",
+  "repartition": "Est des États-Unis : plaine côtière atlantique et golfe du Mexique, de New York à la Floride",
+  "pays": [
+    "USA"
+  ],
+  "presentation": "Ce petit crapet est un des rares poissons d'eau froide nord-américains bien adaptés à l'aquarium. Son corps sombre est semé de points bleu brillant.",
+  "habitat": "Il vit dans les marais, les étangs et les ruisseaux lents très végétalisés, souvent aux eaux acides et colorées.",
+  "comportement": "Il se maintient sans chauffage, idéalement en bac spécifique ou avec de petits poissons d'eau froide. Le mâle devient territorial à la reproduction et garde le nid creusé dans le sable. Il préfère les proies vivantes ou congelées.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Enneacanthus-gloriosus.html"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2394551"
+    }
+  ]
+}

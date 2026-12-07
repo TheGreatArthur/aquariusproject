@@ -1,0 +1,28 @@
+{
+  "nom_scientifique": "Pseudosphromenus dayi",
+  "nom_valide": null,
+  "auteur": "(Köhler, 1908)",
+  "classification": "Anabantiformes › Osphronemidae",
+  "uicn": "VU",
+  "repartition": "Sud-ouest de l'Inde : Kerala",
+  "pays": [
+    "IND"
+  ],
+  "presentation": "Ce petit labyrinthidé brun-rouge porte deux bandes sombres sur le flanc et des rayons caudaux prolongés en filaments. Il respire de l'air en surface grâce à son organe labyrinthe.",
+  "habitat": "Il vit dans les eaux calmes et végétalisées des fossés, des rizières et des cours d'eau lents des plaines côtières.",
+  "comportement": "Assez paisible, il se maintient en couple dans un bac planté avec des cachettes et une surface calme. Le mâle construit un nid de bulles dans une cavité et garde les œufs. Il préfère les petites proies vivantes ou congelées.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Pseudosphromenus-dayi.html"
+    },
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/pseudosphromenus-dayi/"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2394090"
+    }
+  ]
+}

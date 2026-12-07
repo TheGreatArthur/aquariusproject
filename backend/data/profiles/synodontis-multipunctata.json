@@ -1,0 +1,31 @@
+{
+  "nom_scientifique": "Synodontis multipunctata",
+  "nom_valide": "Synodontis multipunctatus",
+  "auteur": "Boulenger, 1898",
+  "classification": "Siluriformes › Mochokidae",
+  "uicn": "LC",
+  "repartition": "Lac Tanganyika, endémique (Tanzanie, Burundi, RD Congo, Zambie)",
+  "pays": [
+    "BDI",
+    "COD",
+    "TZA",
+    "ZMB"
+  ],
+  "presentation": "Ce synodontis à pois noirs est célèbre pour sa reproduction : comme le coucou, il glisse ses œufs parmi ceux des cichlidés incubateurs buccaux, et ses jeunes, éclos les premiers, mangent les leurs.",
+  "habitat": "Il vit sur les fonds rocheux et sableux du lac, en groupes, dans une eau dure et alcaline.",
+  "comportement": "Paisible avec les poissons de taille comparable, il se maintient en petit groupe dans un bac du Tanganyika avec des cachettes rocheuses. Il est surtout actif au crépuscule. Omnivore, il accepte pastilles et aliments congelés.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Synodontis-multipunctata.html"
+    },
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/synodontis-multipunctata/"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2344375"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "nom_scientifique": "Mogurnda adspersa",
+  "nom_valide": null,
+  "auteur": "(Castelnau, 1878)",
+  "classification": "Gobiiformes › Eleotridae",
+  "uicn": "LC",
+  "repartition": "Est de l'Australie : Queensland, Nouvelle-Galles du Sud et bassin Murray-Darling",
+  "pays": [
+    "AUS"
+  ],
+  "presentation": "Ce gobie dormeur trapu est couvert de points rouges et pourpres sur fond brun-violet. Devenu rare dans le sud de son aire, il fait l'objet de programmes de réintroduction.",
+  "habitat": "Il vit dans les eaux lentes et végétalisées des rivières, des étangs et des bras morts, près du fond et des abris.",
+  "comportement": "Territorial, il se maintient seul ou en couple dans un bac avec des cachettes, sans petits poissons qu'il mangerait. Le mâle garde les œufs pondus sur une pierre ou dans une cavité. Il préfère les proies vivantes ou congelées.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Mogurnda-adspersa.html"
+    },
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/mogurnda-adspersa/"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2386181"
+    }
+  ]
+}

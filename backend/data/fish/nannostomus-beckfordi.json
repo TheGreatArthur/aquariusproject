@@ -1,0 +1,39 @@
+{
+  "nom_scientifique": "Nannostomus beckfordi",
+  "nom_commun": "Poisson-crayon doré",
+  "famille": "Lebiasinidae",
+  "genre": "Nannostomus",
+  "zone_geo": "Amérique du Sud",
+  "type_eau": "douce",
+  "ph_mini": 5.0,
+  "ph_maxi": 8.0,
+  "kh": null,
+  "gh_mini": 1.0,
+  "gh_maxi": 15.0,
+  "temp_mini": 21,
+  "temp_maxi": 27,
+  "taille": 6.0,
+  "litrage_mini": 50,
+  "nb_individus": 8,
+  "points": 5,
+  "regime": "omnivore",
+  "mode_vie": "banc",
+  "comportement": "pacifique",
+  "robustesse": "robuste",
+  "dispo": "courant",
+  "longevite": 5,
+  "courant": "stagnant, doux",
+  "photos": [
+    "File:Nannostomus-beckfordi.jpg"
+  ],
+  "sources": [
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/nannostomus-beckfordi/"
+    },
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Nannostomus-beckfordi.html"
+    }
+  ]
+}

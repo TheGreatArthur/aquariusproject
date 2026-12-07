@@ -1,0 +1,26 @@
+{
+  "nom_scientifique": "Sturisomatichthys panamensis",
+  "nom_valide": null,
+  "auteur": "(Eigenmann & Eigenmann, 1889)",
+  "classification": "Siluriformes › Loricariidae",
+  "uicn": "LC",
+  "repartition": "Panama, Colombie et Équateur",
+  "pays": [
+    "COL",
+    "ECU",
+    "PAN"
+  ],
+  "presentation": "Longtemps appelé *Sturisoma panamense*, ce poisson-chat cuirassé au corps très allongé est reconnaissable à son museau pointu et aux longs filaments de sa nageoire caudale. Il est élevé en aquarium depuis des décennies.",
+  "habitat": "Il vit dans des rivières claires au courant modéré, sur des fonds de sable, de graviers et de bois, où il broute les algues.",
+  "comportement": "Paisible et discret, il convient aux bacs communautaires calmes, sans poissons qui pincent les nageoires. Il lui faut une eau bien oxygénée, un peu de courant et des racines. Il broute algues et biofilm : on complète avec des légumes et des aliments végétaux. Le mâle garde les œufs pondus sur une vitre ou une racine.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Sturisomatichthys-panamensis.html"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/9651875"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "nom_scientifique": "Enneacanthus gloriosus",
+  "nom_commun": "Crapet à points bleus",
+  "famille": "Centrarchidae",
+  "genre": "Enneacanthus",
+  "zone_geo": "Amérique du Nord",
+  "type_eau": "douce",
+  "ph_mini": 5.5,
+  "ph_maxi": 7.5,
+  "kh": null,
+  "gh_mini": 2.0,
+  "gh_maxi": 12.0,
+  "temp_mini": 10,
+  "temp_maxi": 22,
+  "taille": 8.0,
+  "litrage_mini": 110,
+  "nb_individus": 3,
+  "points": 10,
+  "regime": "carnivore",
+  "mode_vie": "petit groupe",
+  "comportement": "peu agressif",
+  "robustesse": "robuste",
+  "dispo": "rare",
+  "longevite": 8,
+  "courant": "stagnant, doux",
+  "photos": [
+    "File:Enneacanthus gloriosus 1.jpg"
+  ],
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Enneacanthus-gloriosus.html"
+    }
+  ]
+}

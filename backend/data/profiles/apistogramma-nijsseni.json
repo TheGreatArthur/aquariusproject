@@ -1,0 +1,28 @@
+{
+  "nom_scientifique": "Apistogramma nijsseni",
+  "nom_valide": null,
+  "auteur": "Kullander, 1979",
+  "classification": "Cichliformes › Cichlidae",
+  "uicn": "DD",
+  "repartition": "Pérou : bassin du río Ucayali inférieur, autour de Jenaro Herrera",
+  "pays": [
+    "PER"
+  ],
+  "presentation": "Décrit par Sven Kullander en 1979 et nommé en l'honneur de l'ichtyologue néerlandais Han Nijssen, cet apistogramma est surnommé « apisto panda » : la femelle, jaune vif, porte de grosses taches noires sur la tête et le flanc.",
+  "habitat": "Il vit dans de petits ruisseaux forestiers aux eaux noires très douces et acides, parmi les feuilles mortes et le bois immergé.",
+  "comportement": "Il demande une eau très douce et acide, stable et propre, dans un bac sombre garni de feuilles et de cachettes. On le maintient en couple ou en petit harem ; la femelle défend vivement les alevins. Il se nourrit de petites proies vivantes ou congelées.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Apistogramma-nijsseni.html"
+    },
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/apistogramma-nijsseni/"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2371246"
+    }
+  ]
+}

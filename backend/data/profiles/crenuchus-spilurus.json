@@ -1,0 +1,34 @@
+{
+  "nom_scientifique": "Crenuchus spilurus",
+  "nom_valide": null,
+  "auteur": "Günther, 1863",
+  "classification": "Characiformes › Crenuchidae",
+  "uicn": "LC",
+  "repartition": "Bassins de l'Amazone et de l'Orénoque, et fleuves des Guyanes",
+  "pays": [
+    "BRA",
+    "COL",
+    "GUF",
+    "GUY",
+    "PER",
+    "SUR",
+    "VEN"
+  ],
+  "presentation": "Seul membre de son genre, ce characin à grosse tête porte une tache noire à la base de la queue. Le mâle adulte développe de grandes nageoires dorsale et anale ornées de rouge et d'or.",
+  "habitat": "Il vit dans les petits ruisseaux forestiers aux eaux douces et acides, parmi les feuilles mortes, les racines et les berges ombragées.",
+  "comportement": "Timide, il reste près des cachettes dans un bac sombre et calme, garni de feuilles et de bois. Il est paisible avec les poissons qu'il ne peut avaler, mais chasse les très petits. Le mâle garde les œufs pondus dans une cavité. Il préfère les proies vivantes ou congelées.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Crenuchus-spilurus.html"
+    },
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/crenuchus-spilurus/"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2352329"
+    }
+  ]
+}

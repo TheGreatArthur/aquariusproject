@@ -1,0 +1,39 @@
+{
+  "nom_scientifique": "Crenuchus spilurus",
+  "nom_commun": "Crenuchus à queue tachetée",
+  "famille": "Crenuchidae",
+  "genre": "Crenuchus",
+  "zone_geo": "Amérique du Sud",
+  "type_eau": "douce",
+  "ph_mini": 4.0,
+  "ph_maxi": 6.5,
+  "kh": null,
+  "gh_mini": 1.0,
+  "gh_maxi": 5.0,
+  "temp_mini": 20,
+  "temp_maxi": 28,
+  "taille": 5.0,
+  "litrage_mini": 80,
+  "nb_individus": 4,
+  "points": 5,
+  "regime": "carnivore",
+  "mode_vie": "petit groupe",
+  "comportement": "peu agressif",
+  "robustesse": "sensible",
+  "dispo": "rare",
+  "longevite": 5,
+  "courant": "stagnant, doux",
+  "photos": [
+    "File:Crenuchus spilurus.jpg"
+  ],
+  "sources": [
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/crenuchus-spilurus/"
+    },
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Crenuchus-spilurus.html"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "nom_scientifique": "Notropis chrosomus",
+  "nom_commun": "Méné arc-en-ciel",
+  "famille": "Leuciscidae",
+  "genre": "Notropis",
+  "zone_geo": "Amérique du Nord",
+  "type_eau": "douce",
+  "ph_mini": 6.5,
+  "ph_maxi": 7.8,
+  "kh": null,
+  "gh_mini": 5.0,
+  "gh_maxi": 15.0,
+  "temp_mini": 10,
+  "temp_maxi": 24,
+  "taille": 7.0,
+  "litrage_mini": 120,
+  "nb_individus": 8,
+  "points": 5,
+  "regime": "omnivore",
+  "mode_vie": "banc",
+  "comportement": "pacifique",
+  "robustesse": "robuste",
+  "dispo": "rare",
+  "longevite": 5,
+  "courant": "doux, modéré",
+  "photos": [
+    "File:Notropis chrosomus - Wilhelma 01.jpg"
+  ],
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Notropis-chrosomus.html"
+    }
+  ]
+}

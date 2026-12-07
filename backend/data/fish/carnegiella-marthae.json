@@ -1,0 +1,39 @@
+{
+  "nom_scientifique": "Carnegiella marthae",
+  "nom_commun": "Poisson-hachette à ailes noires",
+  "famille": "Gasteropelecidae",
+  "genre": "Carnegiella",
+  "zone_geo": "Amérique du Sud",
+  "type_eau": "douce",
+  "ph_mini": 4.0,
+  "ph_maxi": 7.0,
+  "kh": null,
+  "gh_mini": 1.0,
+  "gh_maxi": 10.0,
+  "temp_mini": 20,
+  "temp_maxi": 28,
+  "taille": 3.0,
+  "litrage_mini": 70,
+  "nb_individus": 8,
+  "points": 2,
+  "regime": "carnivore",
+  "mode_vie": "banc",
+  "comportement": "pacifique",
+  "robustesse": "fragile",
+  "dispo": "peu courant",
+  "longevite": 4,
+  "courant": "doux",
+  "photos": [
+    "File:BlackWingedHatchetfish.jpg"
+  ],
+  "sources": [
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/carnegiella-marthae/"
+    },
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Carnegiella-marthae.html"
+    }
+  ]
+}

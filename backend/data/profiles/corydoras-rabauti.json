@@ -1,0 +1,29 @@
+{
+  "nom_scientifique": "Corydoras rabauti",
+  "nom_valide": "Osteogaster rabauti",
+  "auteur": "(La Monte, 1941)",
+  "classification": "Siluriformes › Callichthyidae",
+  "uicn": "LC",
+  "repartition": "Haut et moyen Amazone : Brésil et Colombie",
+  "pays": [
+    "BRA",
+    "COL"
+  ],
+  "presentation": "Décrit en 1941 et nommé d'après le collecteur Auguste Rabaut, ce corydoras cuivré porte une large bande sombre sur le dos. Les jeunes, très différents, ont une tache noire sur le flanc. Certains auteurs le placent aujourd'hui dans le genre *Osteogaster*.",
+  "habitat": "Il vit en bancs dans les affluents et les zones inondées de l'Amazone, sur des fonds sableux.",
+  "comportement": "Grégaire et paisible, il se maintient en groupe d'au moins six sur un sol de sable fin, qui ménage ses barbillons. Il nage plus en pleine eau que beaucoup de corydoras. Il fouille le fond à la recherche de petites proies et accepte les pastilles et aliments congelés.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Corydoras-rabauti.html"
+    },
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/corydoras-rabauti/"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2342617"
+    }
+  ]
+}

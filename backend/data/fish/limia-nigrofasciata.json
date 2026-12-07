@@ -1,0 +1,39 @@
+{
+  "nom_scientifique": "Limia nigrofasciata",
+  "nom_commun": "Limia à bandes noires",
+  "famille": "Poeciliidae",
+  "genre": "Limia",
+  "zone_geo": "Amérique centrale",
+  "type_eau": "douce",
+  "ph_mini": 7.0,
+  "ph_maxi": 8.0,
+  "kh": null,
+  "gh_mini": 10.0,
+  "gh_maxi": 25.0,
+  "temp_mini": 22,
+  "temp_maxi": 26,
+  "taille": 5.0,
+  "litrage_mini": 50,
+  "nb_individus": 5,
+  "points": 5,
+  "regime": "omnivore",
+  "mode_vie": "petit groupe",
+  "comportement": "pacifique",
+  "robustesse": "robuste",
+  "dispo": "occasionnel",
+  "longevite": 5,
+  "courant": "doux",
+  "photos": [
+    "File:Limia nigrofasciata.JPG"
+  ],
+  "sources": [
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/limia-nigrofasciata/"
+    },
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Limia-nigrofasciata.html"
+    }
+  ]
+}

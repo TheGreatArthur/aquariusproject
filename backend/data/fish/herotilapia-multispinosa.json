@@ -1,0 +1,39 @@
+{
+  "nom_scientifique": "Herotilapia multispinosa",
+  "nom_commun": "Cichlidé arc-en-ciel",
+  "famille": "Cichlidae américain",
+  "genre": "Herotilapia",
+  "zone_geo": "Amérique centrale",
+  "type_eau": "douce",
+  "ph_mini": 7.0,
+  "ph_maxi": 8.0,
+  "kh": null,
+  "gh_mini": 5.0,
+  "gh_maxi": 20.0,
+  "temp_mini": 22,
+  "temp_maxi": 28,
+  "taille": 10.0,
+  "litrage_mini": 130,
+  "nb_individus": 2,
+  "points": 10,
+  "regime": "herbivore et omnivore",
+  "mode_vie": "couple",
+  "comportement": "territorial",
+  "robustesse": "très robuste",
+  "dispo": "peu courant",
+  "longevite": 8,
+  "courant": "stagnant, doux",
+  "photos": [
+    "File:Herotilapia multispinosa.jpg"
+  ],
+  "sources": [
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/herotilapia-multispinosa/"
+    },
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Herotilapia-multispinosa.html"
+    }
+  ]
+}

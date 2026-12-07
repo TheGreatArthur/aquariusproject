@@ -1,0 +1,28 @@
+{
+  "nom_scientifique": "Limia nigrofasciata",
+  "nom_valide": null,
+  "auteur": "Regan, 1913",
+  "classification": "Cyprinodontiformes › Poeciliidae",
+  "uicn": "CR",
+  "repartition": "Haïti : lac Miragoâne et cours d'eau voisins",
+  "pays": [
+    "HTI"
+  ],
+  "presentation": "Endémique d'Haïti, ce vivipare au corps barré de bandes sombres est classé en danger critique d'extinction. Le mâle adulte développe un dos bossu et une grande nageoire dorsale.",
+  "habitat": "Il vit dans les eaux dures, calmes et chaudes du lac Miragoâne et des ruisseaux qui l'entourent, riches en algues.",
+  "comportement": "Paisible et robuste, il se maintient en groupe dans un bac planté à l'eau dure. Il broute beaucoup les algues : son alimentation doit comprendre des végétaux. Les femelles donnent naissance à des jeunes formés ; les populations d'élevage contribuent à préserver l'espèce.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Limia-nigrofasciata.html"
+    },
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/limia-nigrofasciata/"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/5203853"
+    }
+  ]
+}

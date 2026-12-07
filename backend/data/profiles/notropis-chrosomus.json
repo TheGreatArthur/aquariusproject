@@ -1,0 +1,24 @@
+{
+  "nom_scientifique": "Notropis chrosomus",
+  "nom_valide": "Hydrophlox chrosomus",
+  "auteur": "(Jordan, 1877)",
+  "classification": "Cypriniformes › Leuciscidae",
+  "uicn": "LC",
+  "repartition": "Sud-est des États-Unis : bassins de la Mobile et de l'Alabama (Alabama, Géorgie, Tennessee)",
+  "pays": [
+    "USA"
+  ],
+  "presentation": "Ce méné nord-américain prend en période de reproduction des couleurs rares chez un poisson d'eau froide : reflets bleus, violets et rouges, nageoires bordées de rouge. Certains auteurs le classent dans le genre *Hydrophlox*.",
+  "habitat": "Il vit dans les petits ruisseaux clairs et frais à fond de sable et de graviers, avec un courant modéré.",
+  "comportement": "Grégaire et paisible, il se maintient en banc dans un bac long, bien oxygéné, avec du courant, sans chauffage. Ses couleurs sont les plus vives au printemps. Il se nourrit de petites proies et d'aliments secs.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Notropis-chrosomus.html"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2362339"
+    }
+  ]
+}

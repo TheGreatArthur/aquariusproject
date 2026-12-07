@@ -1,0 +1,29 @@
+{
+  "nom_scientifique": "Steatocranus casuarius",
+  "nom_valide": null,
+  "auteur": "Poll, 1939",
+  "classification": "Cichliformes › Cichlidae",
+  "uicn": "LC",
+  "repartition": "Bas Congo : rapides du fleuve en aval de Kinshasa et de Brazzaville",
+  "pays": [
+    "COD",
+    "COG"
+  ],
+  "presentation": "Surnommé « cichlidé bossu » ou « tête de buffle », le mâle adulte développe une grosse bosse frontale. Sa vessie natatoire réduite le fait rester au fond, adapté aux rapides.",
+  "habitat": "Il vit dans les rapides du fleuve Congo, entre les rochers, dans un courant très fort.",
+  "comportement": "Le couple, très uni, défend une grotte sous les pierres et peut se montrer agressif envers les poissons de fond. Il lui faut un bac rocheux bien oxygéné, avec du courant. Il se déplace par petits bonds sur le fond et creuse le sol.",
+  "sources": [
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Steatocranus-casuarius.html"
+    },
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/steatocranus-casuarius/"
+    },
+    {
+      "nom": "GBIF",
+      "url": "https://www.gbif.org/species/2371088"
+    }
+  ]
+}

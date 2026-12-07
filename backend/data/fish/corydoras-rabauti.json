@@ -1,0 +1,39 @@
+{
+  "nom_scientifique": "Corydoras rabauti",
+  "nom_commun": "Corydoras de Rabaut",
+  "famille": "Callichthyidae",
+  "genre": "Corydoras",
+  "zone_geo": "Amérique du Sud",
+  "type_eau": "douce",
+  "ph_mini": 5.5,
+  "ph_maxi": 7.2,
+  "kh": null,
+  "gh_mini": 1.0,
+  "gh_maxi": 12.0,
+  "temp_mini": 22,
+  "temp_maxi": 26,
+  "taille": 6.0,
+  "litrage_mini": 80,
+  "nb_individus": 6,
+  "points": 5,
+  "regime": "omnivore",
+  "mode_vie": "banc",
+  "comportement": "pacifique",
+  "robustesse": "robuste",
+  "dispo": "peu courant",
+  "longevite": 5,
+  "courant": "doux",
+  "photos": [
+    "File:Corydoras rabauti.jpg"
+  ],
+  "sources": [
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/corydoras-rabauti/"
+    },
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Corydoras-rabauti.html"
+    }
+  ]
+}

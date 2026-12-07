@@ -1,0 +1,39 @@
+{
+  "nom_scientifique": "Desmopuntius pentazona",
+  "nom_commun": "Barbu à cinq bandes",
+  "famille": "Cyprinidae",
+  "genre": "Desmopuntius",
+  "zone_geo": "Asie",
+  "type_eau": "douce",
+  "ph_mini": 5.0,
+  "ph_maxi": 7.0,
+  "kh": null,
+  "gh_mini": 1.0,
+  "gh_maxi": 8.0,
+  "temp_mini": 21,
+  "temp_maxi": 26,
+  "taille": 5.0,
+  "litrage_mini": 80,
+  "nb_individus": 8,
+  "points": 5,
+  "regime": "omnivore",
+  "mode_vie": "banc",
+  "comportement": "pacifique",
+  "robustesse": "sensible",
+  "dispo": "peu courant",
+  "longevite": 5,
+  "courant": "stagnant, doux",
+  "photos": [
+    "File:Cyprinidae Desmopuntius pentazona 1.jpg"
+  ],
+  "sources": [
+    {
+      "nom": "Seriously Fish",
+      "url": "https://www.seriouslyfish.com/species/desmopuntius-pentazona/"
+    },
+    {
+      "nom": "FishBase",
+      "url": "https://www.fishbase.se/summary/Desmopuntius-pentazona.html"
+    }
+  ]
+}
