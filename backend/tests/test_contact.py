@@ -32,6 +32,11 @@ class FauxSMTP:
         FauxSMTP.envoyes.append((self, msg))
 
 
+@pytest.fixture(autouse=True)
+def compteurs_a_zero():
+    contact._envois.clear()
+
+
 @pytest.fixture
 def smtp(monkeypatch):
     for nom, valeur in SMTP.items():
@@ -79,6 +84,38 @@ def test_invalid_fields_are_refused_and_nothing_is_sent(client, smtp, champ, val
 def test_robots_get_a_success_but_nothing_is_sent(client, smtp, piege):
     assert client.post('/contact', json={**MESSAGE, **piege}).status_code == 202
     assert smtp == []
+
+
+def test_one_address_is_limited_then_allowed_again_after_an_hour(client, smtp, monkeypatch):
+    heure = [1000.0]
+    monkeypatch.setattr(contact.time, 'monotonic', lambda: heure[0])
+    for _ in range(contact.MAX_PAR_ADRESSE):
+        assert client.post('/contact', json=MESSAGE).status_code == 202
+
+    refus = client.post('/contact', json={**MESSAGE, 'email': 'LEA@example.org'})
+    assert refus.status_code == 429 and 0 < int(refus.headers['Retry-After']) <= contact.FENETRE_S + 1
+    assert len(smtp) == contact.MAX_PAR_ADRESSE
+    # Une autre personne n'est pas bloquée
+    assert client.post('/contact', json={**MESSAGE, 'email': 'tom@example.org'}).status_code == 202
+
+    heure[0] += contact.FENETRE_S
+    assert client.post('/contact', json=MESSAGE).status_code == 202
+
+
+def test_the_total_is_limited_even_with_changing_addresses(client, smtp):
+    codes = [client.post('/contact', json={**MESSAGE, 'email': f'v{i}@example.org'}).status_code
+             for i in range(contact.MAX_TOTAL + 1)]
+
+    assert codes == [202] * contact.MAX_TOTAL + [429]
+    assert len(smtp) == contact.MAX_TOTAL
+
+
+def test_refused_messages_and_robots_do_not_use_up_the_limit(client, smtp):
+    for _ in range(contact.MAX_TOTAL):
+        client.post('/contact', json={**MESSAGE, 'nom': ''})
+        client.post('/contact', json={**MESSAGE, 'site': 'https://spam.example'})
+
+    assert client.post('/contact', json=MESSAGE).status_code == 202
 
 
 def test_without_a_mail_server_the_form_reports_it(client, monkeypatch):

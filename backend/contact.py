@@ -11,6 +11,9 @@ import os
 import re
 import smtplib
 import ssl
+import threading
+import time
+from collections import deque
 from email.message import EmailMessage
 
 # Champs attendus et longueur maximale (caractères)
@@ -18,6 +21,11 @@ CHAMPS = {'nom': 100, 'prenom': 100, 'email': 254, 'sujet': 150, 'message': 5000
 EMAIL = re.compile(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
 # Un humain met plus de 3 secondes à remplir le formulaire ; un robot l'envoie dès l'affichage
 DELAI_MIN_MS = 3000
+# Limite d'envoi sur une heure glissante : par adresse e-mail et au total. Les compteurs vivent dans la mémoire de
+# l'instance (Vercel garde la même tant que le trafic est faible) : un frein au spam, pas un quota exact
+FENETRE_S = 3600
+MAX_PAR_ADRESSE = 5
+MAX_TOTAL = 20
 REGLAGES = ('CONTACT_SMTP_HOST', 'CONTACT_SMTP_USER', 'CONTACT_SMTP_PASSWORD', 'CONTACT_TO')
 
 
@@ -42,6 +50,27 @@ def robot(data: dict) -> bool:
     """ Piège à robots : champ caché « site » rempli, ou formulaire envoyé trop vite après son affichage """
     delai = data.get('delai')
     return bool(data.get('site')) or not isinstance(delai, (int, float)) or delai < DELAI_MIN_MS
+
+
+_envois: deque[tuple[float, str]] = deque()
+_verrou = threading.Lock()
+
+
+def attente(data: dict) -> int:
+    """ Compte une tentative d'envoi ; secondes à attendre si la limite est atteinte (non comptée), sinon 0 """
+    adresse = data['email'].strip().lower()
+    maintenant = time.monotonic()
+    with _verrou:
+        while _envois and _envois[0][0] <= maintenant - FENETRE_S:
+            _envois.popleft()
+        siens = [quand for quand, qui in _envois if qui == adresse]
+        # La place se libère quand le plus ancien envoi compté sort de la fenêtre
+        plus_anciens = [envois[0] for envois, limite in ((siens, MAX_PAR_ADRESSE), ([q for q, _ in _envois], MAX_TOTAL))
+                        if len(envois) >= limite]
+        if plus_anciens:
+            return int(max(plus_anciens) + FENETRE_S - maintenant) + 1
+        _envois.append((maintenant, adresse))
+    return 0
 
 
 def configure() -> bool:

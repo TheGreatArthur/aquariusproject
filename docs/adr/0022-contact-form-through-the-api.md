@@ -19,7 +19,9 @@ server.
   the visitor, and the sender stays aligned with the server's SPF and DKIM.
 - **Bots** are stopped by a hidden field (`site`) and a minimum fill time (3 s, sent by the page). A bot caught this
   way gets the same success answer as a person, so nothing tells it about the trap.
-- **Answers**: 202 when sent, 400 with the invalid fields (shown under each field), 503 when no mail server is
+- **Hourly limit** (added 2026-12-21): 5 messages per email address and 20 in all over a sliding hour, counted in the
+  memory of the running API instance.
+- **Answers**: 202 when sent, 400 with the invalid fields (shown under each field), 429 above the limit, 503 when no mail server is
   configured (the page says the form is not connected yet), 502 when the server refuses (logged).
 - The terms page (`/cgu`) says what the form collects, why, and for how long (one year at most after the last
   exchange), as the GDPR requires.
@@ -33,6 +35,7 @@ server.
 
 ## Consequences
 - The form only works once the `CONTACT_*` variables are set in the API's Vercel project; until then it says so.
-- There is no rate limit: Vercel functions keep no shared state between calls. If spam gets past the trap, a
-  shared counter (Vercel KV or the mail server's own limits) is the next step.
+- The limit is a brake, not an exact quota: each API instance has its own counters, lost when it restarts, and a
+  flood can use up the total for everyone for an hour. If that happens, a Vercel firewall rule or a shared counter is
+  the next step.
 - Vercel functions must be able to reach the mail server on port 465 or 587.

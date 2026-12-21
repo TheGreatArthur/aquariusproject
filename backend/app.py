@@ -120,7 +120,6 @@ def get_invertebre(id: int):
 @app.post('/contact')
 def envoyer_contact():
     """ Message du formulaire de contact, remis par e-mail au serveur de l'éditeur (contact.py) """
-    # shortcut: pas de limite de débit (fonctions sans état sur Vercel), si le spam passe le piège : un compteur partagé
     data = request.get_json(silent=True) or {}
     if erreurs := contact.erreurs(data):
         return {'erreurs': erreurs}, 400
@@ -129,6 +128,8 @@ def envoyer_contact():
         return {'ok': True}, 202
     if not contact.configure():
         return {'erreur': 'non configuré'}, 503
+    if attente := contact.attente(data):
+        return {'erreur': 'trop de messages'}, 429, {'Retry-After': str(attente)}
     try:
         contact.envoyer(data)
     except (OSError, smtplib.SMTPException):

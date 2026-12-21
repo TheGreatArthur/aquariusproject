@@ -26,7 +26,7 @@ const ERREURS = {
 export default function Formulaire () {
   const { t, href } = useI18n();
   const { register, reset, handleSubmit, formState: { isSubmitting } } = useForm();
-  const [status, setStatus] = useState('idle'); // idle | sent | error | unavailable
+  const [status, setStatus] = useState('idle'); // idle | sent | error | unavailable | limited
   const [erreurs, setErreurs] = useState({});
   // Moment où le formulaire s'affiche : l'API écarte les envois trop rapides pour un humain
   const affiche = useRef(0);
@@ -48,7 +48,7 @@ export default function Formulaire () {
         evenement('contact_envoye');
         reset();
       } else
-        setStatus(res.status === 503 ? 'unavailable' : 'error');
+        setStatus({ 429: 'limited', 503: 'unavailable' }[res.status] ?? 'error');
     } catch {
       setStatus('error');
     }
@@ -125,6 +125,13 @@ export default function Formulaire () {
                 <span className="text-danger">
                   {t('L\'envoi a échoué. Réessayez dans quelques minutes.', 'Sending failed. Please try again in a few minutes.',
                     '送信に失敗しました。数分後にもう一度お試しください。')}
+                </span>
+              )}
+              {status === 'limited' && (
+                <span className="text-danger">
+                  {t('Trop de messages envoyés pour le moment. Réessayez dans une heure.',
+                    'Too many messages sent for now. Please try again in an hour.',
+                    '現在、送信数が上限に達しています。1時間後にもう一度お試しください。')}
                 </span>
               )}
               {status === 'unavailable' && (
