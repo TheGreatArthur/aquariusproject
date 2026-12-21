@@ -70,6 +70,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   aurea*, *Rotala rotundifolia*, *Heteranthera dubia*…).
 
 ### Fixed
+- **Fresh data after each deployment**: the API responses that the server keeps for an hour outlived a deployment, so
+  profiles pointed to photos removed since. Each version of the site now has its own cache (`fetchApi`, `lib/site.ts`).
 - **Addresses ending in a backslash** (`/simulation%5C`, asked for by bots) answer the 404 page instead of a 500 error.
 - **README**: 345 fish, ADR 0023 in the list, no more link to a portfolio page that does not exist yet.
 - **Globe keeps spinning after « back to the starting view »**: zooming stopped the rotation and the reset button

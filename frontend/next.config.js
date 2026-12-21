@@ -8,6 +8,8 @@ const miniatures = fs.existsSync(path.join(__dirname, 'public', '_thumbs'));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    // Version du site, figée au build : sépare le cache des réponses de l'API d'une mise en ligne à l'autre (lib/site.ts)
+    env: { BUILD_VERSION: process.env.VERCEL_GIT_COMMIT_SHA || String(Date.now()) },
     images: miniatures ? { loader: 'custom', loaderFile: './lib/image-loader.ts' } : { unoptimized: true },
     // Ancienne adresse du simulateur, encore citée dans des liens partagés
     async redirects() {

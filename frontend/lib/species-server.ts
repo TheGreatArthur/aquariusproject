@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 
 import { getI18n } from '@/lib/i18n-server';
-import { BACKEND_URL } from '@/lib/site';
+import { BACKEND_URL, fetchApi } from '@/lib/site';
 import type { ApiItem } from '@/lib/types';
 
 /**
@@ -10,7 +10,7 @@ import type { ApiItem } from '@/lib/types';
  */
 export async function getSpecies (catalogue: 'poissons' | 'invertebres' | 'plantes', id: string): Promise<ApiItem | null> {
   const { api } = await getI18n();
-  const res = await fetch(api(`${BACKEND_URL}/${catalogue}/${encodeURIComponent(id)}`), { next: { revalidate: 3600 } })
+  const res = await fetchApi(api(`${BACKEND_URL}/${catalogue}/${encodeURIComponent(id)}`))
     .catch(() => null);
   if (res?.status === 404)
     notFound();
@@ -30,6 +30,6 @@ export function descriptionHead (p: ApiItem, famille: string, ja = false): strin
 /** A whole catalogue list read on the server, in the page's language; empty if the API cannot be reached */
 export async function getCatalogue (catalogue: 'poissons' | 'invertebres' | 'plantes'): Promise<ApiItem[]> {
   const { api } = await getI18n();
-  const res = await fetch(api(`${BACKEND_URL}/${catalogue}`), { next: { revalidate: 3600 } }).catch(() => null);
+  const res = await fetchApi(api(`${BACKEND_URL}/${catalogue}`)).catch(() => null);
   return res?.ok ? (await res.json())[catalogue] : [];
 }
