@@ -47,7 +47,7 @@ def test_free_photos_replace_the_workbook_pictures():
         original = import_excel.to_params(db, fish)
 
     assert (free['images'], free['credits']) == (['paracheirodon-axelrodi-1.jpg'], credits)
-    # Sans photo libre choisie, les images du classeur restent, sans crédit
+    # Sans photo choisie, les images locales du classeur restent (s'il y en a), sans crédit
     assert original['credits'] is None
     engine.dispose()
 

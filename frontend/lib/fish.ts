@@ -2,17 +2,20 @@
  * Utilitaires d'affichage des poissons
  */
 
-type WithImages = { id: number | string, images?: string[] };
+type WithImages = { images?: string[] | null };
 
 /** Champs lus par la recherche */
 type Searchable = Partial<Record<'nom_commun' | 'nom_scientifique' | 'nom_famille' | 'nom_genre' | 'nom_comportement',
   string | null>>;
 
-/** Image principale d'un poisson */
-export const fishImage = (p: WithImages) => `/images/${p.images?.[0] ?? `${p.id}.jpg`}`;
+/** Dessin neutre des poissons sans photo réutilisable, plutôt qu'une photo sans licence ou d'une autre espèce */
+export const SANS_PHOTO = '/sans-photo.svg';
 
 /** Toutes les images d'un poisson */
-export const fishImages = (p: WithImages) => (p.images?.length ? p.images : [`${p.id}.jpg`]).map((img) => `/images/${img}`);
+export const fishImages = (p: WithImages) => (p.images?.length ? p.images.map((img) => `/images/${img}`) : [SANS_PHOTO]);
+
+/** Image principale d'un poisson */
+export const fishImage = (p: WithImages) => fishImages(p)[0];
 
 /** Texte ramené en minuscules sans accents, pour comparer « Pléco » et « pleco » */
 export const searchKey = (text = '') => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();

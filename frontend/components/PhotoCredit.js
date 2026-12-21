@@ -16,6 +16,7 @@ export function CreditLinks ({ credit }) {
       ) : credit.licence}
       {credit.source?.startsWith('https://commons.wikimedia.org/') && ', via Wikimedia Commons'}
       {credit.source?.startsWith('https://www.inaturalist.org/') && ', via iNaturalist'}
+      {credit.source?.startsWith('https://www.flickr.com/') && ', via Flickr'}
     </>
   );
 }

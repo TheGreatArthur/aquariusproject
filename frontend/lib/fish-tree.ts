@@ -45,10 +45,10 @@ const parNom = (a: Noeud, b: Noeud) => a.nom.localeCompare(b.nom, 'fr', { sensit
 // Niveaux où une seule branche reste ouverte à la fois
 const ACCORDEON = new Set<Niveau>(['ordre', 'famille']);
 
-// Photos choisies pour les familles de l'accueil ; les cichlidés reprennent celle des cichlidés américains (scalaire)
+// Photos choisies pour les familles de l'accueil ; les cichlidés reprennent celle des cichlidés américains (ramirezi)
 const PHOTOS_FAMILLES: Record<string, string> = {
   ...Object.fromEntries(FEATURED_FAMILIES.map((f) => [f.nom, f.image])),
-  Cichlidae: '/families/cichlidae-americain.jpg',
+  Cichlidae: '/images/mikrogeophagus-ramirezi-1.jpg',
 };
 
 /** Ordre (ou grand groupe) et famille d'une espèce : ceux de sa fiche, sinon la famille du catalogue */

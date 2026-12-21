@@ -6,6 +6,7 @@ import useSWR from 'swr';
 import clsx from 'clsx';
 
 import { useI18n } from '@/components/I18nProvider';
+import { PhotoCredits } from '@/components/PhotoCredit';
 import { FEATURED_FAMILIES, familyHref } from '@/lib/families';
 
 export default function FamilyGrid () {
@@ -70,6 +71,7 @@ export default function FamilyGrid () {
           </div>
         ))}
       </div>
+      <PhotoCredits credits={FEATURED_FAMILIES.map((f) => f.credit)}/>
     </section>
   );
 }

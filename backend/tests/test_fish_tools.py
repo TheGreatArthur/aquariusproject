@@ -1,6 +1,8 @@
 """ Outils d'ajout de poissons par fichier : brouillon, règles du classeur et photos Commons, sans accès réseau """
 
 import json
+import sqlite3
+from pathlib import Path
 
 import pytest
 
@@ -8,6 +10,8 @@ import tools.commons as commons
 import tools.fetch_fish_photos as ffp
 import tools.fetch_sources as fs
 from tools.draft_fish import draft, family_for, litres_for, nice, points_for, suggest_group, suggest_mode, zone_for
+
+DEMO_DB = Path(__file__).resolve().parents[1] / 'demo' / 'aquarius.db'
 
 SOURCES = dict(
     nom_scientifique='Maylandia zebra',
@@ -134,3 +138,40 @@ def test_candidates_keep_free_photos_and_rank_aquarium_shots(monkeypatch):
     found = commons.candidates(['Maylandia zebra'])
 
     assert [f['titre'] for f in found] == ['File:Zebra aquarium.jpg', 'File:Zebra in a lake.jpg']
+
+
+def test_external_photos_follow_the_commons_ones(tmp_path, monkeypatch):
+    photo = {'auteur': 'A', 'licence': 'CC BY-NC 4.0', 'licence_url': 'https://creativecommons.org/licenses/by-nc/4.0/',
+             'source': 'https://www.inaturalist.org/photos/1', 'photo': 'https://example.org/1.jpg'}
+    fetched = []
+    monkeypatch.setattr(ffp, 'IMAGES_DIR', tmp_path)
+    monkeypatch.setattr(ffp, 'fetch_bytes', lambda url: fetched.append(url) or b'jpeg')
+    monkeypatch.setattr(ffp, 'save_photo', lambda data, path: path.write_bytes(data))
+    reserved = [{**photo, 'licence': 'CC BY-ND 4.0'},
+                {**photo, 'licence': 'All rights reserved'}, {**photo, 'auteur': ''}]
+
+    credits, errors = ffp.download_external('dario-dario', [photo], 2, [])
+    again, _ = ffp.download_external('dario-dario', [photo], 2, credits)
+    refused, problems = ffp.download_external('dario-dario', reserved, 1, [])
+
+    assert credits == again == [{'fichier': 'dario-dario-2.jpg', **{k: v for k, v in photo.items() if k != 'photo'}}]
+    assert errors == [] and (tmp_path / 'dario-dario-2.jpg').read_bytes() == b'jpeg'
+    # Une photo déjà téléchargée depuis la même source ne l'est pas une seconde fois
+    assert fetched == [photo['photo']]
+    assert refused == [] and len(problems) == 3
+
+
+def test_every_photo_of_the_site_has_its_file_and_credit():
+    """ L'instantané de production ne montre que des photos présentes, avec un auteur et une licence """
+    with sqlite3.connect(f'file:{DEMO_DB}?mode=ro', uri=True) as db:
+        rows = db.execute('SELECT nom_scientifique, images, credits FROM poisson').fetchall()
+
+    without = set()
+    for name, images, credits in rows:
+        images, credits = json.loads(images or '[]'), json.loads(credits or 'null') or []
+        assert images == [c['fichier'] for c in credits], name
+        assert all(c['auteur'] and c['licence'] and c['source'].startswith('https://') for c in credits), name
+        assert all((ffp.IMAGES_DIR / image).exists() for image in images), name
+        if not images:
+            without.add(name)
+    assert without == {'Tyttocharax tambopatensis', 'Tyttocharax cochui', 'Rineloricaria sp. Red', 'Aphyosemion celiae'}

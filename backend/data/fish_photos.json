@@ -596,6 +596,38 @@
       "source": "https://commons.wikimedia.org/wiki/File:Long_Island_Aquarium_2018_038.jpg"
     }
   ],
+  "aulonocara-baenschi": [
+    {
+      "fichier": "aulonocara-baenschi-1.jpg",
+      "auteur": "Alexandre Duarte",
+      "licence": "CC BY-NC-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source": "https://www.flickr.com/photos/alexandrend/2675537692/"
+    },
+    {
+      "fichier": "aulonocara-baenschi-2.jpg",
+      "auteur": "Alexandre Duarte",
+      "licence": "CC BY-NC-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source": "https://www.flickr.com/photos/alexandrend/3590782924/"
+    },
+    {
+      "fichier": "aulonocara-baenschi-3.jpg",
+      "auteur": "saraalien1",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/photos/739976197"
+    }
+  ],
+  "aulonocara-gertrudae": [
+    {
+      "fichier": "aulonocara-gertrudae-1.jpg",
+      "auteur": "sarahgirgis",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/photos/196832132"
+    }
+  ],
   "aulonocara-jacobfreibergi": [
     {
       "fichier": "aulonocara-jacobfreibergi-1.jpg",
@@ -843,6 +875,22 @@
       "source": "https://commons.wikimedia.org/wiki/File:Betta_channoides_female_09-07-2025.jpg"
     }
   ],
+  "betta-gladiator": [
+    {
+      "fichier": "betta-gladiator-1.jpg",
+      "auteur": "Keith Martin-Smith",
+      "licence": "CC BY-NC-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "https://www.inaturalist.org/photos/410158583"
+    },
+    {
+      "fichier": "betta-gladiator-2.jpg",
+      "auteur": "Keith Martin-Smith",
+      "licence": "CC BY-NC-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "source": "https://www.inaturalist.org/photos/410158563"
+    }
+  ],
   "betta-imbellis": [
     {
       "fichier": "betta-imbellis-1.jpg",
@@ -864,6 +912,22 @@
       "licence": "CC BY-SA 3.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Betta_imbellis_(male)_20100512_2.jpg"
+    }
+  ],
+  "betta-macrostoma": [
+    {
+      "fichier": "betta-macrostoma-1.jpg",
+      "auteur": "Christian Van Belle",
+      "licence": "CC BY-NC-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source": "https://www.flickr.com/photos/100177470@N08/9485894640/"
+    },
+    {
+      "fichier": "betta-macrostoma-2.jpg",
+      "auteur": "John Pittman",
+      "licence": "CC BY-NC-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source": "https://www.flickr.com/photos/doncoyote/3956544415/"
     }
   ],
   "betta-mahachaiensis": [
@@ -1345,6 +1409,29 @@
       "source": "https://commons.wikimedia.org/wiki/File:Channa_bleheri.jpg"
     }
   ],
+  "channa-pulchra": [
+    {
+      "fichier": "channa-pulchra-1.jpg",
+      "auteur": "Viktor Strenada",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://www.inaturalist.org/photos/769120971"
+    },
+    {
+      "fichier": "channa-pulchra-2.jpg",
+      "auteur": "SUDAR",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/photos/439611530"
+    },
+    {
+      "fichier": "channa-pulchra-3.jpg",
+      "auteur": "H L Ooi",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/photos/207024635"
+    }
+  ],
   "chilodus-punctatus": [
     {
       "fichier": "chilodus-punctatus-1.jpg",
@@ -1725,6 +1812,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Corydoras_rabauti.jpg"
     }
   ],
+  "corydoras-robineae": [
+    {
+      "fichier": "corydoras-robineae-1.jpg",
+      "auteur": "Blair Chen แปลยร์",
+      "licence": "CC BY-NC-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source": "https://www.flickr.com/photos/hung-jou_chen/4547432731/"
+    }
+  ],
   "corydoras-schwartzi": [
     {
       "fichier": "corydoras-schwartzi-1.jpg",
@@ -2030,6 +2126,29 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Danio_tinwini_sparring_males.jpg"
+    }
+  ],
+  "dario-dario": [
+    {
+      "fichier": "dario-dario-1.jpg",
+      "auteur": "Ida",
+      "licence": "CC BY-NC 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+      "source": "https://www.flickr.com/photos/65101339@N06/14052737119/"
+    },
+    {
+      "fichier": "dario-dario-2.jpg",
+      "auteur": "isjo",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/photos/684700910"
+    },
+    {
+      "fichier": "dario-dario-3.jpg",
+      "auteur": "Kyuu",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/photos/561090799"
     }
   ],
   "dario-hysginon": [
@@ -2396,6 +2515,29 @@
       "licence": "CC BY-SA 3.0",
       "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Gasteropelecus_sternicla.JPG"
+    }
+  ],
+  "gastromyzon-punctulatus": [
+    {
+      "fichier": "gastromyzon-punctulatus-1.jpg",
+      "auteur": "pampelun",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/photos/223904740"
+    },
+    {
+      "fichier": "gastromyzon-punctulatus-2.jpg",
+      "auteur": "monarchatto",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/photos/110201030"
+    },
+    {
+      "fichier": "gastromyzon-punctulatus-3.jpg",
+      "auteur": "animaluki",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/photos/353832674"
     }
   ],
   "geophagus-altifrons": [
@@ -3008,6 +3150,22 @@
       "source": "https://commons.wikimedia.org/wiki/File:Black-Neon-Tetra.jpg"
     }
   ],
+  "hyphessobrycon-heterorhabdus": [
+    {
+      "fichier": "hyphessobrycon-heterorhabdus-1.jpg",
+      "auteur": "🦉ZYY-小豆丁🦉",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/photos/770861437"
+    },
+    {
+      "fichier": "hyphessobrycon-heterorhabdus-2.jpg",
+      "auteur": "🦉ZYY-小豆丁🦉",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/photos/770862358"
+    }
+  ],
   "hyphessobrycon-megalopterus": [
     {
       "fichier": "hyphessobrycon-megalopterus-1.jpg",
@@ -3352,6 +3510,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Laetacara_Curviceps.jpg"
     }
   ],
+  "laetacara-fulvipinnis": [
+    {
+      "fichier": "laetacara-fulvipinnis-1.jpg",
+      "auteur": "和渊",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/photos/674108687"
+    }
+  ],
   "lamprologus-ocellatus": [
     {
       "fichier": "lamprologus-ocellatus-1.jpg",
@@ -3634,6 +3801,15 @@
       "licence": "CC BY-SA 4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Metynnis_hypsauchen_small.jpg"
+    }
+  ],
+  "metynnis-luna": [
+    {
+      "fichier": "metynnis-luna-1.jpg",
+      "auteur": "rupununiwildlife",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/photos/638423785"
     }
   ],
   "microctenopoma-ansorgii": [
@@ -4867,6 +5043,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Hyphessobrycon_anisitsi_albus.jpg"
     }
   ],
+  "pseudacanthicus-pirarara": [
+    {
+      "fichier": "pseudacanthicus-pirarara-1.jpg",
+      "auteur": "JSutton93",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Pseudacanthicus_spec.jpg"
+    }
+  ],
   "pseudepiplatys-annulatus": [
     {
       "fichier": "pseudepiplatys-annulatus-1.jpg",
@@ -4888,6 +5073,22 @@
       "licence": "CC BY-SA 3.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Epiplatys_annulatus.JPG"
+    }
+  ],
+  "pseudohemiodon-apithanos": [
+    {
+      "fichier": "pseudohemiodon-apithanos-1.jpg",
+      "auteur": "ktorg",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/photos/467406987"
+    },
+    {
+      "fichier": "pseudohemiodon-apithanos-2.jpg",
+      "auteur": "ktorg",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/photos/467406419"
     }
   ],
   "pseudomugil-furcatus": [
@@ -5230,6 +5431,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Rasbora_einthovenii_lampung.jpg"
     }
   ],
+  "rasbora-patrickyapi": [
+    {
+      "fichier": "rasbora-patrickyapi-1.jpg",
+      "auteur": "Sergio Tan",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/photos/612887088"
+    }
+  ],
   "rasbora-trilineata": [
     {
       "fichier": "rasbora-trilineata-1.jpg",
@@ -5546,6 +5756,15 @@
       "source": "https://commons.wikimedia.org/wiki/File:Synodontis_petricola_in_Ouwehands_Dierenpark_02.jpg"
     }
   ],
+  "tahuantinsuyoa-macantzatza": [
+    {
+      "fichier": "tahuantinsuyoa-macantzatza-1.jpg",
+      "auteur": "Southamerican Cichlids",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Tahuantinsuyoa_macantzatza_male.jpeg"
+    }
+  ],
   "tanichthys-albonubes": [
     {
       "fichier": "tanichthys-albonubes-1.jpg",
@@ -5636,6 +5855,22 @@
       "licence": "CC BY-SA 3.0",
       "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Thayeria_boehlkei.jpg"
+    }
+  ],
+  "thayeria-ifati": [
+    {
+      "fichier": "thayeria-ifati-1.jpg",
+      "auteur": "Vincent Rufray",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/photos/379485455"
+    },
+    {
+      "fichier": "thayeria-ifati-2.jpg",
+      "auteur": "comaret",
+      "licence": "CC BY-NC 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/photos/506901419"
     }
   ],
   "thorichthys-meeki": [

@@ -44,8 +44,8 @@ describe('arbre des poissons', () => {
   });
 
   it('donne une photo à chaque ordre et famille : celle de l’accueil, sinon l’espèce la plus ancienne', () => {
-    expect(noeuds.get(TETRAS).photo).toBe('/families/acestrorhamphidae.jpg');
-    expect(noeuds.get('racine/Teleostei/Percomorpha/Ovalentaria/Cichliformes').photo).toBe('/families/cichlidae-americain.jpg');
+    expect(noeuds.get(TETRAS).photo).toBe('/images/paracheirodon-axelrodi-1.jpg');
+    expect(noeuds.get('racine/Teleostei/Percomorpha/Ovalentaria/Cichliformes').photo).toBe('/images/mikrogeophagus-ramirezi-1.jpg');
     expect(noeuds.get(`${CHARACIFORMES}/Gasteropelecidae`).photo).toBe('/images/8.jpg');
     expect(noeuds.get(CHARACIFORMES).photo).toBe('/images/1.jpg');
   });

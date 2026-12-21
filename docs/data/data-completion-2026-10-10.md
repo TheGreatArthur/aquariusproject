@@ -36,12 +36,18 @@ ont désormais jusqu'à trois photos libres de Wikimedia Commons, choisies à l'
 leur licence (`backend/data/workbook_photos.json`, crédits dans `backend/data/fish_photos.json`) ; leurs anciennes
 images sont retirées du dépôt.
 
-Les 20 autres n'ont aucune photo libre utilisable sur Commons et gardent leurs images d'origine, de licence inconnue :
-*Tyttocharax tambopatensis*, *T. cochui*, *Thayeria ifati* (spécimens de musée seulement), *Hyphessobrycon
-heterorhabdus* (dessin seulement), *Rasbora patrickyapi*, *Betta macrostoma*, *B. gladiator*, *Corydoras robineae*,
-*Pseudacanthicus pirarara*, *Rineloricaria* sp. Red (photos du genre seulement), *Pseudohemiodon apithanos*,
-*Tahuantinsuyoa macantzatza*, *Laetacara fulvipinnis*, *Aulonocara baenschi* (aucune photo du mâle jaune typique),
-*A. gertrudae*, *Gastromyzon punctulatus*, *Channa pulchra*, *Metynnis luna*, *Aphyosemion celiae* et *Dario dario*.
+Les 20 autres n'avaient aucune photo libre utilisable sur Commons et avaient gardé leurs images d'origine, de licence
+inconnue. Le 21 décembre 2026, une recherche sur iNaturalist, Flickr, Openverse et GBIF a donné 29 photos pour 16
+d'entre eux (`backend/data/workbook_photos_externes.json`) : *Thayeria ifati*, *Hyphessobrycon heterorhabdus*, *Rasbora
+patrickyapi*, *Betta macrostoma*, *B. gladiator*, *Corydoras robineae*, *Pseudacanthicus pirarara*, *Pseudohemiodon
+apithanos*, *Tahuantinsuyoa macantzatza*, *Laetacara fulvipinnis*, *Aulonocara baenschi*, *A. gertrudae*, *Gastromyzon
+punctulatus*, *Channa pulchra*, *Metynnis luna* (un poisson pêché, seule photo trouvée) et *Dario dario*. Une partie est
+sous licence CC BY-NC ou CC BY-NC-SA : le site n'est pas commercial, et ces photos seraient à retirer s'il le devenait.
+Les photos « ND » ou « tous droits réservés » sont écartées.
+
+*Tyttocharax tambopatensis*, *T. cochui*, *Rineloricaria* sp. Red et *Aphyosemion celiae* n'ont aucune photo
+réutilisable : leurs images sans licence sont retirées et le site affiche un dessin neutre, plutôt qu'une photo d'une
+autre espèce.
 
 Restent aussi sans nom français 37 poissons du classeur, surtout des *Corydoras*, *Otocinclus* et cichlidés nains
 connus en aquariophilie sous leur nom scientifique : ni GBIF ni Wikidata ne leur donnent de nom vernaculaire.

@@ -21,7 +21,7 @@ const PREVIEW = {
 };
 
 const IMAGES = {
-  poisson: (p) => fishImage({ ...p, id: p.ref }),
+  poisson: (p) => fishImage(p),
   plante: plantImage,
   invertebre: invertebrateImage,
 };

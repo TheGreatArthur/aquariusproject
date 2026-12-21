@@ -1,5 +1,5 @@
 /**
- * Image de partage du site, en anglais (app/opengraph-image.jpg, 1200 × 630) : photo d'aquarium de l'accueil, logo,
+ * Image de partage du site, en anglais (app/opengraph-image.jpg, 1200 × 630) : photo d'aquarium du bas de l'accueil (CC0, sans crédit à afficher), logo,
  * nom et accroche, dans les polices (Schibsted Grotesk, Instrument Sans : voir app/layout.js) et couleurs du site, rendue par Chromium (Playwright). Les fiches partagent leur
  * propre photo (generateMetadata). À relancer après un changement de logo, de couleurs ou d'accroche :
  *   node scripts/og-image.mjs
@@ -11,7 +11,7 @@ import path from 'node:path';
 import { chromium } from '@playwright/test';
 
 const RACINE = path.resolve(import.meta.dirname, '..');
-const photo = (await readFile(path.join(RACINE, 'public', 'hero-aquascape.jpg'))).toString('base64');
+const photo = (await readFile(path.join(RACINE, 'public', 'cta-aquascape.jpg'))).toString('base64');
 
 // Couleurs du thème sombre (app/theme.css)
 const FOND = 'rgb(5 11 18)';

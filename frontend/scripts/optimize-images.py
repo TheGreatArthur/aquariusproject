@@ -1,5 +1,5 @@
 """
-Réduit les photos de public/images et public/families : 2000 px au plus sur le grand côté, JPEG progressif
+Réduit les photos de public/images : 2000 px au plus sur le grand côté, JPEG progressif
 qualité 82, orientation EXIF appliquée et profil de couleur conservé.
 
 next/image redimensionne déjà les photos à l'affichage, mais il doit d'abord décoder l'original : des JPEG
@@ -19,7 +19,7 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 PUBLIC = Path(__file__).resolve().parent.parent / 'public'
-FOLDERS = ('images', 'families')
+FOLDERS = ('images',)
 MAX_SIDE = 2000
 QUALITY = 82
 MIN_GAIN = 0.2

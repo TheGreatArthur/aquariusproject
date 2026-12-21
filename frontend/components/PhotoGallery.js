@@ -5,13 +5,16 @@ import Image from 'next/image';
 import clsx from 'clsx';
 
 import { useI18n } from '@/components/I18nProvider';
+import { SANS_PHOTO } from '@/lib/fish';
 
 /**
- * Photo principale et vignettes ; les auteurs et licences sont en bas de la fiche, avec les sources (PhotoCredits)
+ * Photo principale et vignettes ; les auteurs et licences sont en bas de la fiche, avec les sources (PhotoCredits).
+ * Sans photo réutilisable, un dessin neutre et une ligne qui le dit.
  */
 export default function PhotoGallery ({ images, alt }) {
   const { t } = useI18n();
   const [active, setActive] = useState(0);
+  const sansPhoto = images[active] === SANS_PHOTO;
 
   return (
     <div>
@@ -19,13 +22,20 @@ export default function PhotoGallery ({ images, alt }) {
         <Image
           key={images[active]}
           src={images[active]}
-          alt={alt}
+          alt={sansPhoto ? '' : alt}
           fill
           priority
           sizes="(min-width: 1024px) 50vw, 100vw"
           className="animate-fade-in object-cover"
         />
       </div>
+
+      {sansPhoto && (
+        <p className="mt-3 text-sm text-muted">
+          {t('Pas encore de photo réutilisable de cette espèce.', 'No reusable photo of this species yet.',
+            'この種の再利用可能な写真はまだありません。')}
+        </p>
+      )}
 
       {images.length > 1 && (
         <div className="mt-3 flex gap-3" role="group" aria-label={t('Photos', 'Photos', '写真')}>

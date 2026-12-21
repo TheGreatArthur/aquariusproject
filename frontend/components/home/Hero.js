@@ -1,20 +1,27 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
+import PhotoCredit from '@/components/PhotoCredit';
 import { getI18n } from '@/lib/i18n-server';
 
+// Photo de la fiche d'Anubias barteri var. nana, un characidé devant les feuilles
+const PHOTO = {
+  auteur: 'Michael Linnenbach', licence: 'CC BY-SA 4.0', licence_url: 'https://creativecommons.org/licenses/by-sa/4.0',
+  source: 'https://commons.wikimedia.org/wiki/File:Zwerg-Speerblatt.jpg',
+};
+
 /**
- * Haut de l'accueil : photo d'aquascape fondue dans le fond sombre, titre et actions par-dessus.
+ * Haut de l'accueil : photo d'aquarium fondue dans le fond sombre, titre et actions par-dessus.
  * Affiché d'emblée, sans apparition animée : le titre ne dépend plus du chargement du JavaScript.
  */
 export default async function Hero () {
   const { t, href } = await getI18n();
   return (
     <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden pb-16 pt-24">
-      {/* Photo d'aquascape, fondue dans le fond sombre */}
+      {/* Photo d'aquarium, fondue dans le fond sombre */}
       <div className="absolute inset-y-0 right-0 -z-20 w-full md:w-[68%]">
         <Image
-          src="/hero-aquascape.jpg"
+          src="/plants/anubias-barteri-var-nana-1.jpg"
           alt=""
           fill
           priority
@@ -44,6 +51,7 @@ export default async function Hero () {
           </div>
         </div>
       </div>
+      <PhotoCredit credit={PHOTO} className="container absolute inset-x-0 bottom-4 text-right text-xs text-muted"/>
     </section>
   );
 }

@@ -52,7 +52,7 @@ profiles: setup ## Load the fish profiles (backend/data) into an imported databa
 fish: setup ## Load the fish described by files (backend/data/fish) into an imported database
 	cd backend && venv/bin/python fish_data.py
 
-fish-photos: setup ## Download the Commons photos picked in backend/data/fish and write their credits
+fish-photos: setup ## Download the fish photos picked in backend/data and write their credits
 	cd backend && venv/bin/python -m tools.fetch_fish_photos
 
 biotope-photos: setup ## Download the Commons photos listed in frontend/content/biotopes/photos.json and write their credits

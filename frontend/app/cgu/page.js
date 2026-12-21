@@ -3,7 +3,7 @@ import PageHeader from '@/components/PageHeader';
 import { getI18n } from '@/lib/i18n-server';
 
 const TITRE = ['Conditions d\'utilisation et mentions légales', 'Terms of use and legal notice', '利用規約と法的表示'];
-const MISE_A_JOUR = ['Dernière mise à jour : 12 octobre 2026.', 'Last updated: 12 October 2026.', '最終更新：2026年10月12日'];
+const MISE_A_JOUR = ['Dernière mise à jour : 21 décembre 2026.', 'Last updated: 21 December 2026.', '最終更新：2026年12月21日'];
 
 // Une section par sujet ; paragraphes en [français, anglais, japonais], balisage léger de Texte ([lien](url), **gras**)
 const SECTIONS = [
@@ -47,15 +47,18 @@ const SECTIONS = [
     id: 'contenus',
     titre: ['Contenus et licences', 'Content and licences', 'コンテンツとライセンス'],
     texte: [[
-      'Le code du site est publié sous licence MIT. Les photos viennent de Wikimedia Commons et d\'iNaturalist, sous '
-        + 'licence libre (domaine public, CC0, CC BY ou CC BY-SA) : leur auteur et leur licence sont indiqués sous '
-        + 'chaque photo, et leur réutilisation suit ces licences.',
-      'The site\'s code is published under the MIT licence. The photos come from Wikimedia Commons and iNaturalist '
-        + 'under free licences (public domain, CC0, CC BY or CC BY-SA): their author and licence are shown under each '
-        + 'photo, and reusing them follows these licences.',
-      'サイトのコードは MIT ライセンスで公開しています。写真は Wikimedia Commons と iNaturalist の自由なライセンス（パブリック'
-        + 'ドメイン、CC0、CC BY、CC BY-SA）のもので、各写真の下に撮影者とライセンスを記しています。再利用はそれぞれの'
-        + 'ライセンスに従ってください。',
+      'Le code du site est publié sous licence MIT. Les photos viennent de Wikimedia Commons, d\'iNaturalist et de '
+        + 'Flickr, sous licence libre (domaine public, CC0, CC BY ou CC BY-SA) ou, pour quelques poissons, sous licence '
+        + 'CC BY-NC ou CC BY-NC-SA, réservée aux usages non commerciaux. L\'auteur et la licence de chaque photo sont '
+        + 'indiqués sous la photo ou en bas de la page, et leur réutilisation suit ces licences.',
+      'The site\'s code is published under the MIT licence. The photos come from Wikimedia Commons, iNaturalist '
+        + 'and Flickr under free licences (public domain, CC0, CC BY or CC BY-SA) or, for a few fish, under CC BY-NC or '
+        + 'CC BY-NC-SA, which only allow non-commercial use. The author and licence of each photo are shown under the '
+        + 'photo or at the bottom of the page, and reusing them follows these licences.',
+      'サイトのコードは MIT ライセンスで公開しています。写真は Wikimedia Commons、iNaturalist、Flickr の自由な'
+        + 'ライセンス（パブリックドメイン、CC0、CC BY、CC BY-SA）のもので、一部の魚の写真のみ非営利目的に限られる'
+        + ' CC BY-NC または CC BY-NC-SA です。撮影者とライセンスは写真の下またはページの下部に記しています。再利用は'
+        + 'それぞれのライセンスに従ってください。',
     ], [
       'Les textes des fiches sont rédigés à partir des sources citées sur chaque page (FishBase, Seriously Fish, GBIF, '
         + 'Flowgrow, Tropica…), sans en recopier le texte. Les vidéos des pages Biotopes restent la propriété de leurs '

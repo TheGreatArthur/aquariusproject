@@ -13,7 +13,7 @@
 ## Features
 
 - **Fish catalogue** — 345 species with water parameters (pH, GH, temperature), size, behaviour, lifespan and
-  free-licensed photos credited to their authors.
+  Creative Commons photos credited to their authors.
 - **Fish profiles** — for each species, a French text on its description and naming, natural habitat and
   behaviour, with a range map (native countries, GBIF observations, rivers and lakes) and its IUCN status,
   written from FishBase, Seriously Fish and GBIF; the data itself was checked against the same sources
@@ -221,3 +221,6 @@ licence. Base maps: Natural Earth (public domain).
 
 Plant photos come from Wikimedia Commons and iNaturalist and keep their own licences (CC0, public domain, CC BY,
 CC BY-SA): each author and licence is shown on the plant's page and listed in `backend/data/plant_sources.json`.
+
+Fish photos are credited the same way (`backend/data/fish_photos.json`). Those of a few species, from iNaturalist and
+Flickr, are under CC BY-NC or CC BY-NC-SA (`backend/data/workbook_photos_externes.json`): they cannot be used commercially.

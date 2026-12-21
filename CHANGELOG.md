@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 - **Hourly limit on the contact form**: 5 messages per email address and 20 in all, then the API answers 429 and the
   page asks to try again later ([ADR 0022](docs/adr/0022-contact-form-through-the-api.md)).
+- **Every photo now has a known author and licence**: 29 credited photos from iNaturalist, Flickr and Commons for 16 of
+  the 20 workbook fish that still had pictures of unknown licence (`backend/data/workbook_photos_externes.json`; most
+  are CC BY-NC, allowed because the site is non-commercial). No reusable photo exists for *Tyttocharax tambopatensis*,
+  *T. cochui*, *Rineloricaria* sp. Red and *Aphyosemion celiae*, which show a neutral drawing. The home page photo and
+  family tiles use credited catalogue photos, and the sharing image a CC0 one. The old pictures are removed.
 - **30 new fish**, chosen to fill the regions and families the catalogue lacked (North America 6 → 9 species,
   Central America and Oceania 3 more each): *Nannostomus beckfordi*, *Apistogramma nijsseni*, *Sturisomatichthys
   panamensis*, *Corydoras rabauti*, *Leporinus fasciatus*, *Geophagus surinamensis*, *Crenuchus spilurus*,
@@ -125,6 +130,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   name.
 
 ### Changed
+- **Next.js 16.5.3** (from 16.3.8), with its ESLint configuration.
 - **Plant catalogue filters**: the same « Filtres » panel as the fish, with difficulty, light (low is enough,
   medium, high), CO₂ (none, some, high), place in the tank (foreground, midground, background, surface, on decor) and
   growth form, which replaces the row of form chips; `?type=` links still filter.
