@@ -1,6 +1,6 @@
 # Aquarius
 
-> Browse 308 freshwater aquarium fish, 21 shrimps, crabs, snails and crayfish, and 136 aquarium plants, and check whether the species you pick can live
+> Browse 345 freshwater aquarium fish, 21 shrimps, crabs, snails and crayfish, and 136 aquarium plants, and check whether the species you pick can live
 > together in your tank.
 
 [![CI](https://github.com/TheGreatArthur/aquariusproject/actions/workflows/ci.yml/badge.svg)](https://github.com/TheGreatArthur/aquariusproject/actions/workflows/ci.yml)
@@ -8,11 +8,11 @@
 
 ![Home page](docs/screenshots/home.png)
 
-**Live site:** [aquarius-pro.com](https://aquarius-pro.com) (API: [aquarius-api.vercel.app](https://aquarius-api.vercel.app/poissons/familles)) · **Portfolio page:** coming soon
+**Live site:** [aquarius-pro.com](https://aquarius-pro.com) (API: [aquarius-api.vercel.app](https://aquarius-api.vercel.app/poissons/familles))
 
 ## Features
 
-- **Fish catalogue** — 308 species with water parameters (pH, GH, temperature), size, behaviour, lifespan and
+- **Fish catalogue** — 345 species with water parameters (pH, GH, temperature), size, behaviour, lifespan and
   free-licensed photos credited to their authors.
 - **Fish profiles** — for each species, a French text on its description and naming, natural habitat and
   behaviour, with a range map (native countries, GBIF observations, rivers and lakes) and its IUCN status,
@@ -52,7 +52,7 @@
   maintenance, introducing and feeding fish) with diagrams computed from published formulas, two calculators
   (free ammonia, equipment for a given volume) and the sources of every figure.
 - **Contact form** posted to the API, which mails it over SMTP straight to the publisher's own mail server: no
-  third-party form service, no credentials in the browser, a honeypot against bots
+  third-party form service, no credentials in the browser, a honeypot and an hourly limit against spam
   ([ADR 0022](docs/adr/0022-contact-form-through-the-api.md)). Terms of use, legal notice and privacy policy at `/cgu`.
 
 | Fish list | Fish detail | Simulator |
@@ -96,7 +96,7 @@ The data is maintained in an Excel workbook and loaded with `make import`. See t
 | `GET /invertebres/<id>` | One invertebrate, with its profile, photo credits and sources |
 | `GET /plantes` | All plants with their main photo, sorted by common name |
 | `GET /plantes/<id>` | One plant, with its texts, photo credits, sources, native and introduced countries and map points |
-| `POST /contact` | Contact form message (JSON: `nom`, `prenom`, `email`, `sujet`, `message`), mailed over SMTP; 400 with the invalid fields, 503 when no mail server is configured |
+| `POST /contact` | Contact form message (JSON: `nom`, `prenom`, `email`, `sujet`, `message`), mailed over SMTP; 400 with the invalid fields, 429 above the hourly limit, 503 when no mail server is configured |
 
 ## Tech stack
 
@@ -203,6 +203,7 @@ make import && make demo-db   # then commit backend/demo/aquarius.db
 - [0020 — Biotopes: natural habitats grouping species, written as data from published measurements](docs/adr/0020-biotopes.md)
 - [0021 — Biotope tank videos from YouTube, loaded on click, and five more habitats](docs/adr/0021-biotope-videos-and-more-habitats.md)
 - [0022 — Contact form sent by the API over SMTP to the publisher's mail server](docs/adr/0022-contact-form-through-the-api.md)
+- [0023 — Thumbnails built with the site instead of Vercel image optimization](docs/adr/0023-prebuilt-thumbnails.md)
 
 ## Roadmap & known limitations
 

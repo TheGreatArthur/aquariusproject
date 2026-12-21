@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Hourly limit on the contact form**: 5 messages per email address and 20 in all, then the API answers 429 and the
+  page asks to try again later ([ADR 0022](docs/adr/0022-contact-form-through-the-api.md)).
 - **30 new fish**, chosen to fill the regions and families the catalogue lacked (North America 6 → 9 species,
   Central America and Oceania 3 more each): *Nannostomus beckfordi*, *Apistogramma nijsseni*, *Sturisomatichthys
   panamensis*, *Corydoras rabauti*, *Leporinus fasciatus*, *Geophagus surinamensis*, *Crenuchus spilurus*,
@@ -63,6 +65,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   aurea*, *Rotala rotundifolia*, *Heteranthera dubia*…).
 
 ### Fixed
+- **Addresses ending in a backslash** (`/simulation%5C`, asked for by bots) answer the 404 page instead of a 500 error.
+- **README**: 345 fish, ADR 0023 in the list, no more link to a portfolio page that does not exist yet.
 - **Globe keeps spinning after « back to the starting view »**: zooming stopped the rotation and the reset button
   recentred the globe without starting it again. The zone list now only says « Touchez un repère sur le globe ou
   choisissez une zone géographique » (no more fish count above it).

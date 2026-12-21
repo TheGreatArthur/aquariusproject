@@ -127,3 +127,21 @@ test('le thème clair se choisit et reste enregistré', async ({ page }) => {
   await page.reload();
   await expect(html).toHaveAttribute('data-theme', 'light');
 });
+
+test('une adresse avec une barre oblique inverse répond 404, dans sa langue', async ({ request }) => {
+  for (const [adresse, langue] of [['/simulation%5C', 'fr'], ['/en/simulation%5C', 'en'], ['/ja/cours%5c', 'ja']]) {
+    const res = await request.get(adresse);
+    expect(res.status(), adresse).toBe(404);
+    expect(await res.text()).toContain(`<html lang="${langue}"`);
+  }
+});
+
+test('le formulaire de contact annonce la limite d’envoi', async ({ page }) => {
+  await page.route('**/api/contact', (route) => route.fulfill({ status: 429, json: { erreur: 'trop de messages' } }));
+  await page.goto('/contact');
+  for (const [champ, valeur] of [['Nom', 'Durand'], ['Prénom', 'Léa'], ['Email', 'lea@example.org'], ['Sujet', 'Test'], ['Message', 'Bonjour']])
+    await page.getByLabel(champ, { exact: true }).fill(valeur);
+  await page.getByRole('button', { name: 'Envoyer' }).click();
+
+  await expect(page.getByRole('status').filter({ hasText: 'Trop de messages' })).toBeVisible();
+});
