@@ -224,3 +224,4 @@ CC BY-SA): each author and licence is shown on the plant's page and listed in `b
 
 Fish photos are credited the same way (`backend/data/fish_photos.json`). Those of a few species, from iNaturalist and
 Flickr, are under CC BY-NC or CC BY-NC-SA (`backend/data/workbook_photos_externes.json`): they cannot be used commercially.
+Four fish still have pictures of unknown origin ([list](docs/data/data-completion-2026-10-10.md)), not covered by any licence here.

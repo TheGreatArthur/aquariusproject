@@ -46,8 +46,7 @@ sous licence CC BY-NC ou CC BY-NC-SA : le site n'est pas commercial, et ces phot
 Les photos « ND » ou « tous droits réservés » sont écartées.
 
 *Tyttocharax tambopatensis*, *T. cochui*, *Rineloricaria* sp. Red et *Aphyosemion celiae* n'ont aucune photo
-réutilisable : leurs images sans licence sont retirées et le site affiche un dessin neutre, plutôt qu'une photo d'une
-autre espèce.
+réutilisable : ils gardent leurs images d'origine, de licence inconnue, à remplacer dès qu'une photo libre existe.
 
 Restent aussi sans nom français 37 poissons du classeur, surtout des *Corydoras*, *Otocinclus* et cichlidés nains
 connus en aquariophilie sous leur nom scientifique : ni GBIF ni Wikidata ne leur donnent de nom vernaculaire.

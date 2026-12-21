@@ -50,15 +50,20 @@ const SECTIONS = [
       'Le code du site est publié sous licence MIT. Les photos viennent de Wikimedia Commons, d\'iNaturalist et de '
         + 'Flickr, sous licence libre (domaine public, CC0, CC BY ou CC BY-SA) ou, pour quelques poissons, sous licence '
         + 'CC BY-NC ou CC BY-NC-SA, réservée aux usages non commerciaux. L\'auteur et la licence de chaque photo sont '
-        + 'indiqués sous la photo ou en bas de la page, et leur réutilisation suit ces licences.',
+        + 'indiqués sous la photo ou en bas de la page, et leur réutilisation suit ces licences. Quatre poissons ont '
+        + 'encore des photos d\'origine inconnue, sans crédit : leur auteur peut en demander le crédit ou le retrait par le '
+        + '[formulaire de contact](/contact).',
       'The site\'s code is published under the MIT licence. The photos come from Wikimedia Commons, iNaturalist '
         + 'and Flickr under free licences (public domain, CC0, CC BY or CC BY-SA) or, for a few fish, under CC BY-NC or '
         + 'CC BY-NC-SA, which only allow non-commercial use. The author and licence of each photo are shown under the '
-        + 'photo or at the bottom of the page, and reusing them follows these licences.',
+        + 'photo or at the bottom of the page, and reusing them follows these licences. Four fish still have photos of '
+        + 'unknown origin, without credit: their author can ask for credit or removal through the '
+        + '[contact form](/contact).',
       'サイトのコードは MIT ライセンスで公開しています。写真は Wikimedia Commons、iNaturalist、Flickr の自由な'
         + 'ライセンス（パブリックドメイン、CC0、CC BY、CC BY-SA）のもので、一部の魚の写真のみ非営利目的に限られる'
         + ' CC BY-NC または CC BY-NC-SA です。撮影者とライセンスは写真の下またはページの下部に記しています。再利用は'
-        + 'それぞれのライセンスに従ってください。',
+        + 'それぞれのライセンスに従ってください。4 種の魚には出所不明でクレジットのない写真が残っています。撮影者の方は'
+        + '[お問い合わせフォーム](/contact)からクレジットの記載または削除をご依頼ください。',
     ], [
       'Les textes des fiches sont rédigés à partir des sources citées sur chaque page (FishBase, Seriously Fish, GBIF, '
         + 'Flowgrow, Tropica…), sans en recopier le texte. Les vidéos des pages Biotopes restent la propriété de leurs '

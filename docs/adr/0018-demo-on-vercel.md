@@ -34,6 +34,7 @@ The site serves about 300 MB of photos through `next/image`.
 - ✅ Free, always-on demo; the site and the API redeploy on every merge into `main`.
 - ✅ The repository builds the demo on its own, without the workbook.
 - ⚠️ The snapshot can lag behind the data files: `make demo-db` must be run and committed after `make import`.
-- ✅ Every photo has a known author and licence since December 2026. A few fish photos are CC BY-NC or CC BY-NC-SA
-  (listed in `backend/data/workbook_photos_externes.json`): they must go if the site ever becomes commercial.
+- ⚠️ Four fish still use images of unknown licence (see `docs/data/data-completion-2026-10-10.md`).
+- ⚠️ A few fish photos are CC BY-NC or CC BY-NC-SA (listed in `backend/data/workbook_photos_externes.json`): they must
+  go if the site ever becomes commercial.
 - ⚠️ The contact form needs the EmailJS variables in the Vercel project, otherwise it shows its error message.

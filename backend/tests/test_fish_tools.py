@@ -161,17 +161,18 @@ def test_external_photos_follow_the_commons_ones(tmp_path, monkeypatch):
     assert refused == [] and len(problems) == 3
 
 
-def test_every_photo_of_the_site_has_its_file_and_credit():
-    """ L'instantané de production ne montre que des photos présentes, avec un auteur et une licence """
+def test_photos_of_the_site_have_their_file_and_credit():
+    """ Les photos de l'instantané de production existent et sont créditées, sauf pour quatre poissons """
     with sqlite3.connect(f'file:{DEMO_DB}?mode=ro', uri=True) as db:
         rows = db.execute('SELECT nom_scientifique, images, credits FROM poisson').fetchall()
 
     without = set()
     for name, images, credits in rows:
         images, credits = json.loads(images or '[]'), json.loads(credits or 'null') or []
-        assert images == [c['fichier'] for c in credits], name
         assert all(c['auteur'] and c['licence'] and c['source'].startswith('https://') for c in credits), name
-        assert all((ffp.IMAGES_DIR / image).exists() for image in images), name
-        if not images:
+        assert images and all((ffp.IMAGES_DIR / image).exists() for image in images), name
+        if credits:
+            assert images == [c['fichier'] for c in credits], name
+        else:
             without.add(name)
     assert without == {'Tyttocharax tambopatensis', 'Tyttocharax cochui', 'Rineloricaria sp. Red', 'Aphyosemion celiae'}
